@@ -1,0 +1,10 @@
+PASS pending=1 type=04 length=6 NRC=24 locked counter unchanged
+PASS pending=1 type=84 length=6 NRC=24 locked counter unchanged
+PASS pending=1 type=42 length=6 NRC=24 locked counter unchanged
+PASS pending=1 type=60 length=6 NRC=24 locked counter unchanged
+PASS pending=0 type=04 length=6 NRC=12 locked counter unchanged
+PASS pending=1 type=03 length=2 NRC=12 locked counter unchanged
+PASS pending=1 type=44 length=6 NRC=12 locked counter unchanged
+PASS pending=1 type=00 length=6 NRC=12 locked counter unchanged
+PASS pending=1 type=02 length=5 NRC=13 locked counter unchanged
+PASS pending=0 type=02 length=6 NRC=24 locked counter unchanged

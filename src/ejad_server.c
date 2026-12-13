@@ -281,6 +281,11 @@ static bool security_service(EjadServer *s, const uint8_t *req, size_t n,
     uint8_t sub;
     if (n < 2U) return response_negative(req[0], NRC_LENGTH, out, cap, out_n);
     sub = (uint8_t)(req[1] & UINT8_C(0x7F));
+    /* A different sendKey while awaiting level 01 is a sequence error.
+       Reserved types and unsupported seed requests still use NRC 12. */
+    if (s->seed_pending && ((sub >= 0x04U && sub <= 0x42U && (sub & 1U) == 0U)
+                            || sub == 0x60U))
+        return response_negative(req[0], NRC_SEQUENCE, out, cap, out_n);
     if (sub != 1U && sub != 2U)
         return response_negative(req[0], NRC_SUBFUNCTION_UNSUPPORTED, out, cap, out_n);
     if (s->session != 3U) return response_negative(req[0], NRC_SUBFUNCTION_SESSION, out, cap, out_n);

@@ -1,10 +1,10 @@
 {
   "checkpoints": {
     "swe3": {
-      "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
-      "revision": "53a79bcf2de10c6c3900c7a00cf9d206b623910ba4706b6dcf4384764e67926e",
-      "run": "RUN-e21bf306d2ad42968c699c914de66bb6",
-      "status": "approved"
+      "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
+      "revision": "431eb609e5be5636de7211b53096b5b38f9dedc720db23b91173daf82c9ddb14",
+      "run": "RUN-e331fce38885466ea41e711c3fb6f0ad",
+      "status": "awaiting_evaluation"
     },
     "swe4": {
       "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
