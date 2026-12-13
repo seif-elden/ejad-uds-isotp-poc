@@ -4,17 +4,17 @@ Document format: `ejad-stage-v1`
 
 ## Review identity
 
-Status: **awaiting_evaluation**
+Status: **awaiting_review**
 
 Run: `RUN-e21bf306d2ad42968c699c914de66bb6`
 
-Exact submitted revision: `9cff3537387a5f88051fdd313cf902ef4d2bf7892fa8ff8794605e001f62f488`
+Exact submitted revision: `53a79bcf2de10c6c3900c7a00cf9d206b623910ba4706b6dcf4384764e67926e`
 
 An approval applies to the recorded revision. Working-file edits and Git commits do not establish approval.
 
 ## Scope and inputs
 
-Current workflow status: **awaiting_evaluation** · earlier baseline affected: **True**
+Current workflow status: **awaiting_review** · earlier baseline affected: **True**
 
 Prerequisite reviews/work: none.
 
@@ -817,7 +817,7 @@ Kind: `verification_obligation` · Owner: `seif`
 |---|---|
 | build | {"candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2", "details": "factory results RUN-e21bf306d2ad42968c699c914de66bb6 build", "runtime_link": "not-configured", "status": {"host": "pass", "target": "not-run"}} |
 | documentation_quality | {"advisories": [], "errors": [], "records": 30, "status": "pass"} |
-| semantic_evaluation | {"findings": 0, "status": "pending"} |
+| semantic_evaluation | {"findings": 0, "status": "completed"} |
 
 ### Author-side construction checks
 

@@ -609,6 +609,19 @@
       },
       {
         "outputs": [
+          "SWU-C-DID",
+          "SWU-C-CLOCK",
+          "SWU-C-SYNTHETIC-SOURCE",
+          "SWU-C-ROUTINE",
+          "SWU-C-ROUTINE-RESULTS",
+          "SWU-C-BOUNDARY"
+        ],
+        "rationale": "Recheck synthetic observations and routine stores. Existing units retain the pinned source. Host results support construction only.",
+        "status": "covered",
+        "target": "TASK-DATA"
+      },
+      {
+        "outputs": [
           "SWU-C-TRANSPORT-MESSAGE",
           "SWU-C-TRANSPORT-FLOW",
           "SWU-C-TRANSPORT-TIMERS"
@@ -626,19 +639,6 @@
         "rationale": "Recheck dispatch, session and demo security. Existing units retain the pinned source. Host results support construction only.",
         "status": "covered",
         "target": "TASK-UDS"
-      },
-      {
-        "outputs": [
-          "SWU-C-DID",
-          "SWU-C-CLOCK",
-          "SWU-C-SYNTHETIC-SOURCE",
-          "SWU-C-ROUTINE",
-          "SWU-C-ROUTINE-RESULTS",
-          "SWU-C-BOUNDARY"
-        ],
-        "rationale": "Recheck synthetic observations and routine stores. Existing units retain the pinned source. Host results support construction only.",
-        "status": "covered",
-        "target": "TASK-DATA"
       }
     ],
     "files": [
@@ -3589,7 +3589,7 @@
     "eligibility": {
       "prerequisites": [],
       "stale": true,
-      "status": "awaiting_evaluation"
+      "status": "awaiting_review"
     },
     "evidence": {
       "build": {
@@ -3609,7 +3609,7 @@
       },
       "semantic_evaluation": {
         "findings": 0,
-        "status": "pending"
+        "status": "completed"
       }
     },
     "open_items": [
@@ -3698,10 +3698,10 @@
         "target": null
       }
     ],
-    "proposal_digest": "53638d868437916cf7b1b21bae3ccb57048ea48a46325c995a362aca645d24af",
-    "revision": "9cff3537387a5f88051fdd313cf902ef4d2bf7892fa8ff8794605e001f62f488",
+    "proposal_digest": "4bd19d2994f7a632e82a9c7b465be8870de1dd235aa13272d213ad41da53d8e5",
+    "revision": "53a79bcf2de10c6c3900c7a00cf9d206b623910ba4706b6dcf4384764e67926e",
     "run": "RUN-e21bf306d2ad42968c699c914de66bb6",
-    "status": "awaiting_evaluation",
+    "status": "awaiting_review",
     "upstream_runs": {
       "analyze-safety": "RUN-b44718a7cc364e1e8b2a4e7e82405702",
       "extract-reqs": "RUN-212515d17acd4990a27bf10b67033e81",
