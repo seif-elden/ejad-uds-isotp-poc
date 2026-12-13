@@ -14,6 +14,10 @@ An approval applies to the recorded revision. Working-file edits and Git commits
 
 ## Scope and inputs
 
+Current workflow status: **approved** · earlier baseline affected: **False**
+
+Prerequisite reviews/work: none.
+
 | Upstream stage | Approved run |
 |---|---|
 | extract-reqs | RUN-212515d17acd4990a27bf10b67033e81 |
