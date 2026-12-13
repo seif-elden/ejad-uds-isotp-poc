@@ -3585,7 +3585,7 @@
         "status": "pass"
       }
     ],
-    "change_summary": "Editable draft carried from RUN-e21bf306d2ad42968c699c914de66bb6 for revalidation against the new inputs. Previous execution verdicts and approvals were not imported.",
+    "change_summary": "Editable draft carried from RUN-9a46f1af60d6479bb0b33ac6246500ae for revalidation against the new inputs. Previous execution verdicts and approvals were not imported.",
     "eligibility": {
       "prerequisites": [],
       "stale": true,
@@ -3600,7 +3600,7 @@
     "open_items": [],
     "proposal_digest": "4bd19d2994f7a632e82a9c7b465be8870de1dd235aa13272d213ad41da53d8e5",
     "revision": null,
-    "run": "RUN-9a46f1af60d6479bb0b33ac6246500ae",
+    "run": "RUN-e331fce38885466ea41e711c3fb6f0ad",
     "status": "drafting",
     "upstream_runs": {
       "analyze-safety": "RUN-b44718a7cc364e1e8b2a4e7e82405702",
