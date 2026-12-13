@@ -1,0 +1,10 @@
+PASS initial ready receiver sends CTS
+PASS resource loss at later BS=8 boundary sends first WAIT
+PASS later boundary sends second WAIT
+PASS later boundary sends third WAIT
+PASS later boundary exhausts WFTmax without a fourth WAIT
+PASS second transfer enters WAIT at later block
+PASS resource recovery issues CTS
+PASS CF before CTS confirmation is ignored
+PASS CF accepted after CTS confirmation
+0 later-block WAIT checks failed

@@ -1,0 +1,2 @@
+long_transfer: third_CF=1 active=1 result=0; expected third_CF=1 result=0
+reserved_STmin_next_block: immediate_CF=0 stmin_ns=127000000; expected immediate_CF=0 stmin_ns=127000000

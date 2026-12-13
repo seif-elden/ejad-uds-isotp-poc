@@ -1,0 +1,60 @@
+PASS F1A0 absent 14-byte vector
+PASS F1A0 incomplete present-invalid vector
+PASS F1A0 out-of-range present-invalid vector
+PASS F1A0 valid 14-byte vector
+PASS mixed supported and unsupported DIDs
+PASS RID 0201 exact four-byte start response
+PASS RID 0201 completes synchronously; stop remains unsupported
+PASS RID 0201 start-to-results retained result
+PASS RID 0202 synthetic start response
+PASS RID 0202 stop keeps RID-local result
+PASS RID 0202 results available after stop
+PASS synthetic context invalidates RID 0202 only
+PASS RID 0202 valid model feedback fields
+PASS RID 0202 stop preserves valid observed feedback
+PASS RID 0201 unavailable in default session returns NRC 31
+PASS locked routine returns NRC 33 before control execution
+PASS one-byte SecurityAccess returns unsuppressed length NRC without state change
+PASS one-byte RoutineControl returns unsuppressed length NRC without state change
+PASS suppressed positive session transition applies without a response
+PASS suppressed positive extended-session transition
+PASS session change waits for response confirmation
+PASS session transition commits after response confirmation
+PASS F1A0 unavailable in default session
+PASS demonstration security seed response
+PASS demonstration key unlocks level 01
+PASS extended identifier sharing the 11-bit value is rejected
+PASS remote frame sharing the 11-bit value is rejected
+PASS raw CAN SF request enters UDS and emits ISO-TP FF response
+PASS unrelated CAN identifier is filtered without aborting TX
+PASS FC is ignored until outgoing FF confirmation
+PASS reserved STmin decodes to 127 ms after confirmation
+PASS STmin minimum is not shortened
+PASS CF sent after confirmation-anchored reserved STmin
+PASS raw CAN request invokes F1A0 handler and emits response FF
+PASS FC is ignored before outgoing FF confirmation
+PASS ISO-TP response CF sequence starts at one with BS=1
+PASS sender waits at negotiated block boundary
+PASS sender resumes at next CTS and wraps CF sequence
+PASS wire response reassembles to the exact absent F1A0 vector
+PASS FF starts bounded receive and sends CTS
+PASS unrelated ID does not abort active RX
+PASS request CF is held until server CTS confirmation
+PASS complete reassembled UDS request reaches routine handler
+PASS FF starts bounded receive and sends CTS
+PASS N_Cr timeout clears partial payload with N_TIMEOUT_Cr
+PASS raw request at S3 boundary expires session before UDS dispatch
+PASS N_Bs expiry takes priority over FC at the same event boundary
+PASS N_Cr expiry takes priority over CF at the same event boundary
+PASS session response awaits link confirmation
+PASS late L_Data confirmation times out with N_TIMEOUT_A and no session commit
+PASS repeated F190 starts a multi-block response for transfer-scoped STmin check
+PASS reserved STmin selects 127 ms for this transfer
+PASS first CF is emitted after reserved STmin
+PASS subsequent CTS cannot shorten reserved STmin fallback
+PASS later-block CF observes retained 127 ms separation
+PASS long-transfer timer regression starts repeated-DID response
+PASS first CF follows CTS after 600 ms
+PASS second CF continues after a fresh 600 ms interval
+PASS third CF is not aborted by the prior interval deadline
+All focused construction checks passed

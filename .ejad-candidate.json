@@ -1,0 +1,11 @@
+{
+  "checkpoints": {
+    "swe3": {
+      "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
+      "revision": "f99d7ef030ad28bfe049419b2c4b6387be825dcabe2aef5f38a2aefb15fbb138",
+      "run": "RUN-4c11c3cc948146a5bcd02d00e4de6ec4",
+      "status": "awaiting_review"
+    }
+  },
+  "note": "Git checkpoints preserve work. Only the recorded exact engineering review establishes approval."
+}

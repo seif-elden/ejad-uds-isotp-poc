@@ -1,0 +1,2 @@
+block boundary: resource_available=0 has_frame=1 PCI=0x31 waiting_resource=1 wait_count=1
+expected: WAIT PCI=0x31, waiting_resource=1, wait_count=1
