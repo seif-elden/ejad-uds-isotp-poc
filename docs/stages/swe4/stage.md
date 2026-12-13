@@ -4,17 +4,17 @@ Document format: `ejad-stage-v1`
 
 ## Review identity
 
-Status: **drafting**
+Status: **awaiting_evaluation**
 
 Run: `RUN-6d381fd325fc48d1aaa0ce6817150f95`
 
-Exact submitted revision: `3970ba0b8a87e2d27d8881acae62ffaa3b942c54abd1bc34cc4fe9e771a8c6ad`
+Exact submitted revision: `4123a3767a41b927fe04db38b855bebdfacb0b4b4bed7fd78260d9d0ce2b60f5`
 
 An approval applies to the recorded revision. Working-file edits and Git commits do not establish approval.
 
 ## Scope and inputs
 
-Current workflow status: **drafting** · earlier baseline affected: **False**
+Current workflow status: **awaiting_evaluation** · earlier baseline affected: **False**
 
 Prerequisite reviews/work: none.
 
@@ -31,7 +31,7 @@ Prerequisite reviews/work: none.
 
 ## Changes
 
-72 engineering records. Exact revision and verification status are shown above.
+75 engineering records. Exact revision and verification status are shown above.
 
 ## Engineering records
 
@@ -209,6 +209,18 @@ Kind: `unit_test_case` · Owner: `seif`
 - **inputs:** Send SID 22 with no DID and with an odd DID-byte count. Request supported F190 plus one unsupported DID. Request only DIDs unavailable in the active session. Send valid one-DID and multi-DID ReadDataByIdentifier requests. Request F190 twice in one request. Read each supported DID and inspect raw response. Read F190 in default and extended sessions.
 - **test function:** test_did_grammar_order_and_mixed_support
 
+### UT-EXACT-SESSION-CAPACITY · Exact session capacity
+
+Exact session capacity. No transition on insufficient capacity. Exactly six bytes return 50 03 00 32 01 F4.
+
+Kind: `unit_test_case` · Owner: `seif`
+
+- **covers:** ["SR-SESSION-CHK-SYS-DSC-RESPONSE"]
+- **expected:** No transition on insufficient capacity. Exactly six bytes return 50 03 00 32 01 F4.
+- **file:** test_ejad_units.c
+- **inputs:** Request extended session with five and six response bytes available.
+- **test function:** test_exact_session_capacity
+
 ### UT-F190-EXACT-CAPACITY · F190 exact capacity
 
 F190 exact capacity. Inspect the RH-01 hypothetical AB-01 scope, current review ledger and synthetic-only data paths alongside the vectors. No physical effects, real safety classification or acceptance claim. Check original sample identity, byte order and unavailable freshness.
@@ -280,6 +292,18 @@ Kind: `unit_test_case` · Owner: `seif`
 - **file:** test_ejad_units.c
 - **inputs:** Read F1A0 with complete valid sample demand=50, rpm=500, temperature=−100 deci°C, sequence=42. Request F1A0 in extended session after demo level 01 unlock.
 - **test function:** test_f1a0_valid_boundaries_and_vector
+
+### UT-FC-PADDING-REJECTED · Fc padding rejected
+
+Fc padding rejected. Reject malformed FC, emit no CF and terminate active transmission.
+
+Kind: `unit_test_case` · Owner: `seif`
+
+- **covers:** ["SR-PLATFORM-CHK-PADDING-RX", "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-TX"]
+- **expected:** Reject malformed FC, emit no CF and terminate active transmission.
+- **file:** test_ejad_units.c
+- **inputs:** In active sender FC wait, place a nonzero byte at each unused offset 3 through 7 of CTS.
+- **test function:** test_fc_padding_rejected
 
 ### UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER · Fc wait restarts bs and unrelated frames filter
 
@@ -412,6 +436,18 @@ Kind: `unit_test_case` · Owner: `seif`
 - **file:** test_ejad_units.c
 - **inputs:** Observe the configured bench link and CAN frame IDs. Exchange a request and response on the configured normal-addressed path.
 - **test function:** test_platform_ids_and_padding
+
+### UT-RESERVED-FLOW-STATUS · Reserved flow status
+
+Reserved flow status. Separate received WAIT from receiver WAIT exhaustion. Check confirmation order, pacing, expiry and recovery. Injected times demonstrate logical sequencing only. Physical timing and peer observations require later evidence.
+
+Kind: `unit_test_case` · Owner: `seif`
+
+- **covers:** ["SR-TRANSPORT-FLOW-CHK-SYS-TP-FS-ERROR"]
+- **expected:** Abort and report N_INVALID_FS; do not treat as CTS, WAIT, or overflow.
+- **file:** test_ejad_units.c
+- **inputs:** Inject reserved FC FlowStatus 3–15 during active transmission.
+- **test function:** test_reserved_flow_status
 
 ### UT-RESERVED-PCI · Reserved pci
 
@@ -1050,6 +1086,8 @@ Kind: `unit_test_case` · Owner: `seif`
 | UT-WRONG-KEY-TYPES-AND-RESERVED | derives_from | SR-SECURITY |  |
 | UT-COMPLETE-ROUTINE-GRAMMAR | realizes | MEASURE-SERVICES |  |
 | UT-COMPLETE-ROUTINE-GRAMMAR | derives_from | SR-ROUTINE |  |
+| UT-EXACT-SESSION-CAPACITY | realizes | MEASURE-SERVICES |  |
+| UT-EXACT-SESSION-CAPACITY | derives_from | SR-SESSION |  |
 | MEASURE-CAN | verifies | SWU-C-BOUNDARY |  |
 | MEASURE-CAN | verifies | SWU-C-PLATFORM |  |
 | MEASURE-CAN | verifies | SWU-C-ROUTINE |  |
@@ -1152,6 +1190,11 @@ Kind: `unit_test_case` · Owner: `seif`
 | UT-INJECTED-RECEIVER-BR-AR-BUDGET | derives_from | SR-TRANSPORT-TIMERS |  |
 | UT-INJECTED-SENDER-CS-AS-BUDGET | realizes | MEASURE-FLOW |  |
 | UT-INJECTED-SENDER-CS-AS-BUDGET | derives_from | SR-TRANSPORT-TIMERS |  |
+| UT-FC-PADDING-REJECTED | realizes | MEASURE-FLOW |  |
+| UT-FC-PADDING-REJECTED | derives_from | SR-PLATFORM |  |
+| UT-FC-PADDING-REJECTED | derives_from | SR-TRANSPORT-FLOW |  |
+| UT-RESERVED-FLOW-STATUS | realizes | MEASURE-FLOW |  |
+| UT-RESERVED-FLOW-STATUS | derives_from | SR-TRANSPORT-FLOW |  |
 | MEASURE-INSPECTION | verifies | SWU-C-CLIENT |  |
 | MEASURE-INSPECTION | verifies | SWU-C-PLATFORM |  |
 | MEASURE-INSPECTION | verifies | SWU-C-BOUNDARY |  |
@@ -1163,17 +1206,12 @@ Kind: `unit_test_case` · Owner: `seif`
 
 | Evidence | Recorded result |
 |---|---|
-| semantic_evaluation | {"findings": 0, "status": "not-run"} |
-| unit_verification | {"case_results": {"pass": 66}, "details": "factory results RUN-6d381fd325fc48d1aaa0ce6817150f95 unit_verification", "environment": "host", "mutation": {"invalid": 0, "killed": 23, "not-run": 0, "score": 0.766667, "selected": 30, "survived": 7}, "snapshot_id": "127c88c1f2aaca0f2b3dfe349a34e5fcad738aa928ae5b9b95646b27dfef34d6", "static_analysis": "pass", "status": "pass"} |
+| documentation_quality | {"advisories": [], "errors": [], "records": 75, "status": "pass"} |
+| semantic_evaluation | {"findings": 0, "status": "pending"} |
+| unit_verification | {"case_results": {"pass": 69}, "details": "factory results RUN-6d381fd325fc48d1aaa0ce6817150f95 unit_verification", "environment": "host", "mutation": {"invalid": 0, "killed": 28, "not-run": 0, "score": 0.933333, "selected": 30, "survived": 2}, "snapshot_id": "a446cb570160317e475f2b085ee559f3fe3434b7e36208b78963d97374d13c15", "static_analysis": "pass", "status": "pass"} |
 
 Measured coverage follows its actual source scope. Mapped checks and missing fixtures are not executed passes.
 
 ## Open items and decisions
 
-- {"blocking": true, "description": "UVF-d8f5fab3a721b391324f3284 · Mutant < → <= at src/ejad_server.c:268:13 survived UT-COMPLETE-PAYLOAD-SERVICE-ALLOWLIST, UT-SESSION-EXPIRY-TRANSITION, UT-SESSION-REENTRY-RETAINS-MODEL-CONTEXT, UT-SESSION-START-CONFIRMATION-AND-SUPPRESSION Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-a03a122c8a7d6300271dd408 · Mutant 0 → 1 at src/ejad_server.c:310:13 survived UT-SECURITY-SEED-AND-KEY Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-a472dd5788e70399cd1e7944 · Mutant == → != at src/ejad_server.c:407:25 survived UT-SESSION-SERVICE-ELIGIBILITY Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-37d7dbf4c32ee898e9952744 · Mutant < → <= at src/ejad_server.c:497:13 survived UT-COMPLETE-PAYLOAD-SERVICE-ALLOWLIST, UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-FC-WAIT-THEN-CTS-RELEASES-SENDER, UT-INJECTED-SENDER-CS-AS-BUDGET, UT-N-AS-CONFIRMATION-FAILURE-AND-STATE-CLEANUP, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY, UT-PLATFORM-IDS-AND-PADDING, UT-TRANSPORT-TIMEOUT-AND-RECOVERY, UT-TX-ADAPTS-CHANGED-CTS-POLICY, UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS, UT-TX-ALL-VALID-MILLISECOND-STMIN-ENCODINGS, UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK, UT-TX-FLOW-CONTROL-BLOCK-SIZE-AND-RESERVED-STMIN, UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER, UT-TX-WAIT-INVALID-FS-AND-OVERFLOW, UT-UNEXPECTED-SF-IGNORED-DURING-TRANSMIT Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-0d1eb45ffa9f4d9a1acb5c39 · Mutant 0U → 1U at src/ejad_server.c:525:26 survived UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-f9774e2dfc4e7d4c7899c91a · Mutant 3U → 4U at src/ejad_server.c:583:33 survived UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-FC-WAIT-THEN-CTS-RELEASES-SENDER, UT-INJECTED-SENDER-CS-AS-BUDGET, UT-TX-ADAPTS-CHANGED-CTS-POLICY, UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS, UT-TX-ALL-VALID-MILLISECOND-STMIN-ENCODINGS, UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK, UT-TX-FLOW-CONTROL-BLOCK-SIZE-AND-RESERVED-STMIN, UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER, UT-TX-WAIT-INVALID-FS-AND-OVERFLOW Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-3b424d0b841f7dfbcf7a590f · Mutant 0U → 1U at src/ejad_server.c:630:69 survived UT-CF-LAST-PAYLOAD-BYTE, UT-CF-NONZERO-PADDING-BLOCKS-DISPATCH, UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-FC-WAIT-THEN-CTS-RELEASES-SENDER, UT-INJECTED-RECEIVER-BR-AR-BUDGET, UT-INJECTED-SENDER-CS-AS-BUDGET, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY, UT-RX-LATER-BLOCK-RESOURCE-LOSS-SENDS-WAIT, UT-RX-LATER-BLOCK-WAIT-EXHAUSTION-NO-FOURTH, UT-RX-LATER-BLOCK-WAIT-RECOVERY-REQUIRES-CTS-CONFIRMATION, UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY, UT-RX-REASSEMBLY-SEQUENCE-AND-RECOVERY, UT-RX-REPLACE-AND-SHORT-CF, UT-SESSION-EXPIRY-TRANSITION, UT-SESSION-REENTRY-RETAINS-MODEL-CONTEXT, UT-SESSION-START-CONFIRMATION-AND-SUPPRESSION, UT-TRANSPORT-TIMEOUT-AND-RECOVERY, UT-TX-ADAPTS-CHANGED-CTS-POLICY, UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS, UT-TX-ALL-VALID-MILLISECOND-STMIN-ENCODINGS, UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK, UT-TX-FLOW-CONTROL-BLOCK-SIZE-AND-RESERVED-STMIN, UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER, UT-TX-WAIT-INVALID-FS-AND-OVERFLOW, UT-UNEXPECTED-FC-IGNORED-DURING-RECEIVE, UT-UNEXPECTED-SF-IGNORED-DURING-TRANSMIT Next: justify it, add or correct a test, or route a fix to SWE.3."}
+No new item recorded in this document; inherited holds remain governed by the runtime.

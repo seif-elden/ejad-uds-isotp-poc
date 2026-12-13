@@ -262,7 +262,18 @@
         "working_file": "tests/unit/test_ejad_units.c"
       }
     ],
-    "finding_dispositions": [],
+    "finding_dispositions": [
+      {
+        "decision": "justify",
+        "finding": "UVF-a472dd5788e70399cd1e7944",
+        "rationale": "At ejad_server.c line 407 both ternary arms are NRC_SERVICE_SESSION. Inverting the pure local SID comparison changes neither the returned NRC nor state. The default 27 01 case asserts the full 7F 27 7F response."
+      },
+      {
+        "decision": "justify",
+        "finding": "UVF-37d7dbf4c32ee898e9952744",
+        "rationale": "At ejad_server.c line 497 start_tx already returned for n <= 7. Only segmented payloads reach the six-byte FF copy. Both predicates choose 6 there, and even at the unreachable equality n and 6 coincide."
+      }
+    ],
     "records": [
       {
         "data": {
@@ -1644,6 +1655,33 @@
       },
       {
         "data": {
+          "covers": [
+            "SR-SESSION-CHK-SYS-DSC-RESPONSE"
+          ],
+          "expected": "No transition on insufficient capacity. Exactly six bytes return 50 03 00 32 01 F4.",
+          "file": "test_ejad_units.c",
+          "inputs": "Request extended session with five and six response bytes available.",
+          "test_function": "test_exact_session_capacity"
+        },
+        "evidence": [],
+        "id": "UT-EXACT-SESSION-CAPACITY",
+        "kind": "unit_test_case",
+        "links": [
+          {
+            "relation": "realizes",
+            "target": "MEASURE-SERVICES"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SR-SESSION"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Exact session capacity. No transition on insufficient capacity. Exactly six bytes return 50 03 00 32 01 F4.",
+        "title": "Exact session capacity"
+      },
+      {
+        "data": {
           "acceptance": "Use physical CAN frames and inspect exact PCI, addressing, padding, sequence and errors. No partial dispatch or functional-addressing claim.",
           "entry": "Build frozen SWE.3 candidate ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c with the registered C cases.",
           "environment": "Linux x86_64 host, GCC C11 and factory unit runner with isolated processes and simulated protocol times.",
@@ -2732,6 +2770,65 @@
       },
       {
         "data": {
+          "covers": [
+            "SR-PLATFORM-CHK-PADDING-RX",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-TX"
+          ],
+          "expected": "Reject malformed FC, emit no CF and terminate active transmission.",
+          "file": "test_ejad_units.c",
+          "inputs": "In active sender FC wait, place a nonzero byte at each unused offset 3 through 7 of CTS.",
+          "test_function": "test_fc_padding_rejected"
+        },
+        "evidence": [],
+        "id": "UT-FC-PADDING-REJECTED",
+        "kind": "unit_test_case",
+        "links": [
+          {
+            "relation": "realizes",
+            "target": "MEASURE-FLOW"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SR-PLATFORM"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SR-TRANSPORT-FLOW"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Fc padding rejected. Reject malformed FC, emit no CF and terminate active transmission.",
+        "title": "Fc padding rejected"
+      },
+      {
+        "data": {
+          "covers": [
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-FS-ERROR"
+          ],
+          "expected": "Abort and report N_INVALID_FS; do not treat as CTS, WAIT, or overflow.",
+          "file": "test_ejad_units.c",
+          "inputs": "Inject reserved FC FlowStatus 3–15 during active transmission.",
+          "test_function": "test_reserved_flow_status"
+        },
+        "evidence": [],
+        "id": "UT-RESERVED-FLOW-STATUS",
+        "kind": "unit_test_case",
+        "links": [
+          {
+            "relation": "realizes",
+            "target": "MEASURE-FLOW"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SR-TRANSPORT-FLOW"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Reserved flow status. Separate received WAIT from receiver WAIT exhaustion. Check confirmation order, pacing, expiry and recovery. Injected times demonstrate logical sequencing only. Physical timing and peer observations require later evidence.",
+        "title": "Reserved flow status"
+      },
+      {
+        "data": {
           "acceptance": "Check both build and declaration. Inspect SR-BOUNDARY and factory status. SWE.1 95cc0c8ffc80, SWE.2 d96942d23dd9, plan 5776fd1d9507 and SWE.3 b8bc349ba685 are the reviewed baselines. RH-01 under AB-01 remains synthetic and unrated. The profile supplies no vehicle precondition for NRC 22 and no separate supported subfunction restriction for 7E. Default-session SecurityAccess fails at SID eligibility first. Those conditions are not dynamically exercised.",
           "entry": "Frozen candidate ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c. GCC 13.3.0 from the pinned unit root with -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -I. -Isrc -DEJAD_SERVER_STANDALONE src/ejad_server.c src/ejad_main.c -Wl,--no-undefined.",
           "environment": "ELF SHA-256 22f877e762bfc7e8d317225e34e6c5df670564cb9868ef32a1e954ec5631acf2. readelf -d showed only libc.so.6. nm -u showed no Python symbols or loader. Reviewed raw CAN socket, SIOCGIFINDEX and frame write in ejad_server.c. Only C11 application code handles ISO-TP. No physical actuator, flash or reset command in the four service paths.",
@@ -2776,70 +2873,47 @@
   },
   "runtime": {
     "author_checks": [],
-    "change_summary": "72 engineering records. Exact revision and verification status are shown above.",
+    "change_summary": "75 engineering records. Exact revision and verification status are shown above.",
     "eligibility": {
       "prerequisites": [],
       "stale": false,
-      "status": "drafting"
+      "status": "awaiting_evaluation"
     },
     "evidence": {
+      "documentation_quality": {
+        "advisories": [],
+        "errors": [],
+        "records": 75,
+        "status": "pass"
+      },
       "semantic_evaluation": {
         "findings": 0,
-        "status": "not-run"
+        "status": "pending"
       },
       "unit_verification": {
         "case_results": {
-          "pass": 66
+          "pass": 69
         },
         "details": "factory results RUN-6d381fd325fc48d1aaa0ce6817150f95 unit_verification",
         "environment": "host",
         "mutation": {
           "invalid": 0,
-          "killed": 23,
+          "killed": 28,
           "not-run": 0,
-          "score": 0.766667,
+          "score": 0.933333,
           "selected": 30,
-          "survived": 7
+          "survived": 2
         },
-        "snapshot_id": "127c88c1f2aaca0f2b3dfe349a34e5fcad738aa928ae5b9b95646b27dfef34d6",
+        "snapshot_id": "a446cb570160317e475f2b085ee559f3fe3434b7e36208b78963d97374d13c15",
         "static_analysis": "pass",
         "status": "pass"
       }
     },
-    "open_items": [
-      {
-        "blocking": true,
-        "description": "UVF-d8f5fab3a721b391324f3284 · Mutant < → <= at src/ejad_server.c:268:13 survived UT-COMPLETE-PAYLOAD-SERVICE-ALLOWLIST, UT-SESSION-EXPIRY-TRANSITION, UT-SESSION-REENTRY-RETAINS-MODEL-CONTEXT, UT-SESSION-START-CONFIRMATION-AND-SUPPRESSION Next: justify it, add or correct a test, or route a fix to SWE.3."
-      },
-      {
-        "blocking": true,
-        "description": "UVF-a03a122c8a7d6300271dd408 · Mutant 0 → 1 at src/ejad_server.c:310:13 survived UT-SECURITY-SEED-AND-KEY Next: justify it, add or correct a test, or route a fix to SWE.3."
-      },
-      {
-        "blocking": true,
-        "description": "UVF-a472dd5788e70399cd1e7944 · Mutant == → != at src/ejad_server.c:407:25 survived UT-SESSION-SERVICE-ELIGIBILITY Next: justify it, add or correct a test, or route a fix to SWE.3."
-      },
-      {
-        "blocking": true,
-        "description": "UVF-37d7dbf4c32ee898e9952744 · Mutant < → <= at src/ejad_server.c:497:13 survived UT-COMPLETE-PAYLOAD-SERVICE-ALLOWLIST, UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-FC-WAIT-THEN-CTS-RELEASES-SENDER, UT-INJECTED-SENDER-CS-AS-BUDGET, UT-N-AS-CONFIRMATION-FAILURE-AND-STATE-CLEANUP, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY, UT-PLATFORM-IDS-AND-PADDING, UT-TRANSPORT-TIMEOUT-AND-RECOVERY, UT-TX-ADAPTS-CHANGED-CTS-POLICY, UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS, UT-TX-ALL-VALID-MILLISECOND-STMIN-ENCODINGS, UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK, UT-TX-FLOW-CONTROL-BLOCK-SIZE-AND-RESERVED-STMIN, UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER, UT-TX-WAIT-INVALID-FS-AND-OVERFLOW, UT-UNEXPECTED-SF-IGNORED-DURING-TRANSMIT Next: justify it, add or correct a test, or route a fix to SWE.3."
-      },
-      {
-        "blocking": true,
-        "description": "UVF-0d1eb45ffa9f4d9a1acb5c39 · Mutant 0U → 1U at src/ejad_server.c:525:26 survived UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY Next: justify it, add or correct a test, or route a fix to SWE.3."
-      },
-      {
-        "blocking": true,
-        "description": "UVF-f9774e2dfc4e7d4c7899c91a · Mutant 3U → 4U at src/ejad_server.c:583:33 survived UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-FC-WAIT-THEN-CTS-RELEASES-SENDER, UT-INJECTED-SENDER-CS-AS-BUDGET, UT-TX-ADAPTS-CHANGED-CTS-POLICY, UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS, UT-TX-ALL-VALID-MILLISECOND-STMIN-ENCODINGS, UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK, UT-TX-FLOW-CONTROL-BLOCK-SIZE-AND-RESERVED-STMIN, UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER, UT-TX-WAIT-INVALID-FS-AND-OVERFLOW Next: justify it, add or correct a test, or route a fix to SWE.3."
-      },
-      {
-        "blocking": true,
-        "description": "UVF-3b424d0b841f7dfbcf7a590f · Mutant 0U → 1U at src/ejad_server.c:630:69 survived UT-CF-LAST-PAYLOAD-BYTE, UT-CF-NONZERO-PADDING-BLOCKS-DISPATCH, UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-FC-WAIT-THEN-CTS-RELEASES-SENDER, UT-INJECTED-RECEIVER-BR-AR-BUDGET, UT-INJECTED-SENDER-CS-AS-BUDGET, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY, UT-RX-LATER-BLOCK-RESOURCE-LOSS-SENDS-WAIT, UT-RX-LATER-BLOCK-WAIT-EXHAUSTION-NO-FOURTH, UT-RX-LATER-BLOCK-WAIT-RECOVERY-REQUIRES-CTS-CONFIRMATION, UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY, UT-RX-REASSEMBLY-SEQUENCE-AND-RECOVERY, UT-RX-REPLACE-AND-SHORT-CF, UT-SESSION-EXPIRY-TRANSITION, UT-SESSION-REENTRY-RETAINS-MODEL-CONTEXT, UT-SESSION-START-CONFIRMATION-AND-SUPPRESSION, UT-TRANSPORT-TIMEOUT-AND-RECOVERY, UT-TX-ADAPTS-CHANGED-CTS-POLICY, UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS, UT-TX-ALL-VALID-MILLISECOND-STMIN-ENCODINGS, UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK, UT-TX-FLOW-CONTROL-BLOCK-SIZE-AND-RESERVED-STMIN, UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER, UT-TX-WAIT-INVALID-FS-AND-OVERFLOW, UT-UNEXPECTED-FC-IGNORED-DURING-RECEIVE, UT-UNEXPECTED-SF-IGNORED-DURING-TRANSMIT Next: justify it, add or correct a test, or route a fix to SWE.3."
-      }
-    ],
-    "proposal_digest": "9f0d4dd1b2efa008489411e48acc00c1261fb8b89ea0225b733decceb3f7f6c3",
-    "revision": "3970ba0b8a87e2d27d8881acae62ffaa3b942c54abd1bc34cc4fe9e771a8c6ad",
+    "open_items": [],
+    "proposal_digest": "eb99a99c1a6e7874ca6261e6f600c16aa7657f3fa9cbac4593a2debe466ee1f3",
+    "revision": "4123a3767a41b927fe04db38b855bebdfacb0b4b4bed7fd78260d9d0ce2b60f5",
     "run": "RUN-6d381fd325fc48d1aaa0ce6817150f95",
-    "status": "drafting",
+    "status": "awaiting_evaluation",
     "upstream_runs": {
       "analyze-safety": "RUN-b44718a7cc364e1e8b2a4e7e82405702",
       "extract-reqs": "RUN-212515d17acd4990a27bf10b67033e81",
@@ -2851,7 +2925,7 @@
       "swe3": "RUN-9a46f1af60d6479bb0b33ac6246500ae"
     },
     "working_files": {
-      "tests/unit/test_ejad_units.c": "02c7cdf2d5211fcb7b36819c9868820a388619bc162f0d146f208dd0ee424e29"
+      "tests/unit/test_ejad_units.c": "d71fafffc5b3b4598672c687b92ef2cd179f4c5f78f8e7993780d7944deb0bcf"
     }
   },
   "stage": "swe4"
