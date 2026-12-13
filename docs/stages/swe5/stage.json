@@ -1,0 +1,11 @@
+{
+  "format": "ejad-stage-v1",
+  "proposal": {
+    "dispositions": [],
+    "records": []
+  },
+  "runtime": {
+    "status": "not-started"
+  },
+  "stage": "swe5"
+}
