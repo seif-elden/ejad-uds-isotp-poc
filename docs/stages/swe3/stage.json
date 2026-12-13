@@ -1,0 +1,3656 @@
+{
+  "format": "ejad-stage-v1",
+  "proposal": {
+    "change_resolutions": [
+      {
+        "change": "CHANGE-52775efc03a24b08a2e1b819a8857856",
+        "decision": "updated",
+        "rationale": "Removed the artificial C software unit/obligation for the Python peer and added VO-CLIENT-ACCEPTANCE linked to SR-CLIENT and approved architecture at future_stage swe6, without a software-unit link. All ten peer cases remain pending until engineer-reviewed evidence."
+      },
+      {
+        "change": "CHANGE-f9890c3cc8ea4920a04e9f0985604d64",
+        "decision": "updated",
+        "rationale": "Updated SWU-C-TRANSPORT-FLOW and its C unit implementation with an explicit internal RX resource-readiness state, maximum-three transmitted WAIT behavior, ready-to-CTS recovery, and N_WFT_OVRN/no-fourth-WAIT exhaustion. Preserved existing sender WAIT, reserved-STmin and long-transfer regressions."
+      }
+    ],
+    "dispositions": [
+      {
+        "outputs": [
+          "SWU-C-BOUNDARY",
+          "VO-C-BOUNDARY"
+        ],
+        "rationale": "The unit enforces the diagnostic-only boundary and records no actuator/physical-protection authority. The linked physical protection and effectiveness evidence remains external and open for its qualified owner.",
+        "status": "covered",
+        "target": "ALLOC-COOL-ROAD"
+      },
+      {
+        "outputs": [
+          "SWU-C-BOUNDARY",
+          "VO-C-BOUNDARY"
+        ],
+        "rationale": "The unit enforces the diagnostic-only boundary and records no actuator/physical-protection authority. The linked physical protection and effectiveness evidence remains external and open for its qualified owner.",
+        "status": "covered",
+        "target": "ALLOC-COOL-THERMAL"
+      },
+      {
+        "outputs": [
+          "SWU-C-BOUNDARY",
+          "SWU-C-CLOCK",
+          "SWU-C-DID",
+          "SWU-C-ROUTINE",
+          "VO-C-BOUNDARY",
+          "VO-C-CLOCK",
+          "VO-C-DID",
+          "VO-C-ROUTINE"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "ALLOC-FALSE-ACCESS-EVIDENCE"
+      },
+      {
+        "outputs": [
+          "SWU-C-BOUNDARY",
+          "SWU-C-CLOCK",
+          "SWU-C-DID",
+          "SWU-C-ROUTINE",
+          "SWU-C-SYNTHETIC-SOURCE",
+          "VO-C-BOUNDARY",
+          "VO-C-CLOCK",
+          "VO-C-DID",
+          "VO-C-ROUTINE"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "ALLOC-FALSE-COOLING-EVIDENCE"
+      },
+      {
+        "outputs": [
+          "SWU-C-BOUNDARY",
+          "SWU-C-CLOCK",
+          "SWU-C-DID",
+          "SWU-C-ROUTINE",
+          "SWU-C-SYNTHETIC-SOURCE",
+          "VO-C-BOUNDARY",
+          "VO-C-CLOCK",
+          "VO-C-DID",
+          "VO-C-ROUTINE"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "ALLOC-MODEL-REAL-CONFUSION"
+      },
+      {
+        "outputs": [
+          "SWU-C-BOUNDARY",
+          "VO-C-BOUNDARY"
+        ],
+        "rationale": "The unit enforces the diagnostic-only boundary and records no actuator/physical-protection authority. The linked physical protection and effectiveness evidence remains external and open for its qualified owner.",
+        "status": "covered",
+        "target": "ALLOC-UNINTENDED-MOTION"
+      },
+      {
+        "outputs": [
+          "SWU-C-BOUNDARY",
+          "SWU-C-UDS-COMMON"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "B-BOUNDARY"
+      },
+      {
+        "outputs": [
+          "SWU-C-CLIENT"
+        ],
+        "rationale": "The candidate-side C unit contains only the external-peer boundary declaration. The independent Python peer and all ten ACC acceptance cases remain traced to VO-CLIENT-ACCEPTANCE at SWE.6 and pending until engineer-reviewed evidence.",
+        "status": "covered",
+        "target": "B-CLIENT"
+      },
+      {
+        "outputs": [
+          "SWU-C-CLOCK",
+          "SWU-C-UDS-COMMON"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "B-CLOCK"
+      },
+      {
+        "outputs": [
+          "SWU-C-DID",
+          "SWU-C-UDS-COMMON"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "B-DID"
+      },
+      {
+        "outputs": [
+          "SWU-C-PLATFORM",
+          "SWU-C-UDS-COMMON"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "B-PLATFORM"
+      },
+      {
+        "outputs": [
+          "SWU-C-ROUTINE",
+          "SWU-C-ROUTINE-RESULTS",
+          "SWU-C-UDS-COMMON"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "B-ROUTINE"
+      },
+      {
+        "outputs": [
+          "SWU-C-ROUTINE",
+          "SWU-C-ROUTINE-RESULTS"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "B-ROUTINE-RESULTS"
+      },
+      {
+        "outputs": [
+          "SWU-C-SECURITY",
+          "SWU-C-UDS-COMMON"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "B-SECURITY"
+      },
+      {
+        "outputs": [
+          "SWU-C-ROUTINE",
+          "SWU-C-ROUTINE-RESULTS",
+          "SWU-C-SECURITY",
+          "SWU-C-SESSION",
+          "SWU-C-UDS-COMMON"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "B-SESSION"
+      },
+      {
+        "outputs": [
+          "SWU-C-TRANSPORT-FLOW",
+          "SWU-C-UDS-COMMON"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "B-TRANSPORT-FLOW"
+      },
+      {
+        "outputs": [
+          "SWU-C-TRANSPORT-MESSAGE",
+          "SWU-C-UDS-COMMON"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "B-TRANSPORT-MESSAGE"
+      },
+      {
+        "outputs": [
+          "SWU-C-TRANSPORT-TIMERS",
+          "SWU-C-UDS-COMMON"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "B-TRANSPORT-TIMERS"
+      },
+      {
+        "outputs": [
+          "SWU-C-PLATFORM",
+          "SWU-C-ROUTINE",
+          "SWU-C-TRANSPORT-FLOW",
+          "SWU-C-TRANSPORT-MESSAGE",
+          "SWU-C-UDS-COMMON"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "B-UDS-COMMON"
+      },
+      {
+        "outputs": [
+          "SWU-C-PLATFORM"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "BUD-PLATFORM"
+      },
+      {
+        "outputs": [
+          "SWU-C-SECURITY"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "BUD-SECURITY"
+      },
+      {
+        "outputs": [
+          "SWU-C-SESSION"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "BUD-SESSION"
+      },
+      {
+        "outputs": [
+          "SWU-C-TRANSPORT-FLOW"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "BUD-TRANSPORT-FLOW"
+      },
+      {
+        "outputs": [
+          "SWU-C-DID",
+          "SWU-C-TRANSPORT-MESSAGE"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "BUD-TRANSPORT-MESSAGE"
+      },
+      {
+        "outputs": [
+          "SWU-C-TRANSPORT-TIMERS"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "BUD-TRANSPORT-TIMERS"
+      },
+      {
+        "outputs": [
+          "SWU-C-UDS-COMMON"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "BUD-UDS-COMMON"
+      },
+      {
+        "outputs": [
+          "SWU-C-BOUNDARY"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "C-BOUNDARY"
+      },
+      {
+        "outputs": [
+          "SWU-C-CLIENT"
+        ],
+        "rationale": "The candidate-side C unit contains only the external-peer boundary declaration. The independent Python peer and all ten ACC acceptance cases remain traced to VO-CLIENT-ACCEPTANCE at SWE.6 and pending until engineer-reviewed evidence.",
+        "status": "covered",
+        "target": "C-CLIENT"
+      },
+      {
+        "outputs": [
+          "SWU-C-CLOCK"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "C-CLOCK"
+      },
+      {
+        "outputs": [
+          "SWU-C-DID"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "C-DID"
+      },
+      {
+        "outputs": [
+          "SWU-C-PLATFORM"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "C-PLATFORM"
+      },
+      {
+        "outputs": [
+          "SWU-C-ROUTINE"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "C-ROUTINE"
+      },
+      {
+        "outputs": [
+          "SWU-C-ROUTINE-RESULTS"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "C-ROUTINE-RESULTS"
+      },
+      {
+        "outputs": [
+          "SWU-C-SECURITY"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "C-SECURITY"
+      },
+      {
+        "outputs": [
+          "SWU-C-SESSION"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "C-SESSION"
+      },
+      {
+        "outputs": [
+          "SWU-C-SYNTHETIC-SOURCE"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "C-SYNTHETIC-SOURCE"
+      },
+      {
+        "outputs": [
+          "SWU-C-TRANSPORT-FLOW"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "C-TRANSPORT-FLOW"
+      },
+      {
+        "outputs": [
+          "SWU-C-TRANSPORT-MESSAGE"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "C-TRANSPORT-MESSAGE"
+      },
+      {
+        "outputs": [
+          "SWU-C-TRANSPORT-TIMERS"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "C-TRANSPORT-TIMERS"
+      },
+      {
+        "outputs": [
+          "SWU-C-UDS-COMMON"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "C-UDS-COMMON"
+      },
+      {
+        "outputs": [
+          "SWU-C-BOUNDARY"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "IF-BOUNDARY"
+      },
+      {
+        "outputs": [
+          "SWU-C-CLIENT"
+        ],
+        "rationale": "The candidate-side C unit contains only the external-peer boundary declaration. The independent Python peer and all ten ACC acceptance cases remain traced to VO-CLIENT-ACCEPTANCE at SWE.6 and pending until engineer-reviewed evidence.",
+        "status": "covered",
+        "target": "IF-CLIENT"
+      },
+      {
+        "outputs": [
+          "SWU-C-CLOCK"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "IF-CLOCK"
+      },
+      {
+        "outputs": [
+          "SWU-C-DID"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "IF-DID"
+      },
+      {
+        "outputs": [
+          "SWU-C-PLATFORM"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "IF-PLATFORM"
+      },
+      {
+        "outputs": [
+          "SWU-C-ROUTINE",
+          "SWU-C-ROUTINE-RESULTS"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "IF-ROUTINE"
+      },
+      {
+        "outputs": [
+          "SWU-C-ROUTINE",
+          "SWU-C-ROUTINE-RESULTS"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "IF-ROUTINE-RESULTS"
+      },
+      {
+        "outputs": [
+          "SWU-C-SECURITY"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "IF-SECURITY"
+      },
+      {
+        "outputs": [
+          "SWU-C-ROUTINE-RESULTS",
+          "SWU-C-SESSION"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "IF-SESSION"
+      },
+      {
+        "outputs": [
+          "SWU-C-CLOCK",
+          "SWU-C-SYNTHETIC-SOURCE"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "IF-SYNTHETIC-OBSERVATION"
+      },
+      {
+        "outputs": [
+          "SWU-C-TRANSPORT-FLOW"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "IF-TRANSPORT-FLOW"
+      },
+      {
+        "outputs": [
+          "SWU-C-TRANSPORT-MESSAGE"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "IF-TRANSPORT-MESSAGE"
+      },
+      {
+        "outputs": [
+          "SWU-C-TRANSPORT-TIMERS"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "IF-TRANSPORT-TIMERS"
+      },
+      {
+        "outputs": [
+          "SWU-C-UDS-COMMON"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "IF-UDS-COMMON"
+      },
+      {
+        "outputs": [
+          "SWU-C-BOUNDARY",
+          "VO-C-BOUNDARY"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "SR-BOUNDARY"
+      },
+      {
+        "outputs": [
+          "VO-CLIENT-ACCEPTANCE"
+        ],
+        "rationale": "The external Python peer and its accepted raw-byte/state/timing criteria are carried by VO-CLIENT-ACCEPTANCE at SWE.6. All ten ACC cases, pins, fixture identities, and engineer-reviewed pending status are retained; no C unit or boundary constant claims peer acceptance.",
+        "status": "covered",
+        "target": "SR-CLIENT"
+      },
+      {
+        "outputs": [
+          "SWU-C-CLOCK",
+          "SWU-C-SYNTHETIC-SOURCE",
+          "VO-C-CLOCK",
+          "VO-IF-SYNTHETIC-OBSERVATION"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "SR-CLOCK"
+      },
+      {
+        "outputs": [
+          "SWU-C-DID",
+          "VO-C-DID"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "SR-DID"
+      },
+      {
+        "outputs": [
+          "SWU-C-PLATFORM",
+          "VO-C-PLATFORM"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "SR-PLATFORM"
+      },
+      {
+        "outputs": [
+          "SWU-C-ROUTINE",
+          "SWU-C-ROUTINE-RESULTS",
+          "VO-C-ROUTINE",
+          "VO-C-ROUTINE-RESULTS"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "SR-ROUTINE"
+      },
+      {
+        "outputs": [
+          "SWU-C-SECURITY",
+          "VO-C-SECURITY"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "SR-SECURITY"
+      },
+      {
+        "outputs": [
+          "SWU-C-SESSION",
+          "VO-C-SESSION"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "SR-SESSION"
+      },
+      {
+        "outputs": [
+          "SWU-C-TRANSPORT-FLOW",
+          "VO-C-TRANSPORT-FLOW"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "SR-TRANSPORT-FLOW"
+      },
+      {
+        "outputs": [
+          "SWU-C-TRANSPORT-MESSAGE",
+          "VO-C-TRANSPORT-MESSAGE"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "SR-TRANSPORT-MESSAGE"
+      },
+      {
+        "outputs": [
+          "SWU-C-TRANSPORT-TIMERS",
+          "VO-C-TRANSPORT-TIMERS"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "SR-TRANSPORT-TIMERS"
+      },
+      {
+        "outputs": [
+          "SWU-C-UDS-COMMON",
+          "VO-C-UDS-COMMON"
+        ],
+        "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
+        "status": "covered",
+        "target": "SR-UDS-COMMON"
+      }
+    ],
+    "files": [
+      {
+        "base_sha256": null,
+        "path": "src/client_peer_boundary.h",
+        "working_file": "src/client_peer_boundary.h"
+      },
+      {
+        "base_sha256": null,
+        "path": "src/ejad_main.c",
+        "working_file": "src/ejad_main.c"
+      },
+      {
+        "base_sha256": null,
+        "path": "src/ejad_server.c",
+        "working_file": "src/ejad_server.c"
+      },
+      {
+        "base_sha256": null,
+        "path": "src/ejad_server.h",
+        "working_file": "src/ejad_server.h"
+      }
+    ],
+    "issues": [],
+    "local_checks": [
+      {
+        "artifacts": [
+          {
+            "path": "block_wait_review.c",
+            "sha256": "a7b686f546b6ab5b98019145c7b6fd22d3d1b3f62b4a2f6a09d2d31c5b0523bb",
+            "working_file": "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.c"
+          },
+          {
+            "path": "block_wait_review.stdout",
+            "sha256": "0074a40b5f7ce76290beea0ff534a1ccf418e125ec6a57c00d9960a3e06c955a",
+            "working_file": "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.stdout"
+          },
+          {
+            "path": "block_wait_review.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "working_file": "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.stderr"
+          }
+        ],
+        "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
+        "command": "/usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4 -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src/ejad_server.c project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/block_wait_review.c -Wl,--no-undefined -o project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/audit_block_wait_corrected && project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/audit_block_wait_corrected",
+        "detail": "Reran the exact provided reviewer reproducer against the corrected candidate. Resource loss at the later BS=8 boundary emits WAIT (0x31), sets the resource-wait state and begins transmitted WAIT count at one.",
+        "id": "LOCAL-SWE3-AUDIT-BLOCK-WAIT-01",
+        "inputs": [
+          "Exact corrected candidate src/ejad_server.c and src/ejad_server.h",
+          "Frozen C harness; GNU GCC 13 strict C11, ASan and UBSan"
+        ],
+        "status": "pass",
+        "targets": [
+          "SWU-C-TRANSPORT-FLOW",
+          "VO-C-TRANSPORT-FLOW"
+        ]
+      },
+      {
+        "artifacts": [
+          {
+            "path": "repro.c",
+            "sha256": "4619aabaeb9df7ce2e5a09052a9d39dd121208219e1b2243c0a1662aa725f1a2",
+            "working_file": "tests/construction/LOCAL-SWE3-AUDIT-REPRO-01/repro.c"
+          },
+          {
+            "path": "repro.stdout",
+            "sha256": "1b85b09037c71ee7b9d1ca7af1a3ca9dc4b185f86b1a43068054390c18f423c1",
+            "working_file": "tests/construction/LOCAL-SWE3-AUDIT-REPRO-01/repro.stdout"
+          },
+          {
+            "path": "repro.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "working_file": "tests/construction/LOCAL-SWE3-AUDIT-REPRO-01/repro.stderr"
+          }
+        ],
+        "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
+        "command": "/usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4 -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src/ejad_server.c project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/repro.c -Wl,--no-undefined -o project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/audit_repro_corrected2 && project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/audit_repro_corrected2",
+        "detail": "Reran the frozen review reproducer against the corrected candidate. It confirms a valid long transfer remains active beyond one timer interval and reserved STmin stays 127 ms after a later lower-STmin CTS. This is author-side evidence only.",
+        "id": "LOCAL-SWE3-AUDIT-REPRO-01",
+        "inputs": [
+          "review audit supplied /tmp/ejad-swe3-review-audit/repro.c; frozen byte-for-byte as draft/artifacts/repro.c",
+          "submitted src/ejad_server.c/src/ejad_server.h from draft/snapshot/src",
+          "approved-contracts.h copied to /tmp/ejad-build/ejad_approved_contracts.h",
+          "GNU GCC 13 strict C11; ASan+UBSan; link option --no-undefined"
+        ],
+        "status": "pass",
+        "targets": [
+          "SWU-C-TRANSPORT-FLOW",
+          "SWU-C-TRANSPORT-TIMERS"
+        ]
+      },
+      {
+        "artifacts": [
+          {
+            "path": "host_check.c",
+            "sha256": "394524e29c5bf98fab5129db2954cc030c9ef5fb1f8b43a960fb4f0415628545",
+            "working_file": "tests/construction/LOCAL-SWE3-HOST-EXEC-01/host_check.c"
+          },
+          {
+            "path": "host_check.stdout",
+            "sha256": "7c1194525f61341ce5e860d537adf57a5a630b616260288ab422ca9e385494cd",
+            "working_file": "tests/construction/LOCAL-SWE3-HOST-EXEC-01/host_check.stdout"
+          },
+          {
+            "path": "host_check.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "working_file": "tests/construction/LOCAL-SWE3-HOST-EXEC-01/host_check.stderr"
+          }
+        ],
+        "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
+        "command": "/usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4 -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src/ejad_server.c project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/host_check.c -Wl,--no-undefined -o project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/host_check_corrected2 && project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/host_check_corrected2",
+        "detail": "Reran all 59 assertions against the corrected candidate with strict C11, ASan/UBSan and link checking. This includes exact UDS vectors, reserved STmin across subsequent CTS blocks, and the valid 1.8 s transfer timer-restart regression.",
+        "id": "LOCAL-SWE3-HOST-EXEC-01",
+        "inputs": [
+          "submitted C source extracted to draft/snapshot/src; host harness embedded as draft/artifacts/host_check.c SHA256=394524e29c5bf98fab5129db2954cc030c9ef5fb1f8b43a960fb4f0415628545",
+          "approved-contracts.h copied to /tmp/ejad-build/ejad_approved_contracts.h",
+          "GNU GCC 13 strict C11; ASan+UBSan; link option --no-undefined"
+        ],
+        "status": "pass",
+        "targets": [
+          "SWU-C-CLOCK",
+          "SWU-C-DID",
+          "SWU-C-ROUTINE",
+          "SWU-C-ROUTINE-RESULTS",
+          "SWU-C-SECURITY",
+          "SWU-C-SESSION",
+          "SWU-C-TRANSPORT-FLOW",
+          "SWU-C-TRANSPORT-MESSAGE",
+          "SWU-C-TRANSPORT-TIMERS",
+          "SWU-C-UDS-COMMON",
+          "SWU-C-PLATFORM",
+          "SWU-C-SYNTHETIC-SOURCE"
+        ]
+      },
+      {
+        "artifacts": [
+          {
+            "path": "ejad_main.c",
+            "sha256": "4151769691d788a688e2d0b468b01cccb55abc38969ac910a704ba0516a83ca7",
+            "working_file": "tests/construction/LOCAL-SWE3-HOST-SERVER-EXEC-01/ejad_main.c"
+          },
+          {
+            "path": "server_help.stdout",
+            "sha256": "b45712e4454a9093227405dd4ad791f4d7bd8a1c9b8d651870a4b031c3903fc1",
+            "working_file": "tests/construction/LOCAL-SWE3-HOST-SERVER-EXEC-01/server_help.stdout"
+          },
+          {
+            "path": "server_help.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "working_file": "tests/construction/LOCAL-SWE3-HOST-SERVER-EXEC-01/server_help.stderr"
+          }
+        ],
+        "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
+        "command": "/usr/bin/x86_64-linux-gnu-gcc-13 -DEJAD_SERVER_STANDALONE -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4 -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src/ejad_server.c project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/ejad_main.c -Wl,--no-undefined -o project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/ejad_server_corrected2 && project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/ejad_server_corrected2 --help",
+        "detail": "Recompiled and linked the standalone C11 server against the corrected candidate with no unresolved symbols, then ran --help successfully. The SocketCAN runtime was not started.",
+        "id": "LOCAL-SWE3-HOST-SERVER-EXEC-01",
+        "inputs": [
+          "submitted src/ejad_server.c/src/ejad_server.h from draft/snapshot/src",
+          "main entry-point source embedded as draft/artifacts/ejad_main.c",
+          "approved-contracts.h copied to /tmp/ejad-build/ejad_approved_contracts.h",
+          "GNU GCC 13 strict C11; link option --no-undefined"
+        ],
+        "status": "pass",
+        "targets": [
+          "SWU-C-PLATFORM",
+          "SWU-C-TRANSPORT-MESSAGE",
+          "SWU-C-TRANSPORT-FLOW",
+          "SWU-C-UDS-COMMON"
+        ]
+      },
+      {
+        "artifacts": [
+          {
+            "path": "rx_wait_check.c",
+            "sha256": "b9d92be749c12ae69610a0ffd42f6b133629c1eac3ec8a8a8ed581b9d72db0ef",
+            "working_file": "tests/construction/LOCAL-SWE3-RX-WAIT-01/rx_wait_check.c"
+          },
+          {
+            "path": "rx_wait_check.stdout",
+            "sha256": "a385001d7006152e4e6f0b06a7eb05e5a32d2a1d2fc19c7eedf85c7803f06adf",
+            "working_file": "tests/construction/LOCAL-SWE3-RX-WAIT-01/rx_wait_check.stdout"
+          },
+          {
+            "path": "rx_wait_check.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "working_file": "tests/construction/LOCAL-SWE3-RX-WAIT-01/rx_wait_check.stderr"
+          }
+        ],
+        "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
+        "command": "/usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4 -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src/ejad_server.c project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/rx_wait_check.c -Wl,--no-undefined -o project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/rx_wait_initial_corrected2 && project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/rx_wait_initial_corrected2",
+        "detail": "Reran the exact requirements-derived receiver wait/recovery harness against the checkpointed C candidate. Verified three FC.WAIT frames maximum, no fourth frame and N_WFT_OVRN, and readiness recovery to CTS before accepting the complete CF/PDU.",
+        "id": "LOCAL-SWE3-RX-WAIT-01",
+        "inputs": [
+          "Exact corrected candidate src/ejad_server.c and src/ejad_server.h",
+          "Focused host harness; GNU GCC 13 strict C11 with ASan+UBSan; generated approved contracts header"
+        ],
+        "status": "pass",
+        "targets": [
+          "SWU-C-TRANSPORT-FLOW",
+          "VO-C-TRANSPORT-FLOW"
+        ]
+      },
+      {
+        "artifacts": [
+          {
+            "path": "later_block_wait.c",
+            "sha256": "8a1ec3adf119f978f91de7f6e7c59ce296bcd269fe562a1113c89179bb9d7997",
+            "working_file": "tests/construction/LOCAL-SWE3-RX-WAIT-BLOCK-01/later_block_wait.c"
+          },
+          {
+            "path": "later_block_wait.stdout",
+            "sha256": "cb7025f894549adfb93d920fd8278a4403c47f406ad6556d570ead11b605740b",
+            "working_file": "tests/construction/LOCAL-SWE3-RX-WAIT-BLOCK-01/later_block_wait.stdout"
+          },
+          {
+            "path": "later_block_wait.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "working_file": "tests/construction/LOCAL-SWE3-RX-WAIT-BLOCK-01/later_block_wait.stderr"
+          }
+        ],
+        "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
+        "command": "/usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4 -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src/ejad_server.c project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/later_block_wait.c -Wl,--no-undefined -o project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/later_block_wait_corrected && project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/later_block_wait_corrected",
+        "detail": "Reran an eight-assertion strict C11 ASan/UBSan harness against the corrected candidate. It covers later-boundary WAIT, the second and third WAIT, N_WFT_OVRN with no fourth frame, readiness recovery to CTS, ignoring CF before CTS confirmation, and accepting it after confirmation.",
+        "id": "LOCAL-SWE3-RX-WAIT-BLOCK-01",
+        "inputs": [
+          "Exact corrected candidate src/ejad_server.c and src/ejad_server.h",
+          "Frozen C harness; GNU GCC 13 strict C11, ASan and UBSan"
+        ],
+        "status": "pass",
+        "targets": [
+          "SWU-C-TRANSPORT-FLOW",
+          "VO-C-TRANSPORT-FLOW"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "data": {
+          "algorithm": "All application outputs are explicitly synthetic. F1A0 forces clock health/freshness unavailable; routines update only in-memory state. The platform opens only the configured CAN socket and never calls an actuator, flash, reset, or hardware API.",
+          "failure_behavior": "Missing/invalid input stays unavailable; loss of physical protection or safety evidence remains external and open.",
+          "files": [
+            "src/ejad_server.c",
+            "src/ejad_server.h"
+          ],
+          "inputs": "Diagnostic request bytes, fixture observations, and scope state.",
+          "outputs": "Raw diagnostic responses and modeled state only; no physical command or protection authority."
+        },
+        "evidence": [],
+        "id": "SWU-C-BOUNDARY",
+        "kind": "software_unit",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-BOUNDARY"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-BOUNDARY"
+          },
+          {
+            "relation": "implements",
+            "target": "B-BOUNDARY"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-BOUNDARY"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-FALSE-ACCESS-EVIDENCE"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-FALSE-COOLING-EVIDENCE"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-MODEL-REAL-CONFUSION"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-COOL-ROAD"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-COOL-THERMAL"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-UNINTENDED-MOTION"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Detailed C11 unit design for C-BOUNDARY. This is a host candidate design; behavior-level and independent evidence remains pending.",
+        "title": "Boundary Policy And Synthetic-Only Safeguards — detailed unit"
+      },
+      {
+        "data": {
+          "algorithm": "Compile the candidate-side boundary declaration only. The separate Python acceptance peer is neither compiled nor linked into the server and is verified only by the SWE.6 acceptance obligation.",
+          "failure_behavior": "The boundary marker can establish separation only. Missing Python peer, fixtures, bench, or reviewed receipt leaves all ten ACC cases pending; no C unit test may claim peer acceptance.",
+          "files": [
+            "src/ejad_server.c",
+            "src/client_peer_boundary.h"
+          ],
+          "inputs": "The separately pinned Python acceptance peer configuration is external to the C build.",
+          "outputs": "A C declaration marker that identifies acceptance as an external peer; no Python execution or acceptance result."
+        },
+        "evidence": [],
+        "id": "SWU-C-CLIENT",
+        "kind": "software_unit",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-CLIENT"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-CLIENT"
+          },
+          {
+            "relation": "implements",
+            "target": "B-CLIENT"
+          }
+        ],
+        "owner": "seif",
+        "statement": "C-side declaration boundary only; the independent Python peer and acceptance execution remain external and pending.",
+        "title": "C-side external Python peer boundary declaration — detailed unit"
+      },
+      {
+        "data": {
+          "algorithm": "DID handler calls the approved read operation. Require exact mask 0x1F and value bounds; discard the full sample on any incomplete/reserved/out-of-range field. Never infer freshness or clock health.",
+          "failure_behavior": "Absent sample emits absent record; present-invalid emits present-invalid record; both zero all value bytes and retain unavailable age. No sample cannot be upgraded by clock reads or transport.",
+          "files": [
+            "src/ejad_server.c"
+          ],
+          "inputs": "Atomic synthetic observation snapshot from C-SYNTHETIC-SOURCE.",
+          "outputs": "F1A0 record with exact version, availability/validity flags, values when valid, sequence, and age FFFF."
+        },
+        "evidence": [],
+        "id": "SWU-C-CLOCK",
+        "kind": "software_unit",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-CLOCK"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-CLOCK"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-SYNTHETIC-OBSERVATION"
+          },
+          {
+            "relation": "implements",
+            "target": "B-CLOCK"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-CLOCK"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-FALSE-ACCESS-EVIDENCE"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-FALSE-COOLING-EVIDENCE"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-MODEL-REAL-CONFUSION"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Detailed C11 unit design for C-CLOCK. This is a host candidate design; behavior-level and independent evidence remains pending.",
+        "title": "Synthetic Observation Source — detailed unit"
+      },
+      {
+        "data": {
+          "algorithm": "Parse complete big-endian DID pairs; preserve duplicates/order; append supported F190/F1A0 records; skip unsupported or session-unavailable DIDs when another is supported; locked F1A0 returns NRC 33; empty result NRC 31; enforce 4095-byte cap before append.",
+          "failure_behavior": "Malformed grammar/count returns NRC 13; response over cap returns NRC 14 without truncated output; no stale record is returned.",
+          "files": [
+            "src/ejad_server.c"
+          ],
+          "inputs": "Complete 0x22 payload and session/security state from UDS common.",
+          "outputs": "Ordered 0x62 response records or exact NRC."
+        },
+        "evidence": [],
+        "id": "SWU-C-DID",
+        "kind": "software_unit",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-DID"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-DID"
+          },
+          {
+            "relation": "implements",
+            "target": "B-DID"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-DID"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-FALSE-ACCESS-EVIDENCE"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-FALSE-COOLING-EVIDENCE"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-MODEL-REAL-CONFUSION"
+          },
+          {
+            "relation": "implements",
+            "target": "BUD-TRANSPORT-MESSAGE"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Detailed C11 unit design for C-DID. This is a host candidate design; behavior-level and independent evidence remains pending.",
+        "title": "Did Service — detailed unit"
+      },
+      {
+        "data": {
+          "algorithm": "Open PF_CAN/SOCK_RAW/CAN_RAW, bind the named interface, and filter standard non-RTR 11-bit RX 0x7E0 and TX 0x7E8 frames while preserving identifier flags on input. Enable SocketCAN own-message loopback; pass RX frames unchanged to transport and use matching MSG_CONFIRM own echoes as L_Data.confirm. Transmit only transport-produced 0x7E8 frames; failed submission or missing confirmation reports the transport link error. The standalone C11 main is enabled only for the executable build with EJAD_SERVER_STANDALONE; the factory contract-link smoke build omits that macro and supplies its own main.",
+          "failure_behavior": "Unrelated IDs, extended frames and RTR frames are filtered/rejected without altering transfer state; malformed ISO-TP on configured RX reaches transport. Actual socket/device errors, failed writes or missing L_Data.confirm abort the active transfer with N_TIMEOUT_A. Socket/device absence is reported by run() failure.",
+          "files": [
+            "src/ejad_server.c",
+            "src/ejad_server.h",
+            "src/ejad_main.c"
+          ],
+          "inputs": "Linux SocketCAN interface name and raw CAN frame events.",
+          "outputs": "Raw Classical CAN frames on 0x7E0/0x7E8 with DLC 8 and zero padding."
+        },
+        "evidence": [],
+        "id": "SWU-C-PLATFORM",
+        "kind": "software_unit",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-PLATFORM"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-PLATFORM"
+          },
+          {
+            "relation": "implements",
+            "target": "B-CLIENT"
+          },
+          {
+            "relation": "implements",
+            "target": "B-PLATFORM"
+          },
+          {
+            "relation": "implements",
+            "target": "B-UDS-COMMON"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-PLATFORM"
+          },
+          {
+            "relation": "implements",
+            "target": "BUD-PLATFORM"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Detailed C11 unit design for C-PLATFORM. This is a host candidate design; behavior-level and independent evidence remains pending.",
+        "title": "Raw Can Platform Adapter — detailed unit"
+      },
+      {
+        "data": {
+          "algorithm": "Decode RID 0201 options as two u16 BE operands; compute and retain the u32 BE sum synchronously, with execution inactive and retained result available after the start response. RID 0201 stop is unsupported (NRC 12). RID 0202 start accepts one demand byte 0..100 and updates only the synthetic requested value; it remains active until stop. Stop sets requested demand to zero and retains its six-byte modeled record; results is non-destructive. Restart while active, stop while inactive, and unavailable results return NRC 24.",
+          "failure_behavior": "NRC 13 for grammar/options length, 31 unsupported RID/range, 33 locked, 12 unsupported control, 24 invalid sequence/unavailable. No routine drives hardware.",
+          "files": [
+            "src/ejad_server.c"
+          ],
+          "inputs": "Complete RoutineControl payload after session/security checks.",
+          "outputs": "Exact positive response, NRC, and in-memory execution state."
+        },
+        "evidence": [],
+        "id": "SWU-C-ROUTINE",
+        "kind": "software_unit",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-ROUTINE"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-ROUTINE"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "implements",
+            "target": "B-ROUTINE"
+          },
+          {
+            "relation": "implements",
+            "target": "B-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "implements",
+            "target": "B-SESSION"
+          },
+          {
+            "relation": "implements",
+            "target": "B-UDS-COMMON"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-ROUTINE"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-FALSE-ACCESS-EVIDENCE"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-FALSE-COOLING-EVIDENCE"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-MODEL-REAL-CONFUSION"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Detailed C11 unit design for C-ROUTINE. This is a host candidate design; behavior-level and independent evidence remains pending.",
+        "title": "Memory-Only Routine Service — detailed unit"
+      },
+      {
+        "data": {
+          "algorithm": "Keep `sum_active`/`fan_active` separate from `sum_available`/`fan_available`. Store each result only in its RID slot; session exit and synthetic generation changes invalidate only the applicable slot; reads are non-destructive.",
+          "failure_behavior": "Unavailable or invalidated result returns NRC 24; no stale bytes and no cross-RID mutation.",
+          "files": [
+            "src/ejad_server.c"
+          ],
+          "inputs": "RID-local execution commit/read/invalidation operations inside the server context.",
+          "outputs": "Independent retained availability and bytes for RID 0201 sum and RID 0202 synthetic status."
+        },
+        "evidence": [],
+        "id": "SWU-C-ROUTINE-RESULTS",
+        "kind": "software_unit",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-ROUTINE"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-SESSION"
+          },
+          {
+            "relation": "implements",
+            "target": "B-ROUTINE"
+          },
+          {
+            "relation": "implements",
+            "target": "B-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "implements",
+            "target": "B-SESSION"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-ROUTINE"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Detailed C11 unit design for C-ROUTINE-RESULTS. This is a host candidate design; behavior-level and independent evidence remains pending.",
+        "title": "Per-RID Routine Result Store — detailed unit"
+      },
+      {
+        "data": {
+          "algorithm": "Extended session only; level 01 seed 01020304, level 02 key XOR A5A5A5A5; accept three failures then 10000 ms lockout. Apply startup delay, consume seed on key attempt, clear lockout only after correct key, preserve active delay and counter across session change.",
+          "failure_behavior": "NRC 12 unsupported type, 13 malformed length, 24 sequence, 35 wrong key, 36 threshold, 37 delay; unrelated diagnostics remain available. Algorithm is demonstration-only, not production security.",
+          "files": [
+            "src/ejad_server.c"
+          ],
+          "inputs": "SecurityAccess subfunction/key, session, monotonic time, and process-local failure state.",
+          "outputs": "Demo seed/key result, unlock flag, NRC, and delay state."
+        },
+        "evidence": [],
+        "id": "SWU-C-SECURITY",
+        "kind": "software_unit",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-SECURITY"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-SECURITY"
+          },
+          {
+            "relation": "implements",
+            "target": "B-SECURITY"
+          },
+          {
+            "relation": "implements",
+            "target": "B-SESSION"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-SECURITY"
+          },
+          {
+            "relation": "implements",
+            "target": "BUD-SECURITY"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Detailed C11 unit design for C-SECURITY. This is a host candidate design; behavior-level and independent evidence remains pending.",
+        "title": "Demonstration Security Manager — detailed unit"
+      },
+      {
+        "data": {
+          "algorithm": "Support default 01/extended 03. Build positive 50 with P2=0032 and P2*=01F4; keep old session until positive TX confirmation; suppression commits without response. Extended S3 is 5000 ms; expiry relocks and invalidates the approved RID-local results.",
+          "failure_behavior": "Bad length NRC 13, unsupported session NRC 12; rejected request preserves state. Active security delay survives session transitions.",
+          "files": [
+            "src/ejad_server.c"
+          ],
+          "inputs": "Complete 0x10 request and monotonic event time.",
+          "outputs": "Session state, P2/P2* response, and deferred transition."
+        },
+        "evidence": [],
+        "id": "SWU-C-SESSION",
+        "kind": "software_unit",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-SESSION"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-SESSION"
+          },
+          {
+            "relation": "implements",
+            "target": "B-SESSION"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-SESSION"
+          },
+          {
+            "relation": "implements",
+            "target": "BUD-SESSION"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Detailed C11 unit design for C-SESSION. This is a host candidate design; behavior-level and independent evidence remains pending.",
+        "title": "Session Manager — detailed unit"
+      },
+      {
+        "data": {
+          "algorithm": "Store presence mask, fields, sequence, and caller-provided monotonic acquisition timestamp in process memory. Serialized single-path event loop owns access. Maintain a generation counter for model-context invalidation.",
+          "failure_behavior": "Clear returns absent. Present incomplete/reserved/out-of-range values are retained as a single snapshot for consumer validation; supplier never declares clock health.",
+          "files": [
+            "src/ejad_server.c"
+          ],
+          "inputs": "In-process fixture writes or explicit clear operation; no physical source.",
+          "outputs": "One atomic snapshot through the approved read_synthetic_observation operation."
+        },
+        "evidence": [],
+        "id": "SWU-C-SYNTHETIC-SOURCE",
+        "kind": "software_unit",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-SYNTHETIC-SOURCE"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-SYNTHETIC-OBSERVATION"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-CLOCK"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-FALSE-COOLING-EVIDENCE"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "ALLOC-MODEL-REAL-CONFUSION"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Detailed C11 unit design for C-SYNTHETIC-SOURCE. This is a host candidate design; behavior-level and independent evidence remains pending.",
+        "title": "Synthetic RH-01 in-memory observation provider — detailed unit"
+      },
+      {
+        "data": {
+          "algorithm": "Receive CTS/WAIT/OVFLW/invalid FS. Honor peer BS and STmin; CTS BS=0 sends without block waits, BS>0 waits at each boundary. A reserved STmin (0x80–0xF0 or 0xFA–0xFF) selects 127 ms for the remainder of that segmented transfer even if later CTS values are valid and lower; reset the fallback only at transfer start, completion, or abort. WAIT restarts N_Bs; CTS cancels N_Bs and starts a fresh N_Cs interval for the next CF. Restart N_Cs after each non-final CF confirmation; at a block boundary cancel N_Cs and start N_Bs from CF confirmation. RX uses BS=8/STmin=5 ms. One shared receiver-FC decision runs at the initial FF, every BS=8 block boundary, and each resource-wait poll: if ready, issue CTS and reset the consecutive WAIT count; if unavailable, issue up to three consecutive FC.WAIT frames, then report N_WFT_OVRN without a fourth WAIT and clear only partial RX. A CF arriving before CTS confirmation is ignored; after resource recovery, CF acceptance resumes only after the CTS confirmation.",
+          "failure_behavior": "OVFLW aborts with N_BUFFER_OVFLW; invalid FS N_INVALID_FS; timeout/sequence/WFT/transport results clear only active transfer. At both initial and later receive block boundaries, resource delay uses the same maximum-three-WAIT decision; exhaustion reports N_WFT_OVRN, sends no fourth WAIT and clears only partial RX. Incoming CF is ignored while WAIT is active and until the recovered CTS is confirmed. One serialized path prevents simultaneous transfer arbitration races.",
+          "files": [
+            "src/ejad_server.c",
+            "src/ejad_server.h"
+          ],
+          "inputs": "Parsed FC and one active TX/RX state, plus the internal receive-buffer readiness flag (initialized available; transiently unavailable in the host demonstrator).",
+          "outputs": "Next-frame permission, FC CTS/WAIT/OVFLW response, pacing, or N_Result."
+        },
+        "evidence": [],
+        "id": "SWU-C-TRANSPORT-FLOW",
+        "kind": "software_unit",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "implements",
+            "target": "B-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "implements",
+            "target": "B-UDS-COMMON"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "implements",
+            "target": "BUD-TRANSPORT-FLOW"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Detailed C11 unit design for C-TRANSPORT-FLOW. This is a host candidate design; behavior-level and independent evidence remains pending.",
+        "title": "Iso-Tp Flow-Control Engine — detailed unit"
+      },
+      {
+        "data": {
+          "algorithm": "Parse SF/FF/CF/FC PCI; require DLC 8 and zero padding, use 4095-byte fixed buffers, RX_DL 8, first CF SN=1 and modulo-16 sequence, declared-length-only copies; segment responses with FF/CF. Dispatch only complete payload.",
+          "failure_behavior": "Ignore unknown/reserved PCI, malformed SF/FF, unexpected state PDUs per state rule; overflow sends FC.OVFLW; wrong SN/timeouts abort and discard partial data; unrelated IDs are filtered in platform.",
+          "files": [
+            "src/ejad_server.c",
+            "src/ejad_server.h"
+          ],
+          "inputs": "Configured-ID raw CAN frame, DLC, bytes, and single-path transport state.",
+          "outputs": "Complete exact-length UDS PDU or one padded outgoing ISO-TP frame."
+        },
+        "evidence": [],
+        "id": "SWU-C-TRANSPORT-MESSAGE",
+        "kind": "software_unit",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "implements",
+            "target": "B-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "implements",
+            "target": "B-UDS-COMMON"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "implements",
+            "target": "BUD-TRANSPORT-MESSAGE"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Detailed C11 unit design for C-TRANSPORT-MESSAGE. This is a host candidate design; behavior-level and independent evidence remains pending.",
+        "title": "Iso-Tp Message Engine — detailed unit"
+      },
+      {
+        "data": {
+          "algorithm": "Use separate N_Bs and N_Cs deadlines plus a per-frame confirmation deadline. Start N_Bs at FF/last-block-CF L_Data.confirm or received WAIT and cancel it at FC indication. Start N_Cs at the sender-visible CTS indication and restart it after each non-final CF L_Data.confirm; at a block boundary cancel N_Cs and start a fresh N_Bs only at that CF confirmation. Start N_As/N_Ar at raw TX submission and conclude at matching SocketCAN MSG_CONFIRM. Anchor RX N_Cr to CTS confirmation or the preceding CF indication. Anchor subsequent CF requests to prior CF confirmation plus peer STmin. All transport intervals use CLOCK_MONOTONIC; target timing evidence remains pending.",
+          "failure_behavior": "On expiry abort selected transfer, report internal N_Result, clear partial RX; capture-clock evidence is kept separate and target timing remains pending.",
+          "files": [
+            "src/ejad_server.c"
+          ],
+          "inputs": "CLOCK_MONOTONIC nanoseconds and active transfer/session deadlines.",
+          "outputs": "N_As/N_Ar synchronous I/O error, N_Bs/N_Cr/N_Cs timeout outcomes, S3 expiry."
+        },
+        "evidence": [],
+        "id": "SWU-C-TRANSPORT-TIMERS",
+        "kind": "software_unit",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "implements",
+            "target": "B-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "implements",
+            "target": "BUD-TRANSPORT-TIMERS"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Detailed C11 unit design for C-TRANSPORT-TIMERS. This is a host candidate design; behavior-level and independent evidence remains pending.",
+        "title": "Monotonic Timer Service — detailed unit"
+      },
+      {
+        "data": {
+          "algorithm": "Validate SID and active-session permission, dispatch 10/27/22/31 handlers, centralize `7F SID NRC`, and preserve positive-only suppression. Raw receive assembles the full request first; response bytes return to ISO-TP segmentation.",
+          "failure_behavior": "Unknown SID NRC 11; service/session/security/length/control errors map to their approved NRC. Never dispatch a partial transport payload.",
+          "files": [
+            "src/ejad_server.c",
+            "src/ejad_server.h"
+          ],
+          "inputs": "One complete ISO-TP UDS payload and exact length.",
+          "outputs": "Complete positive/negative UDS PDU or suppressed positive outcome."
+        },
+        "evidence": [],
+        "id": "SWU-C-UDS-COMMON",
+        "kind": "software_unit",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "implements",
+            "target": "IF-UDS-COMMON"
+          },
+          {
+            "relation": "implements",
+            "target": "B-BOUNDARY"
+          },
+          {
+            "relation": "implements",
+            "target": "B-CLIENT"
+          },
+          {
+            "relation": "implements",
+            "target": "B-CLOCK"
+          },
+          {
+            "relation": "implements",
+            "target": "B-DID"
+          },
+          {
+            "relation": "implements",
+            "target": "B-PLATFORM"
+          },
+          {
+            "relation": "implements",
+            "target": "B-ROUTINE"
+          },
+          {
+            "relation": "implements",
+            "target": "B-SECURITY"
+          },
+          {
+            "relation": "implements",
+            "target": "B-SESSION"
+          },
+          {
+            "relation": "implements",
+            "target": "B-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "implements",
+            "target": "B-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "implements",
+            "target": "B-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "implements",
+            "target": "B-UDS-COMMON"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-UDS-COMMON"
+          },
+          {
+            "relation": "implements",
+            "target": "BUD-UDS-COMMON"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Detailed C11 unit design for C-UDS-COMMON. This is a host candidate design; behavior-level and independent evidence remains pending.",
+        "title": "Uds Common Dispatcher — detailed unit"
+      },
+      {
+        "data": {
+          "acceptance": "The configured independent checker must exercise every named criterion on the frozen candidate and report exact outputs/state. Until that receipt exists, this obligation is open. Compile/link success alone is insufficient.",
+          "future_stage": "swe4",
+          "method": "SWE.4 unit tests with boundary, malformed-input, state-transition and error-path cases; peer-visible obligations continue to SWE.6.",
+          "verifies_checks": [
+            "SR-BOUNDARY-CHK-SYS-PROJECT-EXERCISE-BASIS",
+            "SR-BOUNDARY-CHK-SYS-PROJECT-EVIDENCE",
+            "SR-BOUNDARY-CHK-SYS-PROJECT-PROFILE-REVIEW",
+            "SR-BOUNDARY-CHK-SYS-PROJECT-SERVICES",
+            "SR-BOUNDARY-CHK-ALLOC-MODEL-REAL-CONFUSION",
+            "SR-BOUNDARY-CHK-ALLOC-FALSE-COOLING-EVIDENCE",
+            "SR-BOUNDARY-CHK-ALLOC-FALSE-ACCESS-EVIDENCE",
+            "SR-BOUNDARY-CHK-FSR-MODEL-REAL-CONFUSION",
+            "SR-BOUNDARY-CHK-FSR-FALSE-COOLING-EVIDENCE",
+            "SR-BOUNDARY-CHK-FSR-FALSE-ACCESS-EVIDENCE"
+          ]
+        },
+        "evidence": [],
+        "id": "VO-C-BOUNDARY",
+        "kind": "verification_obligation",
+        "links": [
+          {
+            "relation": "verifies",
+            "target": "SWU-C-BOUNDARY"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-BOUNDARY"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-BOUNDARY"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-BOUNDARY"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-BOUNDARY"
+          },
+          {
+            "relation": "verifies",
+            "target": "ALLOC-FALSE-ACCESS-EVIDENCE"
+          },
+          {
+            "relation": "verifies",
+            "target": "ALLOC-FALSE-COOLING-EVIDENCE"
+          },
+          {
+            "relation": "verifies",
+            "target": "ALLOC-MODEL-REAL-CONFUSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "ALLOC-COOL-ROAD"
+          },
+          {
+            "relation": "verifies",
+            "target": "ALLOC-COOL-THERMAL"
+          },
+          {
+            "relation": "verifies",
+            "target": "ALLOC-UNINTENDED-MOTION"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Pending verification plan for the exact unit candidate; a trace link is not a test result.",
+        "title": "Boundary Policy And Synthetic-Only Safeguards — unit verification obligation"
+      },
+      {
+        "data": {
+          "acceptance": "The candidate build contains the declared external-peer boundary and does not compile or link Python peer implementation. This obligation verifies only the C-side build boundary. It does not run any ACC case; all Python acceptance remains pending under VO-CLIENT-ACCEPTANCE at SWE.6.",
+          "future_stage": "swe4",
+          "method": "SWE.4 host build and focused unit assertion on the frozen C candidate declaration and compile/link inputs.",
+          "verifies_checks": [
+            "SR-CLIENT-CHK-SYS-PROJECT-C-BOUNDARY"
+          ]
+        },
+        "evidence": [],
+        "id": "VO-C-CLIENT",
+        "kind": "verification_obligation",
+        "links": [
+          {
+            "relation": "verifies",
+            "target": "SWU-C-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-CLIENT"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Verify only that the C candidate declares the Python acceptance peer as external and excludes any Python implementation from C compile/link inputs; this does not execute or pass ACC acceptance.",
+        "title": "C external-peer boundary declaration — SWE.4 obligation"
+      },
+      {
+        "data": {
+          "acceptance": "The configured independent checker must exercise every named criterion on the frozen candidate and report exact outputs/state. Until that receipt exists, this obligation is open. Compile/link success alone is insufficient.",
+          "future_stage": "swe4",
+          "method": "SWE.4 unit tests with boundary, malformed-input, state-transition and error-path cases; peer-visible obligations continue to SWE.6.",
+          "verifies_checks": [
+            "SR-CLOCK-CHK-ALLOC-FALSE-COOLING-EVIDENCE",
+            "SR-CLOCK-CHK-FSR-FALSE-COOLING-EVIDENCE"
+          ]
+        },
+        "evidence": [],
+        "id": "VO-C-CLOCK",
+        "kind": "verification_obligation",
+        "links": [
+          {
+            "relation": "verifies",
+            "target": "SWU-C-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-SYNTHETIC-OBSERVATION"
+          },
+          {
+            "relation": "verifies",
+            "target": "ALLOC-FALSE-ACCESS-EVIDENCE"
+          },
+          {
+            "relation": "verifies",
+            "target": "ALLOC-FALSE-COOLING-EVIDENCE"
+          },
+          {
+            "relation": "verifies",
+            "target": "ALLOC-MODEL-REAL-CONFUSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-UDS-COMMON"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Pending verification plan for the exact unit candidate; a trace link is not a test result.",
+        "title": "Synthetic Observation Source — unit verification obligation"
+      },
+      {
+        "data": {
+          "acceptance": "The configured independent checker must exercise every named criterion on the frozen candidate and report exact outputs/state. Until that receipt exists, this obligation is open. Compile/link success alone is insufficient.",
+          "future_stage": "swe4",
+          "method": "SWE.4 unit tests with boundary, malformed-input, state-transition and error-path cases; peer-visible obligations continue to SWE.6.",
+          "verifies_checks": [
+            "SR-DID-CHK-RDBI-LOCKED",
+            "SR-DID-CHK-RDBI-OVERSIZE",
+            "SR-DID-CHK-RDBI-MIXED-SUPPORTED",
+            "SR-DID-CHK-RDBI-NONE-SUPPORTED",
+            "SR-DID-CHK-SYS-RDBI-REPEATED",
+            "SR-DID-CHK-RDBI-GRAMMAR",
+            "SR-DID-CHK-RDBI-COUNT",
+            "SR-DID-CHK-SYS-RDBI-RESPONSE",
+            "SR-DID-CHK-ALLOC-FALSE-ACCESS-EVIDENCE",
+            "SR-DID-CHK-F1A0-NO-SAMPLE",
+            "SR-DID-CHK-F1A0-VALID-SAMPLE",
+            "SR-DID-CHK-F1A0-INVALID-INCOMPLETE",
+            "SR-DID-CHK-F1A0-INVALID-RANGE",
+            "SR-DID-CHK-RDBI-VALID-REQUEST"
+          ]
+        },
+        "evidence": [],
+        "id": "VO-C-DID",
+        "kind": "verification_obligation",
+        "links": [
+          {
+            "relation": "verifies",
+            "target": "SWU-C-DID"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-DID"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-DID"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-DID"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-DID"
+          },
+          {
+            "relation": "verifies",
+            "target": "ALLOC-FALSE-ACCESS-EVIDENCE"
+          },
+          {
+            "relation": "verifies",
+            "target": "ALLOC-FALSE-COOLING-EVIDENCE"
+          },
+          {
+            "relation": "verifies",
+            "target": "ALLOC-MODEL-REAL-CONFUSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "BUD-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-UDS-COMMON"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Pending verification plan for the exact unit candidate; a trace link is not a test result.",
+        "title": "Did Service — unit verification obligation"
+      },
+      {
+        "data": {
+          "acceptance": "The configured independent checker must exercise every named criterion on the frozen candidate and report exact outputs/state. Until that receipt exists, this obligation is open. Compile/link success alone is insufficient.",
+          "future_stage": "swe4",
+          "method": "SWE.4 unit tests with boundary, malformed-input, state-transition and error-path cases; peer-visible obligations continue to SWE.6.",
+          "verifies_checks": [
+            "SR-CLIENT-CHK-SYS-PROJECT-CLIENT",
+            "SR-PLATFORM-CHK-SYS-PROJECT-C11",
+            "SR-PLATFORM-CHK-SYS-PROJECT-CAN",
+            "SR-PLATFORM-CHK-SYS-TP-NORMAL-MAPPING",
+            "SR-PLATFORM-CHK-SYS-TP-PATH-IDENTITY",
+            "SR-PLATFORM-CHK-PADDING-TX",
+            "SR-PLATFORM-CHK-PADDING-RX",
+            "SR-UDS-COMMON-CHK-UDS-POSITIVE-SID",
+            "SR-UDS-COMMON-CHK-UDS-NEGATIVE-SID",
+            "SR-UDS-COMMON-CHK-UDS-UNKNOWN-SID",
+            "SR-UDS-COMMON-CHK-UDS-SID-SESSION",
+            "SR-UDS-COMMON-CHK-UDS-SUB-LENGTH",
+            "SR-UDS-COMMON-CHK-UDS-SUB-UNSUPPORTED",
+            "SR-UDS-COMMON-CHK-UDS-SUB-SESSION",
+            "SR-UDS-COMMON-CHK-UDS-POSITIVE-SENT",
+            "SR-UDS-COMMON-CHK-UDS-POSITIVE-SUPPRESSED",
+            "SR-UDS-COMMON-CHK-UDS-NEGATIVE-NOT-SUPPRESSED",
+            "SR-UDS-COMMON-CHK-SYS-UDS-FUNCTIONAL-CONDITIONAL",
+            "SR-UDS-COMMON-CHK-UDS-PENDING-CURRENT-PROFILE"
+          ]
+        },
+        "evidence": [],
+        "id": "VO-C-PLATFORM",
+        "kind": "verification_obligation",
+        "links": [
+          {
+            "relation": "verifies",
+            "target": "SWU-C-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "BUD-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-TRANSPORT-MESSAGE"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Pending verification plan for the exact unit candidate; a trace link is not a test result.",
+        "title": "Raw Can Platform Adapter — unit verification obligation"
+      },
+      {
+        "data": {
+          "acceptance": "The configured independent checker must exercise every named criterion on the frozen candidate and report exact outputs/state. Until that receipt exists, this obligation is open. Compile/link success alone is insufficient.",
+          "future_stage": "swe4",
+          "method": "SWE.4 unit tests with boundary, malformed-input, state-transition and error-path cases; peer-visible obligations continue to SWE.6.",
+          "verifies_checks": [
+            "SR-ROUTINE-CHK-RC-MINIMUM",
+            "SR-ROUTINE-CHK-RC-UNSUPPORTED-RID",
+            "SR-ROUTINE-CHK-RC-LOCKED",
+            "SR-ROUTINE-CHK-RC-UNSUPPORTED-CONTROL",
+            "SR-ROUTINE-CHK-RC-OPTION-LENGTH",
+            "SR-ROUTINE-CHK-RC-OPTION-RANGE",
+            "SR-ROUTINE-CHK-RC-CONDITION",
+            "SR-ROUTINE-CHK-RC-SEQUENCE",
+            "SR-ROUTINE-CHK-SYS-RC-REQUEST",
+            "SR-ROUTINE-CHK-RC-FAN-RESPONSE",
+            "SR-ROUTINE-CHK-RC-STOP-INACTIVE",
+            "SR-ROUTINE-CHK-RC-RESULT-UNAVAILABLE",
+            "SR-ROUTINE-CHK-RC-RESTART-ACTIVE",
+            "SR-ROUTINE-CHK-RC-START-WINDOW",
+            "SR-ROUTINE-CHK-RC-STOP-WINDOW",
+            "SR-ROUTINE-CHK-ALLOC-FALSE-ACCESS-EVIDENCE",
+            "SR-ROUTINE-CHK-ALLOC-MODEL-REAL-CONFUSION",
+            "SR-ROUTINE-CHK-RC-SUM-START-RESPONSE",
+            "SR-ROUTINE-CHK-RC-SUM-RESULT-RESPONSE",
+            "SR-SESSION-CHK-DSC-UNSUPPORTED-SESSION",
+            "SR-SESSION-CHK-DSC-LENGTH",
+            "SR-SESSION-CHK-DSC-CONDITIONS",
+            "SR-SESSION-CHK-SYS-DSC-REQUEST",
+            "SR-SESSION-CHK-SYS-DSC-RESPONSE",
+            "SR-SESSION-CHK-PERMISSION-10",
+            "SR-SESSION-CHK-PERMISSION-F190",
+            "SR-SESSION-CHK-PERMISSION-F1A0-DEFAULT",
+            "SR-SESSION-CHK-PERMISSION-F1A0-LOCKED",
+            "SR-SESSION-CHK-PERMISSION-F1A0-UNLOCKED",
+            "SR-SESSION-CHK-PERMISSION-27",
+            "SR-SESSION-CHK-DSC-STARTUP",
+            "SR-SESSION-CHK-DSC-DEFAULT-IDLE",
+            "SR-SESSION-CHK-DSC-EXTENDED-EXPIRY",
+            "SR-SESSION-CHK-DSC-SWITCH-SUCCESS",
+            "SR-SESSION-CHK-DSC-SWITCH-REJECT",
+            "SR-SESSION-CHK-DSC-SAME-SESSION",
+            "SR-SESSION-CHK-DSC-TRANSITION-TO-EXT",
+            "SR-SESSION-CHK-DSC-TRANSITION-REENTER",
+            "SR-SESSION-CHK-DSC-TRANSITION-DEFAULT",
+            "SR-SESSION-CHK-PERMISSION-31-DEFAULT",
+            "SR-SESSION-CHK-PERMISSION-31-EXTENDED-LOCKED",
+            "SR-SESSION-CHK-PERMISSION-31-EXTENDED-UNLOCKED",
+            "SR-UDS-COMMON-CHK-UDS-POSITIVE-SID",
+            "SR-UDS-COMMON-CHK-UDS-NEGATIVE-SID",
+            "SR-UDS-COMMON-CHK-UDS-UNKNOWN-SID",
+            "SR-UDS-COMMON-CHK-UDS-SID-SESSION",
+            "SR-UDS-COMMON-CHK-UDS-SUB-LENGTH",
+            "SR-UDS-COMMON-CHK-UDS-SUB-UNSUPPORTED",
+            "SR-UDS-COMMON-CHK-UDS-SUB-SESSION",
+            "SR-UDS-COMMON-CHK-UDS-POSITIVE-SENT",
+            "SR-UDS-COMMON-CHK-UDS-POSITIVE-SUPPRESSED",
+            "SR-UDS-COMMON-CHK-UDS-NEGATIVE-NOT-SUPPRESSED",
+            "SR-UDS-COMMON-CHK-SYS-UDS-FUNCTIONAL-CONDITIONAL",
+            "SR-UDS-COMMON-CHK-UDS-PENDING-CURRENT-PROFILE"
+          ]
+        },
+        "evidence": [],
+        "id": "VO-C-ROUTINE",
+        "kind": "verification_obligation",
+        "links": [
+          {
+            "relation": "verifies",
+            "target": "SWU-C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "ALLOC-FALSE-ACCESS-EVIDENCE"
+          },
+          {
+            "relation": "verifies",
+            "target": "ALLOC-FALSE-COOLING-EVIDENCE"
+          },
+          {
+            "relation": "verifies",
+            "target": "ALLOC-MODEL-REAL-CONFUSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-TRANSPORT-MESSAGE"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Pending verification plan for the exact unit candidate; a trace link is not a test result.",
+        "title": "Memory-Only Routine Service — unit verification obligation"
+      },
+      {
+        "data": {
+          "acceptance": "The configured independent checker must exercise every named criterion on the frozen candidate and report exact outputs/state. Until that receipt exists, this obligation is open. Compile/link success alone is insufficient.",
+          "future_stage": "swe4",
+          "method": "SWE.4 unit tests with boundary, malformed-input, state-transition and error-path cases; peer-visible obligations continue to SWE.6.",
+          "verifies_checks": [
+            "SR-ROUTINE-CHK-RC-MINIMUM",
+            "SR-ROUTINE-CHK-RC-UNSUPPORTED-RID",
+            "SR-ROUTINE-CHK-RC-LOCKED",
+            "SR-ROUTINE-CHK-RC-UNSUPPORTED-CONTROL",
+            "SR-ROUTINE-CHK-RC-OPTION-LENGTH",
+            "SR-ROUTINE-CHK-RC-OPTION-RANGE",
+            "SR-ROUTINE-CHK-RC-CONDITION",
+            "SR-ROUTINE-CHK-RC-SEQUENCE",
+            "SR-ROUTINE-CHK-SYS-RC-REQUEST",
+            "SR-ROUTINE-CHK-RC-FAN-RESPONSE",
+            "SR-ROUTINE-CHK-RC-STOP-INACTIVE",
+            "SR-ROUTINE-CHK-RC-RESULT-UNAVAILABLE",
+            "SR-ROUTINE-CHK-RC-RESTART-ACTIVE",
+            "SR-ROUTINE-CHK-RC-START-WINDOW",
+            "SR-ROUTINE-CHK-RC-STOP-WINDOW",
+            "SR-ROUTINE-CHK-ALLOC-FALSE-ACCESS-EVIDENCE",
+            "SR-ROUTINE-CHK-ALLOC-MODEL-REAL-CONFUSION",
+            "SR-ROUTINE-CHK-RC-SUM-START-RESPONSE",
+            "SR-ROUTINE-CHK-RC-SUM-RESULT-RESPONSE",
+            "SR-SESSION-CHK-DSC-UNSUPPORTED-SESSION",
+            "SR-SESSION-CHK-DSC-LENGTH",
+            "SR-SESSION-CHK-DSC-CONDITIONS",
+            "SR-SESSION-CHK-SYS-DSC-REQUEST",
+            "SR-SESSION-CHK-SYS-DSC-RESPONSE",
+            "SR-SESSION-CHK-PERMISSION-10",
+            "SR-SESSION-CHK-PERMISSION-F190",
+            "SR-SESSION-CHK-PERMISSION-F1A0-DEFAULT",
+            "SR-SESSION-CHK-PERMISSION-F1A0-LOCKED",
+            "SR-SESSION-CHK-PERMISSION-F1A0-UNLOCKED",
+            "SR-SESSION-CHK-PERMISSION-27",
+            "SR-SESSION-CHK-DSC-STARTUP",
+            "SR-SESSION-CHK-DSC-DEFAULT-IDLE",
+            "SR-SESSION-CHK-DSC-EXTENDED-EXPIRY",
+            "SR-SESSION-CHK-DSC-SWITCH-SUCCESS",
+            "SR-SESSION-CHK-DSC-SWITCH-REJECT",
+            "SR-SESSION-CHK-DSC-SAME-SESSION",
+            "SR-SESSION-CHK-DSC-TRANSITION-TO-EXT",
+            "SR-SESSION-CHK-DSC-TRANSITION-REENTER",
+            "SR-SESSION-CHK-DSC-TRANSITION-DEFAULT",
+            "SR-SESSION-CHK-PERMISSION-31-DEFAULT",
+            "SR-SESSION-CHK-PERMISSION-31-EXTENDED-LOCKED",
+            "SR-SESSION-CHK-PERMISSION-31-EXTENDED-UNLOCKED"
+          ]
+        },
+        "evidence": [],
+        "id": "VO-C-ROUTINE-RESULTS",
+        "kind": "verification_obligation",
+        "links": [
+          {
+            "relation": "verifies",
+            "target": "SWU-C-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-SESSION"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Pending verification plan for the exact unit candidate; a trace link is not a test result.",
+        "title": "Per-RID Routine Result Store — unit verification obligation"
+      },
+      {
+        "data": {
+          "acceptance": "The configured independent checker must exercise every named criterion on the frozen candidate and report exact outputs/state. Until that receipt exists, this obligation is open. Compile/link success alone is insufficient.",
+          "future_stage": "swe4",
+          "method": "SWE.4 unit tests with boundary, malformed-input, state-transition and error-path cases; peer-visible obligations continue to SWE.6.",
+          "verifies_checks": [
+            "SR-SECURITY-CHK-SA-LOCKED-SECURED",
+            "SR-SECURITY-CHK-SA-LOCKED-UNSECURED",
+            "SR-SECURITY-CHK-SYS-SA-DELAY-RESET",
+            "SR-SECURITY-CHK-SA-PENDING-WRONG-TYPE",
+            "SR-SECURITY-CHK-SA-MALFORMED-KEY",
+            "SR-SECURITY-CHK-SA-SEED-CONDITION",
+            "SR-SECURITY-CHK-SA-SEED-DURING-LOCKOUT",
+            "SR-SECURITY-CHK-SA-WRONG-KEY-BELOW-THRESHOLD",
+            "SR-SECURITY-CHK-SA-WRONG-KEY-THRESHOLD",
+            "SR-SECURITY-CHK-SA-SEED-RESPONSE",
+            "SR-SECURITY-CHK-SA-SEED-UNLOCKED",
+            "SR-SECURITY-CHK-SA-KEY-WITHOUT-SEED",
+            "SR-SECURITY-CHK-SA-VALID-KEY",
+            "SR-SECURITY-CHK-SA-FAILED-OTHER-LEVEL",
+            "SR-SECURITY-CHK-SA-SEED-EXTRA-DATA",
+            "SR-SECURITY-CHK-SA-UNSUPPORTED-TYPE",
+            "SR-SESSION-CHK-DSC-UNSUPPORTED-SESSION",
+            "SR-SESSION-CHK-DSC-LENGTH",
+            "SR-SESSION-CHK-DSC-CONDITIONS",
+            "SR-SESSION-CHK-SYS-DSC-REQUEST",
+            "SR-SESSION-CHK-SYS-DSC-RESPONSE",
+            "SR-SESSION-CHK-PERMISSION-10",
+            "SR-SESSION-CHK-PERMISSION-F190",
+            "SR-SESSION-CHK-PERMISSION-F1A0-DEFAULT",
+            "SR-SESSION-CHK-PERMISSION-F1A0-LOCKED",
+            "SR-SESSION-CHK-PERMISSION-F1A0-UNLOCKED",
+            "SR-SESSION-CHK-PERMISSION-27",
+            "SR-SESSION-CHK-DSC-STARTUP",
+            "SR-SESSION-CHK-DSC-DEFAULT-IDLE",
+            "SR-SESSION-CHK-DSC-EXTENDED-EXPIRY",
+            "SR-SESSION-CHK-DSC-SWITCH-SUCCESS",
+            "SR-SESSION-CHK-DSC-SWITCH-REJECT",
+            "SR-SESSION-CHK-DSC-SAME-SESSION",
+            "SR-SESSION-CHK-DSC-TRANSITION-TO-EXT",
+            "SR-SESSION-CHK-DSC-TRANSITION-REENTER",
+            "SR-SESSION-CHK-DSC-TRANSITION-DEFAULT",
+            "SR-SESSION-CHK-PERMISSION-31-DEFAULT",
+            "SR-SESSION-CHK-PERMISSION-31-EXTENDED-LOCKED",
+            "SR-SESSION-CHK-PERMISSION-31-EXTENDED-UNLOCKED"
+          ]
+        },
+        "evidence": [],
+        "id": "VO-C-SECURITY",
+        "kind": "verification_obligation",
+        "links": [
+          {
+            "relation": "verifies",
+            "target": "SWU-C-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "BUD-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-SESSION"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Pending verification plan for the exact unit candidate; a trace link is not a test result.",
+        "title": "Demonstration Security Manager — unit verification obligation"
+      },
+      {
+        "data": {
+          "acceptance": "The configured independent checker must exercise every named criterion on the frozen candidate and report exact outputs/state. Until that receipt exists, this obligation is open. Compile/link success alone is insufficient.",
+          "future_stage": "swe4",
+          "method": "SWE.4 unit tests with boundary, malformed-input, state-transition and error-path cases; peer-visible obligations continue to SWE.6.",
+          "verifies_checks": [
+            "SR-SESSION-CHK-DSC-UNSUPPORTED-SESSION",
+            "SR-SESSION-CHK-DSC-LENGTH",
+            "SR-SESSION-CHK-DSC-CONDITIONS",
+            "SR-SESSION-CHK-SYS-DSC-REQUEST",
+            "SR-SESSION-CHK-SYS-DSC-RESPONSE",
+            "SR-SESSION-CHK-PERMISSION-10",
+            "SR-SESSION-CHK-PERMISSION-F190",
+            "SR-SESSION-CHK-PERMISSION-F1A0-DEFAULT",
+            "SR-SESSION-CHK-PERMISSION-F1A0-LOCKED",
+            "SR-SESSION-CHK-PERMISSION-F1A0-UNLOCKED",
+            "SR-SESSION-CHK-PERMISSION-27",
+            "SR-SESSION-CHK-DSC-STARTUP",
+            "SR-SESSION-CHK-DSC-DEFAULT-IDLE",
+            "SR-SESSION-CHK-DSC-EXTENDED-EXPIRY",
+            "SR-SESSION-CHK-DSC-SWITCH-SUCCESS",
+            "SR-SESSION-CHK-DSC-SWITCH-REJECT",
+            "SR-SESSION-CHK-DSC-SAME-SESSION",
+            "SR-SESSION-CHK-DSC-TRANSITION-TO-EXT",
+            "SR-SESSION-CHK-DSC-TRANSITION-REENTER",
+            "SR-SESSION-CHK-DSC-TRANSITION-DEFAULT",
+            "SR-SESSION-CHK-PERMISSION-31-DEFAULT",
+            "SR-SESSION-CHK-PERMISSION-31-EXTENDED-LOCKED",
+            "SR-SESSION-CHK-PERMISSION-31-EXTENDED-UNLOCKED"
+          ]
+        },
+        "evidence": [],
+        "id": "VO-C-SESSION",
+        "kind": "verification_obligation",
+        "links": [
+          {
+            "relation": "verifies",
+            "target": "SWU-C-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "BUD-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-UDS-COMMON"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Pending verification plan for the exact unit candidate; a trace link is not a test result.",
+        "title": "Session Manager — unit verification obligation"
+      },
+      {
+        "data": {
+          "acceptance": "The configured SWE.4 unit suite verifies the exact sender and receiver FC behaviors, including requirements-derived receiver WAIT count/exhaustion, valid/reserved STmin outcomes, timers, and state transitions on the frozen candidate. Target timing and external peer-visible behavior remain pending for SWE.6.",
+          "future_stage": "swe4",
+          "method": "SWE.4 unit tests with boundary, malformed-input, state-transition and error-path cases; peer-visible obligations continue to SWE.6.",
+          "verifies_checks": [
+            "SR-TRANSPORT-FLOW-CHK-FC-SENDER-CTS",
+            "SR-TRANSPORT-FLOW-CHK-FC-RECEIVER-CTS",
+            "SR-TRANSPORT-FLOW-CHK-FC-SENDER-OVERFLOW",
+            "SR-TRANSPORT-FLOW-CHK-FC-RECEIVER-OVERFLOW",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-FC-PARAMETER-POLICY",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-FC-WAIT",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-FS-ERROR",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-STMIN",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-STMIN-RESERVED",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-NWFTMAX",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-WAIT-OVERRUN",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-IDLE",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-RX",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-TX",
+            "SR-UDS-COMMON-CHK-UDS-POSITIVE-SID",
+            "SR-UDS-COMMON-CHK-UDS-NEGATIVE-SID",
+            "SR-UDS-COMMON-CHK-UDS-UNKNOWN-SID",
+            "SR-UDS-COMMON-CHK-UDS-SID-SESSION",
+            "SR-UDS-COMMON-CHK-UDS-SUB-LENGTH",
+            "SR-UDS-COMMON-CHK-UDS-SUB-UNSUPPORTED",
+            "SR-UDS-COMMON-CHK-UDS-SUB-SESSION",
+            "SR-UDS-COMMON-CHK-UDS-POSITIVE-SENT",
+            "SR-UDS-COMMON-CHK-UDS-POSITIVE-SUPPRESSED",
+            "SR-UDS-COMMON-CHK-UDS-NEGATIVE-NOT-SUPPRESSED",
+            "SR-UDS-COMMON-CHK-SYS-UDS-FUNCTIONAL-CONDITIONAL",
+            "SR-UDS-COMMON-CHK-UDS-PENDING-CURRENT-PROFILE"
+          ]
+        },
+        "evidence": [],
+        "id": "VO-C-TRANSPORT-FLOW",
+        "kind": "verification_obligation",
+        "links": [
+          {
+            "relation": "verifies",
+            "target": "SWU-C-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "BUD-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-TRANSPORT-MESSAGE"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Pending verification plan for the exact unit candidate; a trace link is not a test result.",
+        "title": "Iso-Tp Flow-Control Engine — unit verification obligation"
+      },
+      {
+        "data": {
+          "acceptance": "The configured independent checker must exercise every named criterion on the frozen candidate and report exact outputs/state. Until that receipt exists, this obligation is open. Compile/link success alone is insufficient.",
+          "future_stage": "swe4",
+          "method": "SWE.4 unit tests with boundary, malformed-input, state-transition and error-path cases; peer-visible obligations continue to SWE.6.",
+          "verifies_checks": [
+            "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-MESSAGE",
+            "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-PCI",
+            "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SF",
+            "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SF-ERROR",
+            "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-FF-ENCODING",
+            "SR-TRANSPORT-MESSAGE-CHK-FF-INVALID-LENGTH",
+            "SR-TRANSPORT-MESSAGE-CHK-FF-OVERSIZE",
+            "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-RXDL",
+            "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-CF",
+            "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SN-ERROR",
+            "SR-UDS-COMMON-CHK-UDS-POSITIVE-SID",
+            "SR-UDS-COMMON-CHK-UDS-NEGATIVE-SID",
+            "SR-UDS-COMMON-CHK-UDS-UNKNOWN-SID",
+            "SR-UDS-COMMON-CHK-UDS-SID-SESSION",
+            "SR-UDS-COMMON-CHK-UDS-SUB-LENGTH",
+            "SR-UDS-COMMON-CHK-UDS-SUB-UNSUPPORTED",
+            "SR-UDS-COMMON-CHK-UDS-SUB-SESSION",
+            "SR-UDS-COMMON-CHK-UDS-POSITIVE-SENT",
+            "SR-UDS-COMMON-CHK-UDS-POSITIVE-SUPPRESSED",
+            "SR-UDS-COMMON-CHK-UDS-NEGATIVE-NOT-SUPPRESSED",
+            "SR-UDS-COMMON-CHK-SYS-UDS-FUNCTIONAL-CONDITIONAL",
+            "SR-UDS-COMMON-CHK-UDS-PENDING-CURRENT-PROFILE"
+          ]
+        },
+        "evidence": [],
+        "id": "VO-C-TRANSPORT-MESSAGE",
+        "kind": "verification_obligation",
+        "links": [
+          {
+            "relation": "verifies",
+            "target": "SWU-C-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "BUD-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-TRANSPORT-FLOW"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Pending verification plan for the exact unit candidate; a trace link is not a test result.",
+        "title": "Iso-Tp Message Engine — unit verification obligation"
+      },
+      {
+        "data": {
+          "acceptance": "The configured independent checker must exercise every named criterion on the frozen candidate and report exact outputs/state. Until that receipt exists, this obligation is open. Compile/link success alone is insufficient.",
+          "future_stage": "swe4",
+          "method": "SWE.4 unit tests with boundary, malformed-input, state-transition and error-path cases; peer-visible obligations continue to SWE.6.",
+          "verifies_checks": [
+            "SR-TRANSPORT-TIMERS-CHK-NBR-NAR-PERFORMANCE",
+            "SR-TRANSPORT-TIMERS-CHK-NCS-NAS-PERFORMANCE",
+            "SR-TRANSPORT-TIMERS-CHK-N-AS",
+            "SR-TRANSPORT-TIMERS-CHK-N-AR",
+            "SR-TRANSPORT-TIMERS-CHK-N-BS",
+            "SR-TRANSPORT-TIMERS-CHK-N-CR",
+            "SR-TRANSPORT-TIMERS-CHK-RESULT-PRIORITY-REACHABILITY"
+          ]
+        },
+        "evidence": [],
+        "id": "VO-C-TRANSPORT-TIMERS",
+        "kind": "verification_obligation",
+        "links": [
+          {
+            "relation": "verifies",
+            "target": "SWU-C-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "verifies",
+            "target": "BUD-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-UDS-COMMON"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Pending verification plan for the exact unit candidate; a trace link is not a test result.",
+        "title": "Monotonic Timer Service — unit verification obligation"
+      },
+      {
+        "data": {
+          "acceptance": "The configured independent checker must exercise every named criterion on the frozen candidate and report exact outputs/state. Until that receipt exists, this obligation is open. Compile/link success alone is insufficient.",
+          "future_stage": "swe4",
+          "method": "SWE.4 unit tests with boundary, malformed-input, state-transition and error-path cases; peer-visible obligations continue to SWE.6.",
+          "verifies_checks": [
+            "SR-BOUNDARY-CHK-SYS-PROJECT-EXERCISE-BASIS",
+            "SR-BOUNDARY-CHK-SYS-PROJECT-EVIDENCE",
+            "SR-BOUNDARY-CHK-SYS-PROJECT-PROFILE-REVIEW",
+            "SR-BOUNDARY-CHK-SYS-PROJECT-SERVICES",
+            "SR-BOUNDARY-CHK-ALLOC-MODEL-REAL-CONFUSION",
+            "SR-BOUNDARY-CHK-ALLOC-FALSE-COOLING-EVIDENCE",
+            "SR-BOUNDARY-CHK-ALLOC-FALSE-ACCESS-EVIDENCE",
+            "SR-BOUNDARY-CHK-FSR-MODEL-REAL-CONFUSION",
+            "SR-BOUNDARY-CHK-FSR-FALSE-COOLING-EVIDENCE",
+            "SR-BOUNDARY-CHK-FSR-FALSE-ACCESS-EVIDENCE",
+            "SR-CLIENT-CHK-SYS-PROJECT-CLIENT",
+            "SR-CLOCK-CHK-ALLOC-FALSE-COOLING-EVIDENCE",
+            "SR-CLOCK-CHK-FSR-FALSE-COOLING-EVIDENCE",
+            "SR-DID-CHK-RDBI-LOCKED",
+            "SR-DID-CHK-RDBI-OVERSIZE",
+            "SR-DID-CHK-RDBI-MIXED-SUPPORTED",
+            "SR-DID-CHK-RDBI-NONE-SUPPORTED",
+            "SR-DID-CHK-SYS-RDBI-REPEATED",
+            "SR-DID-CHK-RDBI-GRAMMAR",
+            "SR-DID-CHK-RDBI-COUNT",
+            "SR-DID-CHK-SYS-RDBI-RESPONSE",
+            "SR-DID-CHK-ALLOC-FALSE-ACCESS-EVIDENCE",
+            "SR-DID-CHK-F1A0-NO-SAMPLE",
+            "SR-DID-CHK-F1A0-VALID-SAMPLE",
+            "SR-DID-CHK-F1A0-INVALID-INCOMPLETE",
+            "SR-DID-CHK-F1A0-INVALID-RANGE",
+            "SR-DID-CHK-RDBI-VALID-REQUEST",
+            "SR-PLATFORM-CHK-SYS-PROJECT-C11",
+            "SR-PLATFORM-CHK-SYS-PROJECT-CAN",
+            "SR-PLATFORM-CHK-SYS-TP-NORMAL-MAPPING",
+            "SR-PLATFORM-CHK-SYS-TP-PATH-IDENTITY",
+            "SR-PLATFORM-CHK-PADDING-TX",
+            "SR-PLATFORM-CHK-PADDING-RX",
+            "SR-ROUTINE-CHK-RC-MINIMUM",
+            "SR-ROUTINE-CHK-RC-UNSUPPORTED-RID",
+            "SR-ROUTINE-CHK-RC-LOCKED",
+            "SR-ROUTINE-CHK-RC-UNSUPPORTED-CONTROL",
+            "SR-ROUTINE-CHK-RC-OPTION-LENGTH",
+            "SR-ROUTINE-CHK-RC-OPTION-RANGE",
+            "SR-ROUTINE-CHK-RC-CONDITION",
+            "SR-ROUTINE-CHK-RC-SEQUENCE",
+            "SR-ROUTINE-CHK-SYS-RC-REQUEST",
+            "SR-ROUTINE-CHK-RC-FAN-RESPONSE",
+            "SR-ROUTINE-CHK-RC-STOP-INACTIVE",
+            "SR-ROUTINE-CHK-RC-RESULT-UNAVAILABLE",
+            "SR-ROUTINE-CHK-RC-RESTART-ACTIVE",
+            "SR-ROUTINE-CHK-RC-START-WINDOW",
+            "SR-ROUTINE-CHK-RC-STOP-WINDOW",
+            "SR-ROUTINE-CHK-ALLOC-FALSE-ACCESS-EVIDENCE",
+            "SR-ROUTINE-CHK-ALLOC-MODEL-REAL-CONFUSION",
+            "SR-ROUTINE-CHK-RC-SUM-START-RESPONSE",
+            "SR-ROUTINE-CHK-RC-SUM-RESULT-RESPONSE",
+            "SR-SECURITY-CHK-SA-LOCKED-SECURED",
+            "SR-SECURITY-CHK-SA-LOCKED-UNSECURED",
+            "SR-SECURITY-CHK-SYS-SA-DELAY-RESET",
+            "SR-SECURITY-CHK-SA-PENDING-WRONG-TYPE",
+            "SR-SECURITY-CHK-SA-MALFORMED-KEY",
+            "SR-SECURITY-CHK-SA-SEED-CONDITION",
+            "SR-SECURITY-CHK-SA-SEED-DURING-LOCKOUT",
+            "SR-SECURITY-CHK-SA-WRONG-KEY-BELOW-THRESHOLD",
+            "SR-SECURITY-CHK-SA-WRONG-KEY-THRESHOLD",
+            "SR-SECURITY-CHK-SA-SEED-RESPONSE",
+            "SR-SECURITY-CHK-SA-SEED-UNLOCKED",
+            "SR-SECURITY-CHK-SA-KEY-WITHOUT-SEED",
+            "SR-SECURITY-CHK-SA-VALID-KEY",
+            "SR-SECURITY-CHK-SA-FAILED-OTHER-LEVEL",
+            "SR-SECURITY-CHK-SA-SEED-EXTRA-DATA",
+            "SR-SECURITY-CHK-SA-UNSUPPORTED-TYPE",
+            "SR-SESSION-CHK-DSC-UNSUPPORTED-SESSION",
+            "SR-SESSION-CHK-DSC-LENGTH",
+            "SR-SESSION-CHK-DSC-CONDITIONS",
+            "SR-SESSION-CHK-SYS-DSC-REQUEST",
+            "SR-SESSION-CHK-SYS-DSC-RESPONSE",
+            "SR-SESSION-CHK-PERMISSION-10",
+            "SR-SESSION-CHK-PERMISSION-F190",
+            "SR-SESSION-CHK-PERMISSION-F1A0-DEFAULT",
+            "SR-SESSION-CHK-PERMISSION-F1A0-LOCKED",
+            "SR-SESSION-CHK-PERMISSION-F1A0-UNLOCKED",
+            "SR-SESSION-CHK-PERMISSION-27",
+            "SR-SESSION-CHK-DSC-STARTUP",
+            "SR-SESSION-CHK-DSC-DEFAULT-IDLE",
+            "SR-SESSION-CHK-DSC-EXTENDED-EXPIRY",
+            "SR-SESSION-CHK-DSC-SWITCH-SUCCESS",
+            "SR-SESSION-CHK-DSC-SWITCH-REJECT",
+            "SR-SESSION-CHK-DSC-SAME-SESSION",
+            "SR-SESSION-CHK-DSC-TRANSITION-TO-EXT",
+            "SR-SESSION-CHK-DSC-TRANSITION-REENTER",
+            "SR-SESSION-CHK-DSC-TRANSITION-DEFAULT",
+            "SR-SESSION-CHK-PERMISSION-31-DEFAULT",
+            "SR-SESSION-CHK-PERMISSION-31-EXTENDED-LOCKED",
+            "SR-SESSION-CHK-PERMISSION-31-EXTENDED-UNLOCKED",
+            "SR-TRANSPORT-FLOW-CHK-FC-SENDER-CTS",
+            "SR-TRANSPORT-FLOW-CHK-FC-RECEIVER-CTS",
+            "SR-TRANSPORT-FLOW-CHK-FC-SENDER-OVERFLOW",
+            "SR-TRANSPORT-FLOW-CHK-FC-RECEIVER-OVERFLOW",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-FC-PARAMETER-POLICY",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-FC-WAIT",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-FS-ERROR",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-STMIN",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-STMIN-RESERVED",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-NWFTMAX",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-WAIT-OVERRUN",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-IDLE",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-RX",
+            "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-TX",
+            "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-MESSAGE",
+            "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-PCI",
+            "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SF",
+            "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SF-ERROR",
+            "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-FF-ENCODING",
+            "SR-TRANSPORT-MESSAGE-CHK-FF-INVALID-LENGTH",
+            "SR-TRANSPORT-MESSAGE-CHK-FF-OVERSIZE",
+            "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-RXDL",
+            "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-CF",
+            "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SN-ERROR",
+            "SR-TRANSPORT-TIMERS-CHK-NBR-NAR-PERFORMANCE",
+            "SR-TRANSPORT-TIMERS-CHK-NCS-NAS-PERFORMANCE",
+            "SR-TRANSPORT-TIMERS-CHK-N-AS",
+            "SR-TRANSPORT-TIMERS-CHK-N-AR",
+            "SR-TRANSPORT-TIMERS-CHK-N-BS",
+            "SR-TRANSPORT-TIMERS-CHK-N-CR",
+            "SR-TRANSPORT-TIMERS-CHK-RESULT-PRIORITY-REACHABILITY",
+            "SR-UDS-COMMON-CHK-UDS-POSITIVE-SID",
+            "SR-UDS-COMMON-CHK-UDS-NEGATIVE-SID",
+            "SR-UDS-COMMON-CHK-UDS-UNKNOWN-SID",
+            "SR-UDS-COMMON-CHK-UDS-SID-SESSION",
+            "SR-UDS-COMMON-CHK-UDS-SUB-LENGTH",
+            "SR-UDS-COMMON-CHK-UDS-SUB-UNSUPPORTED",
+            "SR-UDS-COMMON-CHK-UDS-SUB-SESSION",
+            "SR-UDS-COMMON-CHK-UDS-POSITIVE-SENT",
+            "SR-UDS-COMMON-CHK-UDS-POSITIVE-SUPPRESSED",
+            "SR-UDS-COMMON-CHK-UDS-NEGATIVE-NOT-SUPPRESSED",
+            "SR-UDS-COMMON-CHK-SYS-UDS-FUNCTIONAL-CONDITIONAL",
+            "SR-UDS-COMMON-CHK-UDS-PENDING-CURRENT-PROFILE"
+          ]
+        },
+        "evidence": [],
+        "id": "VO-C-UDS-COMMON",
+        "kind": "verification_obligation",
+        "links": [
+          {
+            "relation": "verifies",
+            "target": "SWU-C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-BOUNDARY"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-DID"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "BUD-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-BOUNDARY"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-BOUNDARY"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-BOUNDARY"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-DID"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-DID"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-DID"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-TRANSPORT-TIMERS"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Pending verification plan for the exact unit candidate; a trace link is not a test result.",
+        "title": "Uds Common Dispatcher — unit verification obligation"
+      },
+      {
+        "data": {
+          "acceptance": "Run ACC-UDS-POSITIVE, ACC-UDS-NEGATIVE, ACC-SESSION, ACC-SECURITY-KEY, ACC-SECURITY-DELAY, ACC-ISOTP-MULTIFRAME, ACC-ISOTP-FC, ACC-ISOTP-SEQUENCE, ACC-ISOTP-MALFORMED, and ACC-ISOTP-TIMEOUT. Record candidate/executable/configuration identities, raw request/response bytes, fixture/test hashes, versions, case IDs, observed times and uncertainty. All remain pending; no PASS until actual engineer-supplied evidence is separately reviewed.",
+          "future_stage": "swe6",
+          "method": "Independent, separately pinned Python peer with raw-CAN capture/injection and reviewed frozen fixtures at SWE.6."
+        },
+        "evidence": [],
+        "id": "VO-CLIENT-ACCEPTANCE",
+        "kind": "verification_obligation",
+        "links": [
+          {
+            "relation": "verifies",
+            "target": "SR-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-CLIENT"
+          }
+        ],
+        "owner": "seif",
+        "statement": "The separate Python peer executes the ten named acceptance cases on a frozen candidate; the peer and every result stay external and pending until actual engineer-supplied evidence is reviewed.",
+        "title": "Independent Python peer acceptance — SWE.6 obligation"
+      },
+      {
+        "data": {
+          "acceptance": "For usable input, return a 14-byte response containing the valid 11-byte record and keep bits 2/3 clear with age FFFF. For absent input return exactly `62 F1 A0 01 80 00 00 00 00 00 00 00 FF FF`. For present incomplete/reserved/out-of-range input discard all values and return exactly `62 F1 A0 01 81 00 00 00 00 00 00 00 FF FF`. Any acceptance result requires a configured independent checker naming this obligation.",
+          "future_stage": "swe6",
+          "interface_input": {
+            "input": "synthetic_observation",
+            "requirement": "SR-CLOCK"
+          },
+          "method": "Independent SWE.6 peer cases plus unit boundary tests; inspect response bytes and candidate identity.",
+          "verifies_checks": [
+            "SR-CLOCK-CHK-ALLOC-FALSE-COOLING-EVIDENCE",
+            "SR-CLOCK-CHK-FSR-FALSE-COOLING-EVIDENCE"
+          ]
+        },
+        "evidence": [],
+        "id": "VO-IF-SYNTHETIC-OBSERVATION",
+        "kind": "verification_obligation",
+        "links": [
+          {
+            "relation": "verifies",
+            "target": "SR-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-SYNTHETIC-SOURCE"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-SYNTHETIC-OBSERVATION"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-SYNTHETIC-SOURCE"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-UDS-COMMON"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Verify the sole approved interface input and its observable F1A0 behavior on the exact candidate.",
+        "title": "Synthetic observation input — acceptance obligation"
+      },
+      {
+        "data": {
+          "acceptance": "Each named ACC case must pass against the exact frozen candidate and profile. A compile/link checkpoint or author probe is not independent acceptance. All environmental, target timing and fixture limitations remain assigned and visible.",
+          "acceptance_conditions": [
+            "ACC-UDS-POSITIVE",
+            "ACC-UDS-NEGATIVE",
+            "ACC-SESSION",
+            "ACC-SECURITY-KEY",
+            "ACC-SECURITY-DELAY",
+            "ACC-ISOTP-MULTIFRAME",
+            "ACC-ISOTP-FC",
+            "ACC-ISOTP-SEQUENCE",
+            "ACC-ISOTP-MALFORMED",
+            "ACC-ISOTP-TIMEOUT"
+          ],
+          "future_stage": "swe6",
+          "method": "Independent Python acceptance peer on the configured raw-CAN bench; compare raw bytes, state and timing with uncertainty and exact candidate identity."
+        },
+        "evidence": [],
+        "id": "VO-PEER-ACCEPTANCE",
+        "kind": "verification_obligation",
+        "links": [
+          {
+            "relation": "verifies",
+            "target": "SWU-C-BOUNDARY"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-DID"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-SYNTHETIC-SOURCE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "verifies",
+            "target": "SWU-C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-BOUNDARY"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-DID"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "verifies",
+            "target": "SR-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-BOUNDARY"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-CLIENT"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-DID"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "verifies",
+            "target": "B-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "BUD-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "BUD-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "BUD-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "BUD-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "BUD-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "BUD-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "verifies",
+            "target": "BUD-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-BOUNDARY"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-DID"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-SYNTHETIC-SOURCE"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "verifies",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-BOUNDARY"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-CLOCK"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-DID"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-PLATFORM"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-ROUTINE"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-ROUTINE-RESULTS"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-SECURITY"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-SESSION"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-SYNTHETIC-OBSERVATION"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "verifies",
+            "target": "IF-UDS-COMMON"
+          }
+        ],
+        "owner": "seif",
+        "statement": "All peer acceptance cases remain pending until an independent candidate-bound receipt is supplied.",
+        "title": "Independent Python peer acceptance obligation"
+      }
+    ]
+  },
+  "runtime": {
+    "author_checks": [
+      {
+        "detail": "Reran the exact provided reviewer reproducer against the corrected candidate. Resource loss at the later BS=8 boundary emits WAIT (0x31), sets the resource-wait state and begins transmitted WAIT count at one.",
+        "id": "LOCAL-SWE3-AUDIT-BLOCK-WAIT-01",
+        "pass_markers": 0,
+        "status": "pass"
+      },
+      {
+        "detail": "Reran the frozen review reproducer against the corrected candidate. It confirms a valid long transfer remains active beyond one timer interval and reserved STmin stays 127 ms after a later lower-STmin CTS. This is author-side evidence only.",
+        "id": "LOCAL-SWE3-AUDIT-REPRO-01",
+        "pass_markers": 0,
+        "status": "pass"
+      },
+      {
+        "detail": "Reran all 59 assertions against the corrected candidate with strict C11, ASan/UBSan and link checking. This includes exact UDS vectors, reserved STmin across subsequent CTS blocks, and the valid 1.8 s transfer timer-restart regression.",
+        "id": "LOCAL-SWE3-HOST-EXEC-01",
+        "pass_markers": 59,
+        "status": "pass"
+      },
+      {
+        "detail": "Recompiled and linked the standalone C11 server against the corrected candidate with no unresolved symbols, then ran --help successfully. The SocketCAN runtime was not started.",
+        "id": "LOCAL-SWE3-HOST-SERVER-EXEC-01",
+        "pass_markers": 0,
+        "status": "pass"
+      },
+      {
+        "detail": "Reran the exact requirements-derived receiver wait/recovery harness against the checkpointed C candidate. Verified three FC.WAIT frames maximum, no fourth frame and N_WFT_OVRN, and readiness recovery to CTS before accepting the complete CF/PDU.",
+        "id": "LOCAL-SWE3-RX-WAIT-01",
+        "pass_markers": 0,
+        "status": "pass"
+      },
+      {
+        "detail": "Reran an eight-assertion strict C11 ASan/UBSan harness against the corrected candidate. It covers later-boundary WAIT, the second and third WAIT, N_WFT_OVRN with no fourth frame, readiness recovery to CTS, ignoring CF before CTS confirmation, and accepting it after confirmation.",
+        "id": "LOCAL-SWE3-RX-WAIT-BLOCK-01",
+        "pass_markers": 9,
+        "status": "pass"
+      }
+    ],
+    "change_summary": "30 engineering records. Exact revision and verification status are shown above.",
+    "evidence": {
+      "build": {
+        "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
+        "details": "factory results RUN-4c11c3cc948146a5bcd02d00e4de6ec4 build",
+        "runtime_link": "not-configured",
+        "status": {
+          "host": "pass",
+          "target": "not-run"
+        }
+      },
+      "semantic_evaluation": {
+        "findings": 0,
+        "status": "completed"
+      }
+    },
+    "open_items": [
+      {
+        "blocking": false,
+        "description": "Verify the software response for VO-IF-SYNTHETIC-OBSERVATION.",
+        "future_stage": "swe6",
+        "id": "GAP-83618623d6a437a44eaa",
+        "target": "SR-CLOCK/synthetic_observation"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: The response SID, echoed parameters and data exactly match the reviewed reference-traced response vectors for that state; compare raw bytes, not only library success.",
+        "future_stage": "swe6",
+        "id": "GAP-d3dee3efc325abd9213c",
+        "target": "ACC-UDS-POSITIVE"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: The exact negative response and applicable NRC precedence match the reviewed matrix; no unintended state change or side effect occurs.",
+        "future_stage": "swe6",
+        "id": "GAP-03f7e671329a7681ff34",
+        "target": "ACC-UDS-NEGATIVE"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: Allowed requests succeed; restricted requests return the reviewed service-specific NRC, and expiry/reset transitions match the reviewed session policy.",
+        "future_stage": "swe6",
+        "id": "GAP-dd661c65c16082a6e0fa",
+        "target": "ACC-SESSION"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: Exact positive/negative bytes, lock/unlock state and attempt-counter behavior match reviewed vectors; demo success establishes no production security claim.",
+        "future_stage": "swe6",
+        "id": "GAP-d28c972f486de9a9eb7e",
+        "target": "ACC-SECURITY-KEY"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: Attempt counting, NRCs, delay and reset/persistence policy match the reviewed matrix; captured event/timing evidence demonstrates the agreed host behavior.",
+        "future_stage": "swe6",
+        "id": "GAP-f7be4f753b86c6ed466f",
+        "target": "ACC-SECURITY-DELAY"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: Reassembled bytes equal the original payload; SF/FF/CF lengths, sequence numbers, limits, overflow handling and recovery match the reviewed ISO-TP checks.",
+        "future_stage": "swe6",
+        "id": "GAP-fcaa212c29e72104448b",
+        "target": "ACC-ISOTP-MULTIFRAME"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: Observed frame count, FC boundaries, minimum separation and WAIT/overflow/timeout response match the reviewed transport checks, with host timestamp uncertainty reported.",
+        "future_stage": "swe6",
+        "id": "GAP-f4173f9b3d75cd632401",
+        "target": "ACC-ISOTP-FC"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: No corrupted request reaches UDS; the transfer abort/discard and subsequent recovery match reviewed transport rules and raw captures.",
+        "future_stage": "swe6",
+        "id": "GAP-c161dd6e7591fc73ee70",
+        "target": "ACC-ISOTP-SEQUENCE"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: The server exhibits the reviewed discard/abort/error behavior, emits no unintended UDS response or routine effect, and accepts a later valid request as specified.",
+        "future_stage": "swe6",
+        "id": "GAP-3047f6cb9cd13ec8175d",
+        "target": "ACC-ISOTP-MALFORMED"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: The applicable transfer times out at the reviewed event boundary/budget; partial payload is not dispatched and fresh traffic recovers as specified.",
+        "future_stage": "swe6",
+        "id": "GAP-56a60fb420474403673c",
+        "target": "ACC-ISOTP-TIMEOUT"
+      },
+      {
+        "blocking": false,
+        "description": "Requirement-level behavior evidence is pending.",
+        "future_stage": "swe6",
+        "id": "GAP-8c5292db765cd86a039d",
+        "target": null
+      }
+    ],
+    "proposal_digest": "f040790f93ca44a9c2ae0d8cea77813733d8cb71c56010b095954a3a7a35806e",
+    "revision": "f99d7ef030ad28bfe049419b2c4b6387be825dcabe2aef5f38a2aefb15fbb138",
+    "run": "RUN-4c11c3cc948146a5bcd02d00e4de6ec4",
+    "status": "approved",
+    "upstream_runs": {
+      "analyze-safety": "RUN-b44718a7cc364e1e8b2a4e7e82405702",
+      "extract-reqs": "RUN-212515d17acd4990a27bf10b67033e81",
+      "prepare-safety-concept": "RUN-11703cc3fc6a412296d1d1e51003fdd9",
+      "scout-project": "RUN-396598188ad34c37add847f9e9cf7b96",
+      "swe1": "RUN-8ed00bf4e3474b0ab593e86b30bb72e1",
+      "swe2": "RUN-bf25d01ba11a4dbe8654ceb3da971a03"
+    },
+    "working_files": {
+      "ejad_approved_contracts.h": "74c06bb0a48bf8d15109c813941182fc9ebfa11ebf535951fe45097cc0a0f990",
+      "src/client_peer_boundary.h": "0c833399f4c33db19968958e49260896a8c6c04e966050cbb956070ba4d64200",
+      "src/ejad_main.c": "4151769691d788a688e2d0b468b01cccb55abc38969ac910a704ba0516a83ca7",
+      "src/ejad_server.c": "f64f7b10996219494f4f56a793efb7ea2c70796a6a376051b481a5b0446b4693",
+      "src/ejad_server.h": "740a8228217d99a85c79ab190e2ecf948741d7670f26687d112eaeeac03e60be",
+      "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.c": "a7b686f546b6ab5b98019145c7b6fd22d3d1b3f62b4a2f6a09d2d31c5b0523bb",
+      "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.stdout": "0074a40b5f7ce76290beea0ff534a1ccf418e125ec6a57c00d9960a3e06c955a",
+      "tests/construction/LOCAL-SWE3-AUDIT-REPRO-01/repro.c": "4619aabaeb9df7ce2e5a09052a9d39dd121208219e1b2243c0a1662aa725f1a2",
+      "tests/construction/LOCAL-SWE3-AUDIT-REPRO-01/repro.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/construction/LOCAL-SWE3-AUDIT-REPRO-01/repro.stdout": "1b85b09037c71ee7b9d1ca7af1a3ca9dc4b185f86b1a43068054390c18f423c1",
+      "tests/construction/LOCAL-SWE3-HOST-EXEC-01/host_check.c": "394524e29c5bf98fab5129db2954cc030c9ef5fb1f8b43a960fb4f0415628545",
+      "tests/construction/LOCAL-SWE3-HOST-EXEC-01/host_check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/construction/LOCAL-SWE3-HOST-EXEC-01/host_check.stdout": "7c1194525f61341ce5e860d537adf57a5a630b616260288ab422ca9e385494cd",
+      "tests/construction/LOCAL-SWE3-HOST-SERVER-EXEC-01/ejad_main.c": "4151769691d788a688e2d0b468b01cccb55abc38969ac910a704ba0516a83ca7",
+      "tests/construction/LOCAL-SWE3-HOST-SERVER-EXEC-01/server_help.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/construction/LOCAL-SWE3-HOST-SERVER-EXEC-01/server_help.stdout": "b45712e4454a9093227405dd4ad791f4d7bd8a1c9b8d651870a4b031c3903fc1",
+      "tests/construction/LOCAL-SWE3-RX-WAIT-01/rx_wait_check.c": "b9d92be749c12ae69610a0ffd42f6b133629c1eac3ec8a8a8ed581b9d72db0ef",
+      "tests/construction/LOCAL-SWE3-RX-WAIT-01/rx_wait_check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/construction/LOCAL-SWE3-RX-WAIT-01/rx_wait_check.stdout": "a385001d7006152e4e6f0b06a7eb05e5a32d2a1d2fc19c7eedf85c7803f06adf",
+      "tests/construction/LOCAL-SWE3-RX-WAIT-BLOCK-01/later_block_wait.c": "8a1ec3adf119f978f91de7f6e7c59ce296bcd269fe562a1113c89179bb9d7997",
+      "tests/construction/LOCAL-SWE3-RX-WAIT-BLOCK-01/later_block_wait.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/construction/LOCAL-SWE3-RX-WAIT-BLOCK-01/later_block_wait.stdout": "cb7025f894549adfb93d920fd8278a4403c47f406ad6556d570ead11b605740b"
+    }
+  },
+  "stage": "swe3"
+}
