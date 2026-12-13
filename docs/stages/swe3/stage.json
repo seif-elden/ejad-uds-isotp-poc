@@ -3632,7 +3632,7 @@
     "eligibility": {
       "prerequisites": [],
       "stale": true,
-      "status": "awaiting_evaluation"
+      "status": "awaiting_review"
     },
     "evidence": {
       "build": {
@@ -3652,7 +3652,7 @@
       },
       "semantic_evaluation": {
         "findings": 0,
-        "status": "pending"
+        "status": "completed"
       }
     },
     "open_items": [
@@ -3742,9 +3742,9 @@
       }
     ],
     "proposal_digest": "b5e063ef6f9fe955e3e0a6344bc5020a8bcceca5a22c01ac070ab3360d0a5584",
-    "revision": "8070912b6116fbf0b2729e4e26513a4ae57ba454deb58b5c88bd24392d9dc976",
+    "revision": "b8bc349ba68519cc24b5e50646bb380e65932f21baee6d1ccb118dfbe37254bb",
     "run": "RUN-9a46f1af60d6479bb0b33ac6246500ae",
-    "status": "awaiting_evaluation",
+    "status": "awaiting_review",
     "upstream_runs": {
       "analyze-safety": "RUN-b44718a7cc364e1e8b2a4e7e82405702",
       "extract-reqs": "RUN-212515d17acd4990a27bf10b67033e81",
