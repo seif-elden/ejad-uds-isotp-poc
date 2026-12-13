@@ -1,7 +1,13 @@
 {
   "format": "ejad-stage-v1",
   "proposal": {
-    "change_resolutions": [],
+    "change_resolutions": [
+      {
+        "change": "CHANGE-724196cba8ed452aae090fae7762799d",
+        "decision": "updated",
+        "rationale": "Reproduced UVF-2d1fb24268da396721a586d6 on 6911b78600d8. Corrected the pending-seed sequence guard in security_service per SYS-SA-ERROR-PATHS and SR-SECURITY-CHK-SA-PENDING-WRONG-TYPE. LOCAL-SWE3-PENDING-KEY now passes and all six earlier host harnesses match their frozen logs. SWE.4 still requires a new run."
+      }
+    ],
     "dispositions": [
       {
         "outputs": [
@@ -683,7 +689,7 @@
             "working_file": "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.stderr"
           }
         ],
-        "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
+        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
         "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" && rm -f \"$exe\"",
         "detail": "Reran the exact provided reviewer reproducer against the corrected candidate. Resource loss at the later BS=8 boundary emits WAIT (0x31), sets the resource-wait state and begins transmitted WAIT count at one.",
         "id": "LOCAL-SWE3-AUDIT-BLOCK-WAIT-01",
@@ -716,7 +722,7 @@
             "working_file": "tests/construction/LOCAL-SWE3-AUDIT-REPRO-01/repro.stderr"
           }
         ],
-        "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
+        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
         "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-AUDIT-REPRO-01/repro.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" && rm -f \"$exe\"",
         "detail": "Reran the frozen review reproducer against the corrected candidate. It confirms a valid long transfer remains active beyond one timer interval and reserved STmin stays 127 ms after a later lower-STmin CTS. This is author-side evidence only.",
         "id": "LOCAL-SWE3-AUDIT-REPRO-01",
@@ -751,7 +757,7 @@
             "working_file": "tests/construction/LOCAL-SWE3-HOST-EXEC-01/host_check.stderr"
           }
         ],
-        "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
+        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
         "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-HOST-EXEC-01/host_check.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" && rm -f \"$exe\"",
         "detail": "Reran all 59 assertions against the corrected candidate with strict C11, ASan/UBSan and link checking. This includes exact UDS vectors, reserved STmin across subsequent CTS blocks, and the valid 1.8 s transfer timer-restart regression.",
         "id": "LOCAL-SWE3-HOST-EXEC-01",
@@ -795,7 +801,7 @@
             "working_file": "tests/construction/LOCAL-SWE3-HOST-SERVER-EXEC-01/server_help.stderr"
           }
         ],
-        "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
+        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
         "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -DEJAD_SERVER_STANDALONE -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-HOST-SERVER-EXEC-01/ejad_main.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" --help && rm -f \"$exe\"",
         "detail": "Recompiled and linked the standalone C11 server against the corrected candidate with no unresolved symbols, then ran --help successfully. The SocketCAN runtime was not started.",
         "id": "LOCAL-SWE3-HOST-SERVER-EXEC-01",
@@ -832,7 +838,7 @@
             "working_file": "tests/construction/LOCAL-SWE3-RX-WAIT-01/rx_wait_check.stderr"
           }
         ],
-        "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
+        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
         "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-RX-WAIT-01/rx_wait_check.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" && rm -f \"$exe\"",
         "detail": "Reran the exact requirements-derived receiver wait/recovery harness against the checkpointed C candidate. Verified three FC.WAIT frames maximum, no fourth frame and N_WFT_OVRN, and readiness recovery to CTS before accepting the complete CF/PDU.",
         "id": "LOCAL-SWE3-RX-WAIT-01",
@@ -865,7 +871,7 @@
             "working_file": "tests/construction/LOCAL-SWE3-RX-WAIT-BLOCK-01/later_block_wait.stderr"
           }
         ],
-        "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
+        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
         "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-RX-WAIT-BLOCK-01/later_block_wait.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" && rm -f \"$exe\"",
         "detail": "Reran a nine-assertion strict C11 ASan/UBSan harness against the corrected candidate. It covers later-boundary WAIT, the second and third WAIT, N_WFT_OVRN with no fourth frame, readiness recovery to CTS, ignoring CF before CTS confirmation, and accepting it after confirmation.",
         "id": "LOCAL-SWE3-RX-WAIT-BLOCK-01",
@@ -878,6 +884,37 @@
         "targets": [
           "SWU-C-TRANSPORT-FLOW",
           "VO-C-TRANSPORT-FLOW"
+        ]
+      },
+      {
+        "artifacts": [
+          {
+            "path": "pending_key.c",
+            "sha256": "4c46b760d5107f3a99fca12354c32e5dba55449bbfe644563591b5ad1fc9b84d",
+            "working_file": "tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.c"
+          },
+          {
+            "path": "pending_key.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "working_file": "tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.stderr"
+          },
+          {
+            "path": "pending_key.stdout",
+            "sha256": "190022951724dee9d7e06d87a6384daafc36bd1b12e44a2eaa743567ddcc1aa5",
+            "working_file": "tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.stdout"
+          }
+        ],
+        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
+        "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.c -Wl,--no-undefined -o \"$exe\" && \"$exe\"; status=$?; rm -f \"$exe\"; exit \"$status\"",
+        "detail": "Ten host assertions passed with exit 0. A pending seed followed by a different sendKey returns 7F 27 24 without unlocking or incrementing the failed-key counter. Unsupported types without this sequence still return NRC 12 and malformed matching key returns NRC 13.",
+        "id": "LOCAL-SWE3-PENDING-KEY",
+        "inputs": [
+          "GCC 13.3.0 x86_64-linux-gnu with ASan and UBSan. Pending and absent seed, masked subfunction, supported, mismatched, reserved and malformed requests."
+        ],
+        "status": "pass",
+        "targets": [
+          "SWU-C-SECURITY",
+          "VO-C-SECURITY"
         ]
       }
     ],
@@ -1273,8 +1310,8 @@
       },
       {
         "data": {
-          "algorithm": "Extended session only; level 01 seed 01020304, level 02 key XOR A5A5A5A5; accept three failures then 10000 ms lockout. Apply startup delay, consume seed on key attempt, clear lockout only after correct key, preserve active delay and counter across session change.",
-          "failure_behavior": "NRC 12 unsupported type, 13 malformed length, 24 sequence, 35 wrong key, 36 threshold, 37 delay; unrelated diagnostics remain available. Algorithm is demonstration-only, not production security.",
+          "algorithm": "Extended session only. Demo requestSeed 01 issues 01020304 and sendKey 02 uses XOR A5A5A5A5. After masking suppression, reject a different defined sendKey type while the seed is pending before generic unsupported-type handling. Do not compare key bytes or change the attempt counter on that path. Consume the seed on a formatted matching key attempt. Retain the startup delay and 10000 ms lockout after three failures across session changes.",
+          "failure_behavior": "NRC 24 for a pending seed and mismatched sendKey (even 04 through 42 hex or 60 hex) or a matching key without seed. Other unsupported or reserved types return NRC 12. Malformed matching key returns 13. Preserve 35 for wrong key, 36 at threshold and 37 during seed delay. Only demonstration access is in scope.",
           "files": [
             "src/ejad_server.c"
           ],
@@ -3573,6 +3610,12 @@
         "status": "pass"
       },
       {
+        "detail": "Ten host assertions passed with exit 0. A pending seed followed by a different sendKey returns 7F 27 24 without unlocking or incrementing the failed-key counter. Unsupported types without this sequence still return NRC 12 and malformed matching key returns NRC 13.",
+        "id": "LOCAL-SWE3-PENDING-KEY",
+        "pass_markers": 10,
+        "status": "pass"
+      },
+      {
         "detail": "Reran the exact requirements-derived receiver wait/recovery harness against the checkpointed C candidate. Verified three FC.WAIT frames maximum, no fourth frame and N_WFT_OVRN, and readiness recovery to CTS before accepting the complete CF/PDU.",
         "id": "LOCAL-SWE3-RX-WAIT-01",
         "pass_markers": 0,
@@ -3585,23 +3628,123 @@
         "status": "pass"
       }
     ],
-    "change_summary": "Editable draft carried from RUN-9a46f1af60d6479bb0b33ac6246500ae for revalidation against the new inputs. Previous execution verdicts and approvals were not imported.",
+    "change_summary": "30 engineering records. Exact revision and verification status are shown above.",
     "eligibility": {
       "prerequisites": [],
       "stale": true,
       "status": "drafting"
     },
     "evidence": {
+      "build": {
+        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
+        "details": "factory results RUN-e331fce38885466ea41e711c3fb6f0ad build",
+        "runtime_link": "not-configured",
+        "status": {
+          "host": "pass",
+          "target": "not-run"
+        }
+      },
+      "documentation_quality": {
+        "advisories": [],
+        "errors": [],
+        "records": 30,
+        "status": "pass"
+      },
       "semantic_evaluation": {
         "findings": 0,
-        "status": "not-run"
+        "status": "pending"
       }
     },
-    "open_items": [],
-    "proposal_digest": "4bd19d2994f7a632e82a9c7b465be8870de1dd235aa13272d213ad41da53d8e5",
-    "revision": null,
+    "open_items": [
+      {
+        "blocking": false,
+        "description": "Verify the software response for VO-IF-SYNTHETIC-OBSERVATION.",
+        "future_stage": "swe6",
+        "id": "GAP-83618623d6a437a44eaa",
+        "target": "SR-CLOCK/synthetic_observation"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: The response SID, echoed parameters and data exactly match the reviewed reference-traced response vectors for that state; compare raw bytes, not only library success.",
+        "future_stage": "swe6",
+        "id": "GAP-d3dee3efc325abd9213c",
+        "target": "ACC-UDS-POSITIVE"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: The exact negative response and applicable NRC precedence match the reviewed matrix; no unintended state change or side effect occurs.",
+        "future_stage": "swe6",
+        "id": "GAP-03f7e671329a7681ff34",
+        "target": "ACC-UDS-NEGATIVE"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: Allowed requests succeed; restricted requests return the reviewed service-specific NRC, and expiry/reset transitions match the reviewed session policy.",
+        "future_stage": "swe6",
+        "id": "GAP-dd661c65c16082a6e0fa",
+        "target": "ACC-SESSION"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: Exact positive/negative bytes, lock/unlock state and attempt-counter behavior match reviewed vectors; demo success establishes no production security claim.",
+        "future_stage": "swe6",
+        "id": "GAP-d28c972f486de9a9eb7e",
+        "target": "ACC-SECURITY-KEY"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: Attempt counting, NRCs, delay and reset/persistence policy match the reviewed matrix; captured event/timing evidence demonstrates the agreed host behavior.",
+        "future_stage": "swe6",
+        "id": "GAP-f7be4f753b86c6ed466f",
+        "target": "ACC-SECURITY-DELAY"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: Reassembled bytes equal the original payload; SF/FF/CF lengths, sequence numbers, limits, overflow handling and recovery match the reviewed ISO-TP checks.",
+        "future_stage": "swe6",
+        "id": "GAP-fcaa212c29e72104448b",
+        "target": "ACC-ISOTP-MULTIFRAME"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: Observed frame count, FC boundaries, minimum separation and WAIT/overflow/timeout response match the reviewed transport checks, with host timestamp uncertainty reported.",
+        "future_stage": "swe6",
+        "id": "GAP-f4173f9b3d75cd632401",
+        "target": "ACC-ISOTP-FC"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: No corrupted request reaches UDS; the transfer abort/discard and subsequent recovery match reviewed transport rules and raw captures.",
+        "future_stage": "swe6",
+        "id": "GAP-c161dd6e7591fc73ee70",
+        "target": "ACC-ISOTP-SEQUENCE"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: The server exhibits the reviewed discard/abort/error behavior, emits no unintended UDS response or routine effect, and accepts a later valid request as specified.",
+        "future_stage": "swe6",
+        "id": "GAP-3047f6cb9cd13ec8175d",
+        "target": "ACC-ISOTP-MALFORMED"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: The applicable transfer times out at the reviewed event boundary/budget; partial payload is not dispatched and fresh traffic recovers as specified.",
+        "future_stage": "swe6",
+        "id": "GAP-56a60fb420474403673c",
+        "target": "ACC-ISOTP-TIMEOUT"
+      },
+      {
+        "blocking": false,
+        "description": "Requirement-level behavior evidence is pending.",
+        "future_stage": "swe6",
+        "id": "GAP-8c5292db765cd86a039d",
+        "target": null
+      }
+    ],
+    "proposal_digest": "c5a9dc09edcea1c2532c8aebfb03b94f0f8ed54c7aea04795378d65b022434c3",
+    "revision": "431eb609e5be5636de7211b53096b5b38f9dedc720db23b91173daf82c9ddb14",
     "run": "RUN-e331fce38885466ea41e711c3fb6f0ad",
-    "status": "drafting",
+    "status": "awaiting_evaluation",
     "upstream_runs": {
       "analyze-safety": "RUN-b44718a7cc364e1e8b2a4e7e82405702",
       "extract-reqs": "RUN-212515d17acd4990a27bf10b67033e81",
@@ -3612,6 +3755,11 @@
       "swe2": "RUN-b6f175d8f9554541809a7320229e1180"
     },
     "working_files": {
+      "ejad_approved_contracts.h": "74c06bb0a48bf8d15109c813941182fc9ebfa11ebf535951fe45097cc0a0f990",
+      "src/client_peer_boundary.h": "0c833399f4c33db19968958e49260896a8c6c04e966050cbb956070ba4d64200",
+      "src/ejad_main.c": "4151769691d788a688e2d0b468b01cccb55abc38969ac910a704ba0516a83ca7",
+      "src/ejad_server.c": "817d90cdacd50081fca2dfe4afaddca2fdb37ec86b3a18a2f97d7f9a568b4bd7",
+      "src/ejad_server.h": "740a8228217d99a85c79ab190e2ecf948741d7670f26687d112eaeeac03e60be",
       "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.c": "a7b686f546b6ab5b98019145c7b6fd22d3d1b3f62b4a2f6a09d2d31c5b0523bb",
       "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.stdout": "0074a40b5f7ce76290beea0ff534a1ccf418e125ec6a57c00d9960a3e06c955a",
@@ -3624,6 +3772,9 @@
       "tests/construction/LOCAL-SWE3-HOST-SERVER-EXEC-01/ejad_main.c": "4151769691d788a688e2d0b468b01cccb55abc38969ac910a704ba0516a83ca7",
       "tests/construction/LOCAL-SWE3-HOST-SERVER-EXEC-01/server_help.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "tests/construction/LOCAL-SWE3-HOST-SERVER-EXEC-01/server_help.stdout": "b45712e4454a9093227405dd4ad791f4d7bd8a1c9b8d651870a4b031c3903fc1",
+      "tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.c": "4c46b760d5107f3a99fca12354c32e5dba55449bbfe644563591b5ad1fc9b84d",
+      "tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.stdout": "190022951724dee9d7e06d87a6384daafc36bd1b12e44a2eaa743567ddcc1aa5",
       "tests/construction/LOCAL-SWE3-RX-WAIT-01/rx_wait_check.c": "b9d92be749c12ae69610a0ffd42f6b133629c1eac3ec8a8a8ed581b9d72db0ef",
       "tests/construction/LOCAL-SWE3-RX-WAIT-01/rx_wait_check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "tests/construction/LOCAL-SWE3-RX-WAIT-01/rx_wait_check.stdout": "a385001d7006152e4e6f0b06a7eb05e5a32d2a1d2fc19c7eedf85c7803f06adf",
