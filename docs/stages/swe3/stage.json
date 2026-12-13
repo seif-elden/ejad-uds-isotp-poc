@@ -3588,8 +3588,8 @@
     "change_summary": "30 engineering records. Exact revision and verification status are shown above.",
     "eligibility": {
       "prerequisites": [],
-      "stale": true,
-      "status": "awaiting_review"
+      "stale": false,
+      "status": "approved"
     },
     "evidence": {
       "build": {
@@ -3701,7 +3701,7 @@
     "proposal_digest": "4bd19d2994f7a632e82a9c7b465be8870de1dd235aa13272d213ad41da53d8e5",
     "revision": "53a79bcf2de10c6c3900c7a00cf9d206b623910ba4706b6dcf4384764e67926e",
     "run": "RUN-e21bf306d2ad42968c699c914de66bb6",
-    "status": "awaiting_review",
+    "status": "approved",
     "upstream_runs": {
       "analyze-safety": "RUN-b44718a7cc364e1e8b2a4e7e82405702",
       "extract-reqs": "RUN-212515d17acd4990a27bf10b67033e81",
