@@ -823,6 +823,37 @@
       {
         "artifacts": [
           {
+            "path": "pending_key.c",
+            "sha256": "4c46b760d5107f3a99fca12354c32e5dba55449bbfe644563591b5ad1fc9b84d",
+            "working_file": "tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.c"
+          },
+          {
+            "path": "pending_key.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "working_file": "tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.stderr"
+          },
+          {
+            "path": "pending_key.stdout",
+            "sha256": "190022951724dee9d7e06d87a6384daafc36bd1b12e44a2eaa743567ddcc1aa5",
+            "working_file": "tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.stdout"
+          }
+        ],
+        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
+        "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.c -Wl,--no-undefined -o \"$exe\" && \"$exe\"; status=$?; rm -f \"$exe\"; exit \"$status\"",
+        "detail": "Ten host assertions passed with exit 0. A pending seed followed by a different sendKey returns 7F 27 24 without unlocking or incrementing the failed-key counter. Unsupported types without this sequence still return NRC 12 and malformed matching key returns NRC 13.",
+        "id": "LOCAL-SWE3-PENDING-KEY",
+        "inputs": [
+          "GCC 13.3.0 x86_64-linux-gnu with ASan and UBSan. Pending and absent seed, masked subfunction, supported, mismatched, reserved and malformed requests."
+        ],
+        "status": "pass",
+        "targets": [
+          "SWU-C-SECURITY",
+          "VO-C-SECURITY"
+        ]
+      },
+      {
+        "artifacts": [
+          {
             "path": "rx_wait_check.c",
             "sha256": "b9d92be749c12ae69610a0ffd42f6b133629c1eac3ec8a8a8ed581b9d72db0ef",
             "working_file": "tests/construction/LOCAL-SWE3-RX-WAIT-01/rx_wait_check.c"
@@ -884,37 +915,6 @@
         "targets": [
           "SWU-C-TRANSPORT-FLOW",
           "VO-C-TRANSPORT-FLOW"
-        ]
-      },
-      {
-        "artifacts": [
-          {
-            "path": "pending_key.c",
-            "sha256": "4c46b760d5107f3a99fca12354c32e5dba55449bbfe644563591b5ad1fc9b84d",
-            "working_file": "tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.c"
-          },
-          {
-            "path": "pending_key.stderr",
-            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "working_file": "tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.stderr"
-          },
-          {
-            "path": "pending_key.stdout",
-            "sha256": "190022951724dee9d7e06d87a6384daafc36bd1b12e44a2eaa743567ddcc1aa5",
-            "working_file": "tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.stdout"
-          }
-        ],
-        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
-        "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.c -Wl,--no-undefined -o \"$exe\" && \"$exe\"; status=$?; rm -f \"$exe\"; exit \"$status\"",
-        "detail": "Ten host assertions passed with exit 0. A pending seed followed by a different sendKey returns 7F 27 24 without unlocking or incrementing the failed-key counter. Unsupported types without this sequence still return NRC 12 and malformed matching key returns NRC 13.",
-        "id": "LOCAL-SWE3-PENDING-KEY",
-        "inputs": [
-          "GCC 13.3.0 x86_64-linux-gnu with ASan and UBSan. Pending and absent seed, masked subfunction, supported, mismatched, reserved and malformed requests."
-        ],
-        "status": "pass",
-        "targets": [
-          "SWU-C-SECURITY",
-          "VO-C-SECURITY"
         ]
       }
     ],
@@ -3632,7 +3632,7 @@
     "eligibility": {
       "prerequisites": [],
       "stale": true,
-      "status": "awaiting_evaluation"
+      "status": "changes_requested"
     },
     "evidence": {
       "build": {
@@ -3651,8 +3651,8 @@
         "status": "pass"
       },
       "semantic_evaluation": {
-        "findings": 0,
-        "status": "pending"
+        "findings": 1,
+        "status": "completed"
       }
     },
     "open_items": [
@@ -3739,12 +3739,16 @@
         "future_stage": "swe6",
         "id": "GAP-8c5292db765cd86a039d",
         "target": null
+      },
+      {
+        "blocking": true,
+        "description": "FINDING-2a1e1ec75d25926f5c3de1615f8d7d2c · SWU-C-SECURITY · After runtime baseline refresh the seven author checks still identify f1a780fcc8b7 while the current build and checkpoint identify ca5ec2871491. Source bytes agree but the handoff needs exact candidate identity."
       }
     ],
-    "proposal_digest": "c5a9dc09edcea1c2532c8aebfb03b94f0f8ed54c7aea04795378d65b022434c3",
-    "revision": "6da1c3dd94ea6ff714f7e8292510fd86c73e8575a890f5027611af8cd4be3ecc",
+    "proposal_digest": "0e9177867d813cd69f3dfa92a41c2936090a656c3f6c16d3bd5c5fe7a6915094",
+    "revision": "06a8ffd751b2e1e9443bf000208d97f5db24a67009c025ac2d6834d4011c10e4",
     "run": "RUN-9a46f1af60d6479bb0b33ac6246500ae",
-    "status": "awaiting_evaluation",
+    "status": "changes_requested",
     "upstream_runs": {
       "analyze-safety": "RUN-b44718a7cc364e1e8b2a4e7e82405702",
       "extract-reqs": "RUN-212515d17acd4990a27bf10b67033e81",

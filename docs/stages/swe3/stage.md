@@ -4,17 +4,17 @@ Document format: `ejad-stage-v1`
 
 ## Review identity
 
-Status: **awaiting_evaluation**
+Status: **changes_requested**
 
 Run: `RUN-9a46f1af60d6479bb0b33ac6246500ae`
 
-Exact submitted revision: `6da1c3dd94ea6ff714f7e8292510fd86c73e8575a890f5027611af8cd4be3ecc`
+Exact submitted revision: `06a8ffd751b2e1e9443bf000208d97f5db24a67009c025ac2d6834d4011c10e4`
 
 An approval applies to the recorded revision. Working-file edits and Git commits do not establish approval.
 
 ## Scope and inputs
 
-Current workflow status: **awaiting_evaluation** · earlier baseline affected: **True**
+Current workflow status: **changes_requested** · earlier baseline affected: **True**
 
 Prerequisite reviews/work: none.
 
@@ -817,7 +817,7 @@ Kind: `verification_obligation` · Owner: `seif`
 |---|---|
 | build | {"candidate_sha256": "ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c", "details": "factory results RUN-9a46f1af60d6479bb0b33ac6246500ae build", "runtime_link": "not-configured", "status": {"host": "pass", "target": "not-run"}} |
 | documentation_quality | {"advisories": [], "errors": [], "records": 30, "status": "pass"} |
-| semantic_evaluation | {"findings": 0, "status": "pending"} |
+| semantic_evaluation | {"findings": 1, "status": "completed"} |
 
 ### Author-side construction checks
 
@@ -847,3 +847,4 @@ Measured coverage follows its actual source scope. Mapped checks and missing fix
 - {"blocking": false, "description": "Independent peer evidence is pending: The server exhibits the reviewed discard/abort/error behavior, emits no unintended UDS response or routine effect, and accepts a later valid request as specified.", "future_stage": "swe6", "id": "GAP-3047f6cb9cd13ec8175d", "target": "ACC-ISOTP-MALFORMED"}
 - {"blocking": false, "description": "Independent peer evidence is pending: The applicable transfer times out at the reviewed event boundary/budget; partial payload is not dispatched and fresh traffic recovers as specified.", "future_stage": "swe6", "id": "GAP-56a60fb420474403673c", "target": "ACC-ISOTP-TIMEOUT"}
 - {"blocking": false, "description": "Requirement-level behavior evidence is pending.", "future_stage": "swe6", "id": "GAP-8c5292db765cd86a039d", "target": null}
+- {"blocking": true, "description": "FINDING-2a1e1ec75d25926f5c3de1615f8d7d2c · SWU-C-SECURITY · After runtime baseline refresh the seven author checks still identify f1a780fcc8b7 while the current build and checkpoint identify ca5ec2871491. Source bytes agree but the handoff needs exact candidate identity."}
