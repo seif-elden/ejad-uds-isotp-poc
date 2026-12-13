@@ -689,7 +689,7 @@
             "working_file": "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.stderr"
           }
         ],
-        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
+        "candidate_sha256": "ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c",
         "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" && rm -f \"$exe\"",
         "detail": "Reran the exact provided reviewer reproducer against the corrected candidate. Resource loss at the later BS=8 boundary emits WAIT (0x31), sets the resource-wait state and begins transmitted WAIT count at one.",
         "id": "LOCAL-SWE3-AUDIT-BLOCK-WAIT-01",
@@ -722,7 +722,7 @@
             "working_file": "tests/construction/LOCAL-SWE3-AUDIT-REPRO-01/repro.stderr"
           }
         ],
-        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
+        "candidate_sha256": "ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c",
         "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-AUDIT-REPRO-01/repro.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" && rm -f \"$exe\"",
         "detail": "Reran the frozen review reproducer against the corrected candidate. It confirms a valid long transfer remains active beyond one timer interval and reserved STmin stays 127 ms after a later lower-STmin CTS. This is author-side evidence only.",
         "id": "LOCAL-SWE3-AUDIT-REPRO-01",
@@ -757,7 +757,7 @@
             "working_file": "tests/construction/LOCAL-SWE3-HOST-EXEC-01/host_check.stderr"
           }
         ],
-        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
+        "candidate_sha256": "ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c",
         "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-HOST-EXEC-01/host_check.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" && rm -f \"$exe\"",
         "detail": "Reran all 59 assertions against the corrected candidate with strict C11, ASan/UBSan and link checking. This includes exact UDS vectors, reserved STmin across subsequent CTS blocks, and the valid 1.8 s transfer timer-restart regression.",
         "id": "LOCAL-SWE3-HOST-EXEC-01",
@@ -801,7 +801,7 @@
             "working_file": "tests/construction/LOCAL-SWE3-HOST-SERVER-EXEC-01/server_help.stderr"
           }
         ],
-        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
+        "candidate_sha256": "ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c",
         "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -DEJAD_SERVER_STANDALONE -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-HOST-SERVER-EXEC-01/ejad_main.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" --help && rm -f \"$exe\"",
         "detail": "Recompiled and linked the standalone C11 server against the corrected candidate with no unresolved symbols, then ran --help successfully. The SocketCAN runtime was not started.",
         "id": "LOCAL-SWE3-HOST-SERVER-EXEC-01",
@@ -838,8 +838,8 @@
             "working_file": "tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.stdout"
           }
         ],
-        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
-        "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.c -Wl,--no-undefined -o \"$exe\" && \"$exe\"; status=$?; rm -f \"$exe\"; exit \"$status\"",
+        "candidate_sha256": "ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c",
+        "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-PENDING-KEY/pending_key.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" && rm -f \"$exe\"",
         "detail": "Ten host assertions passed with exit 0. A pending seed followed by a different sendKey returns 7F 27 24 without unlocking or incrementing the failed-key counter. Unsupported types without this sequence still return NRC 12 and malformed matching key returns NRC 13.",
         "id": "LOCAL-SWE3-PENDING-KEY",
         "inputs": [
@@ -869,7 +869,7 @@
             "working_file": "tests/construction/LOCAL-SWE3-RX-WAIT-01/rx_wait_check.stderr"
           }
         ],
-        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
+        "candidate_sha256": "ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c",
         "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-RX-WAIT-01/rx_wait_check.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" && rm -f \"$exe\"",
         "detail": "Reran the exact requirements-derived receiver wait/recovery harness against the checkpointed C candidate. Verified three FC.WAIT frames maximum, no fourth frame and N_WFT_OVRN, and readiness recovery to CTS before accepting the complete CF/PDU.",
         "id": "LOCAL-SWE3-RX-WAIT-01",
@@ -902,7 +902,7 @@
             "working_file": "tests/construction/LOCAL-SWE3-RX-WAIT-BLOCK-01/later_block_wait.stderr"
           }
         ],
-        "candidate_sha256": "f1a780fcc8b70ebc86c34c4a7cc64532277e436343572bbeeaf6bcbe9fa8898a",
+        "candidate_sha256": "ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c",
         "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-RX-WAIT-BLOCK-01/later_block_wait.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" && rm -f \"$exe\"",
         "detail": "Reran a nine-assertion strict C11 ASan/UBSan harness against the corrected candidate. It covers later-boundary WAIT, the second and third WAIT, N_WFT_OVRN with no fourth frame, readiness recovery to CTS, ignoring CF before CTS confirmation, and accepting it after confirmation.",
         "id": "LOCAL-SWE3-RX-WAIT-BLOCK-01",
@@ -3632,7 +3632,7 @@
     "eligibility": {
       "prerequisites": [],
       "stale": true,
-      "status": "changes_requested"
+      "status": "awaiting_evaluation"
     },
     "evidence": {
       "build": {
@@ -3651,8 +3651,8 @@
         "status": "pass"
       },
       "semantic_evaluation": {
-        "findings": 1,
-        "status": "completed"
+        "findings": 0,
+        "status": "pending"
       }
     },
     "open_items": [
@@ -3739,16 +3739,12 @@
         "future_stage": "swe6",
         "id": "GAP-8c5292db765cd86a039d",
         "target": null
-      },
-      {
-        "blocking": true,
-        "description": "FINDING-2a1e1ec75d25926f5c3de1615f8d7d2c · SWU-C-SECURITY · After runtime baseline refresh the seven author checks still identify f1a780fcc8b7 while the current build and checkpoint identify ca5ec2871491. Source bytes agree but the handoff needs exact candidate identity."
       }
     ],
-    "proposal_digest": "0e9177867d813cd69f3dfa92a41c2936090a656c3f6c16d3bd5c5fe7a6915094",
-    "revision": "06a8ffd751b2e1e9443bf000208d97f5db24a67009c025ac2d6834d4011c10e4",
+    "proposal_digest": "b5e063ef6f9fe955e3e0a6344bc5020a8bcceca5a22c01ac070ab3360d0a5584",
+    "revision": "8070912b6116fbf0b2729e4e26513a4ae57ba454deb58b5c88bd24392d9dc976",
     "run": "RUN-9a46f1af60d6479bb0b33ac6246500ae",
-    "status": "changes_requested",
+    "status": "awaiting_evaluation",
     "upstream_runs": {
       "analyze-safety": "RUN-b44718a7cc364e1e8b2a4e7e82405702",
       "extract-reqs": "RUN-212515d17acd4990a27bf10b67033e81",
