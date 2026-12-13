@@ -1,6 +1,7 @@
 {
   "format": "ejad-stage-v1",
   "proposal": {
+    "change_resolutions": [],
     "dispositions": [
       {
         "outputs": [
@@ -317,7 +318,137 @@
         "target": "SR-UDS-COMMON"
       }
     ],
+    "files": [],
+    "issues": [],
     "records": [
+      {
+        "data": {
+          "acceptance": "Require reviewed raw request and response comparisons, expected silence or error outcomes, state and timing with mapped clock uncertainty. Preserve unresolved target timing and safety evidence holds. No release claim from host results.",
+          "depends_on": [
+            "TASK-PEER"
+          ],
+          "files": [
+            "tests/software/peer.py",
+            "tests/software/cases.json",
+            "tests/software/compare.py"
+          ],
+          "priority": "P0",
+          "target_stage": "swe6",
+          "verification": "Bind each verdict to case and check IDs, server candidate, executable, configuration, test and fixture hashes, versions, raw capture, timestamps and reviewer evidence. Keep missing evidence pending and rerun affected cases after corrections."
+        },
+        "evidence": [],
+        "id": "TASK-ACCEPT",
+        "kind": "implementation_task",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-PLATFORM"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-PLATFORM"
+          },
+          {
+            "relation": "implements",
+            "target": "C-BOUNDARY"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-BOUNDARY"
+          },
+          {
+            "relation": "implements",
+            "target": "C-CLIENT"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-CLIENT"
+          },
+          {
+            "relation": "implements",
+            "target": "C-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "implements",
+            "target": "C-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "implements",
+            "target": "C-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "implements",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-UDS-COMMON"
+          },
+          {
+            "relation": "implements",
+            "target": "C-SESSION"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-SESSION"
+          },
+          {
+            "relation": "implements",
+            "target": "C-SECURITY"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-SECURITY"
+          },
+          {
+            "relation": "implements",
+            "target": "C-DID"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-DID"
+          },
+          {
+            "relation": "implements",
+            "target": "C-CLOCK"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-CLOCK"
+          },
+          {
+            "relation": "implements",
+            "target": "C-SYNTHETIC-SOURCE"
+          },
+          {
+            "relation": "implements",
+            "target": "C-ROUTINE"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-ROUTINE"
+          },
+          {
+            "relation": "implements",
+            "target": "C-ROUTINE-RESULTS"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Keep external acceptance pending until seif separately executes and reviews the ten cases on an authorized bench. Reconcile all 134 planned checks with actual evidence and flag missing fixtures.",
+        "title": "Assess external evidence and outstanding release checks"
+      },
       {
         "data": {
           "acceptance": "Build and link C11 with /usr/bin/gcc. Use raw Classical CAN with physical RX 0x7E0 and TX 0x7E8, without kernel ISO-TP or a linked Python peer. Keep RH-01 synthetic and unrated under AB-01 with no physical actuation or safety confirmation.",
@@ -366,101 +497,6 @@
         "owner": "seif",
         "statement": "Preserve the approved C candidate 6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2. Rebind the existing units to this plan. Change source only for a reproduced defect with a recorded correction and retest.",
         "title": "Recheck the C build and external peer boundary"
-      },
-      {
-        "data": {
-          "acceptance": "Enforce DLC 8, zero padding, sequence, 4095-byte limit, block size 8 and receiver STmin 5 ms. At resource loss allow three WAITs and no fourth. Recovery admits CF only after CTS confirmation. Preserve WAIT timer restarts and specified abort results.",
-          "depends_on": [
-            "TASK-BASE"
-          ],
-          "files": [
-            "src/ejad_server.c",
-            "src/ejad_server.h",
-            "tests/construction/LOCAL-SWE3-RX-WAIT-BLOCK-01/later_block_wait.c"
-          ],
-          "priority": "P0",
-          "target_stage": "swe3",
-          "verification": "Retain frozen harness, command, build identity, nine individual outcomes and exit status. The saved run has nine passes and zero failures. Compare fresh traces including N_As, N_Ar, N_Bs and N_Cr start, restart and expiry against the 1000–1500 ms window using simulated time."
-        },
-        "evidence": [],
-        "id": "TASK-TP",
-        "kind": "implementation_task",
-        "links": [
-          {
-            "relation": "implements",
-            "target": "C-TRANSPORT-MESSAGE"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-TRANSPORT-MESSAGE"
-          },
-          {
-            "relation": "implements",
-            "target": "C-TRANSPORT-FLOW"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-TRANSPORT-FLOW"
-          },
-          {
-            "relation": "implements",
-            "target": "C-TRANSPORT-TIMERS"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-TRANSPORT-TIMERS"
-          }
-        ],
-        "owner": "seif",
-        "statement": "Trace the existing ISO-TP units from raw frames through confirmation to complete payload delivery. Reproduce the later-block WAIT regression on the pinned build.",
-        "title": "Recheck framing, flow control and timers"
-      },
-      {
-        "data": {
-          "acceptance": "Preserve NRC order and positive-only suppression. Activate session changes after transmission. Restart S3 on complete physical messages and relock on 5000 ms inactivity. Preserve the 10000 ms demo delay across reset under the approved time rules.",
-          "depends_on": [
-            "TASK-BASE"
-          ],
-          "files": [
-            "src/ejad_server.c",
-            "src/ejad_server.h"
-          ],
-          "priority": "P0",
-          "target_stage": "swe3",
-          "verification": "Record response bytes and before/after states for default, extended locked and extended unlocked requests, invalid keys, delay expiry and session reentry."
-        },
-        "evidence": [],
-        "id": "TASK-UDS",
-        "kind": "implementation_task",
-        "links": [
-          {
-            "relation": "implements",
-            "target": "C-UDS-COMMON"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-UDS-COMMON"
-          },
-          {
-            "relation": "implements",
-            "target": "C-SESSION"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-SESSION"
-          },
-          {
-            "relation": "implements",
-            "target": "C-SECURITY"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-SECURITY"
-          }
-        ],
-        "owner": "seif",
-        "statement": "Review complete-PDU dispatch and response handling against the permission matrix and demo security state machine.",
-        "title": "Recheck dispatch, session and demo security"
       },
       {
         "data": {
@@ -524,135 +560,6 @@
         "owner": "seif",
         "statement": "Trace F190 and F1A0 access and ordered reads, synthetic sample validation and independent RID 0201 and 0202 storage.",
         "title": "Recheck synthetic observations and routine stores"
-      },
-      {
-        "data": {
-          "acceptance": "Exercise positive, boundary, malformed, timeout and recovery cases. For VO-C-CLIENT inspect compile and link inputs plus the declaration against SR-CLIENT-CHK-SYS-PROJECT-C-BOUNDARY. The macro alone cannot pass this check. No ACC execution credit is available here.",
-          "depends_on": [
-            "TASK-TP",
-            "TASK-DATA"
-          ],
-          "files": [
-            "tests/unit/test_ejad_units.c",
-            "src/client_peer_boundary.h",
-            "Makefile"
-          ],
-          "priority": "P0",
-          "target_stage": "swe4",
-          "verification": "Retain per-check assertions, hashes, build inputs, unit logs and runtime verdicts including later-block WAIT recovery. Correct evidenced failures and rerun affected checks before integration."
-        },
-        "evidence": [],
-        "id": "TASK-UNIT",
-        "kind": "implementation_task",
-        "links": [
-          {
-            "relation": "implements",
-            "target": "C-PLATFORM"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-PLATFORM"
-          },
-          {
-            "relation": "implements",
-            "target": "C-BOUNDARY"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-BOUNDARY"
-          },
-          {
-            "relation": "implements",
-            "target": "C-CLIENT"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-CLIENT"
-          },
-          {
-            "relation": "implements",
-            "target": "C-TRANSPORT-MESSAGE"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-TRANSPORT-MESSAGE"
-          },
-          {
-            "relation": "implements",
-            "target": "C-TRANSPORT-FLOW"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-TRANSPORT-FLOW"
-          },
-          {
-            "relation": "implements",
-            "target": "C-TRANSPORT-TIMERS"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-TRANSPORT-TIMERS"
-          },
-          {
-            "relation": "implements",
-            "target": "C-UDS-COMMON"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-UDS-COMMON"
-          },
-          {
-            "relation": "implements",
-            "target": "C-SESSION"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-SESSION"
-          },
-          {
-            "relation": "implements",
-            "target": "C-SECURITY"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-SECURITY"
-          },
-          {
-            "relation": "implements",
-            "target": "C-DID"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-DID"
-          },
-          {
-            "relation": "implements",
-            "target": "C-CLOCK"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-CLOCK"
-          },
-          {
-            "relation": "implements",
-            "target": "C-SYNTHETIC-SOURCE"
-          },
-          {
-            "relation": "implements",
-            "target": "C-ROUTINE"
-          },
-          {
-            "relation": "implements",
-            "target": "SR-ROUTINE"
-          },
-          {
-            "relation": "implements",
-            "target": "C-ROUTINE-RESULTS"
-          }
-        ],
-        "owner": "seif",
-        "statement": "Resume the existing unit draft against the reviewed SWE.3 candidate. Map each applicable check to its unit and verification obligation.",
-        "title": "Verify the frozen C units"
       },
       {
         "data": {
@@ -909,21 +816,117 @@
       },
       {
         "data": {
-          "acceptance": "Require reviewed raw request and response comparisons, expected silence or error outcomes, state and timing with mapped clock uncertainty. Preserve unresolved target timing and safety evidence holds. No release claim from host results.",
+          "acceptance": "Enforce DLC 8, zero padding, sequence, 4095-byte limit, block size 8 and receiver STmin 5 ms. At resource loss allow three WAITs and no fourth. Recovery admits CF only after CTS confirmation. Preserve WAIT timer restarts and specified abort results.",
           "depends_on": [
-            "TASK-PEER"
+            "TASK-BASE"
           ],
           "files": [
-            "tests/software/peer.py",
-            "tests/software/cases.json",
-            "tests/software/compare.py"
+            "src/ejad_server.c",
+            "src/ejad_server.h",
+            "tests/construction/LOCAL-SWE3-RX-WAIT-BLOCK-01/later_block_wait.c"
           ],
           "priority": "P0",
-          "target_stage": "swe6",
-          "verification": "Bind each verdict to case and check IDs, server candidate, executable, configuration, test and fixture hashes, versions, raw capture, timestamps and reviewer evidence. Keep missing evidence pending and rerun affected cases after corrections."
+          "target_stage": "swe3",
+          "verification": "Retain frozen harness, command, build identity, nine individual outcomes and exit status. The saved run has nine passes and zero failures. Compare fresh traces including N_As, N_Ar, N_Bs and N_Cr start, restart and expiry against the 1000–1500 ms window using simulated time."
         },
         "evidence": [],
-        "id": "TASK-ACCEPT",
+        "id": "TASK-TP",
+        "kind": "implementation_task",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "implements",
+            "target": "C-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "implements",
+            "target": "C-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-TRANSPORT-TIMERS"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Trace the existing ISO-TP units from raw frames through confirmation to complete payload delivery. Reproduce the later-block WAIT regression on the pinned build.",
+        "title": "Recheck framing, flow control and timers"
+      },
+      {
+        "data": {
+          "acceptance": "Preserve NRC order and positive-only suppression. Activate session changes after transmission. Restart S3 on complete physical messages and relock on 5000 ms inactivity. Preserve the 10000 ms demo delay across reset under the approved time rules.",
+          "depends_on": [
+            "TASK-BASE"
+          ],
+          "files": [
+            "src/ejad_server.c",
+            "src/ejad_server.h"
+          ],
+          "priority": "P0",
+          "target_stage": "swe3",
+          "verification": "Record response bytes and before/after states for default, extended locked and extended unlocked requests, invalid keys, delay expiry and session reentry."
+        },
+        "evidence": [],
+        "id": "TASK-UDS",
+        "kind": "implementation_task",
+        "links": [
+          {
+            "relation": "implements",
+            "target": "C-UDS-COMMON"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-UDS-COMMON"
+          },
+          {
+            "relation": "implements",
+            "target": "C-SESSION"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-SESSION"
+          },
+          {
+            "relation": "implements",
+            "target": "C-SECURITY"
+          },
+          {
+            "relation": "implements",
+            "target": "SR-SECURITY"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Review complete-PDU dispatch and response handling against the permission matrix and demo security state machine.",
+        "title": "Recheck dispatch, session and demo security"
+      },
+      {
+        "data": {
+          "acceptance": "Exercise positive, boundary, malformed, timeout and recovery cases. For VO-C-CLIENT inspect compile and link inputs plus the declaration against SR-CLIENT-CHK-SYS-PROJECT-C-BOUNDARY. The macro alone cannot pass this check. No ACC execution credit is available here.",
+          "depends_on": [
+            "TASK-TP",
+            "TASK-DATA"
+          ],
+          "files": [
+            "tests/unit/test_ejad_units.c",
+            "src/client_peer_boundary.h",
+            "Makefile"
+          ],
+          "priority": "P0",
+          "target_stage": "swe4",
+          "verification": "Retain per-check assertions, hashes, build inputs, unit logs and runtime verdicts including later-block WAIT recovery. Correct evidenced failures and rerun affected checks before integration."
+        },
+        "evidence": [],
+        "id": "TASK-UNIT",
         "kind": "implementation_task",
         "links": [
           {
@@ -1032,8 +1035,8 @@
           }
         ],
         "owner": "seif",
-        "statement": "Keep external acceptance pending until seif separately executes and reviews the ten cases on an authorized bench. Reconcile all 134 planned checks with actual evidence and flag missing fixtures.",
-        "title": "Assess external evidence and outstanding release checks"
+        "statement": "Resume the existing unit draft against the reviewed SWE.3 candidate. Map each applicable check to its unit and verification obligation.",
+        "title": "Verify the frozen C units"
       }
     ]
   },
@@ -1043,7 +1046,7 @@
     "eligibility": {
       "prerequisites": [],
       "stale": false,
-      "status": "awaiting_evaluation"
+      "status": "awaiting_review"
     },
     "evidence": {
       "documentation_quality": {
@@ -1054,14 +1057,14 @@
       },
       "semantic_evaluation": {
         "findings": 0,
-        "status": "pending"
+        "status": "completed"
       }
     },
     "open_items": [],
-    "proposal_digest": "90d29b95a5b0c7f981e7447f68b54a040e709ae6b8075a852b4caba6f6792971",
-    "revision": "a4ac13cde3bb684a0df25db8cb305ca397ebe6014b86be39d46d9276364c43e4",
+    "proposal_digest": "49a4ed832e9dc2769f1b6b32cf1d0639cd9938b9d83795afc981ff5462f1fe39",
+    "revision": "5776fd1d95079fe530e25ac93dc9e5e9891e7f12f4d223032a247d2338c90c28",
     "run": "RUN-7fe4e30be913426089c79ca3aa693758",
-    "status": "awaiting_evaluation",
+    "status": "awaiting_review",
     "upstream_runs": {
       "analyze-safety": "RUN-b44718a7cc364e1e8b2a4e7e82405702",
       "extract-reqs": "RUN-212515d17acd4990a27bf10b67033e81",

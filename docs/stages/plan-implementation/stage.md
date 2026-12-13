@@ -4,17 +4,17 @@ Document format: `ejad-stage-v1`
 
 ## Review identity
 
-Status: **awaiting_evaluation**
+Status: **awaiting_review**
 
 Run: `RUN-7fe4e30be913426089c79ca3aa693758`
 
-Exact submitted revision: `a4ac13cde3bb684a0df25db8cb305ca397ebe6014b86be39d46d9276364c43e4`
+Exact submitted revision: `5776fd1d95079fe530e25ac93dc9e5e9891e7f12f4d223032a247d2338c90c28`
 
 An approval applies to the recorded revision. Working-file edits and Git commits do not establish approval.
 
 ## Scope and inputs
 
-Current workflow status: **awaiting_evaluation** · earlier baseline affected: **False**
+Current workflow status: **awaiting_review** · earlier baseline affected: **False**
 
 Prerequisite reviews/work: none.
 
@@ -154,24 +154,38 @@ Kind: `implementation_task` · Owner: `seif`
 
 | Record | Relation | Target | Source evidence IDs |
 |---|---|---|---|
+| TASK-ACCEPT | implements | C-PLATFORM |  |
+| TASK-ACCEPT | implements | SR-PLATFORM |  |
+| TASK-ACCEPT | implements | C-BOUNDARY |  |
+| TASK-ACCEPT | implements | SR-BOUNDARY |  |
+| TASK-ACCEPT | implements | C-CLIENT |  |
+| TASK-ACCEPT | implements | SR-CLIENT |  |
+| TASK-ACCEPT | implements | C-TRANSPORT-MESSAGE |  |
+| TASK-ACCEPT | implements | SR-TRANSPORT-MESSAGE |  |
+| TASK-ACCEPT | implements | C-TRANSPORT-FLOW |  |
+| TASK-ACCEPT | implements | SR-TRANSPORT-FLOW |  |
+| TASK-ACCEPT | implements | C-TRANSPORT-TIMERS |  |
+| TASK-ACCEPT | implements | SR-TRANSPORT-TIMERS |  |
+| TASK-ACCEPT | implements | C-UDS-COMMON |  |
+| TASK-ACCEPT | implements | SR-UDS-COMMON |  |
+| TASK-ACCEPT | implements | C-SESSION |  |
+| TASK-ACCEPT | implements | SR-SESSION |  |
+| TASK-ACCEPT | implements | C-SECURITY |  |
+| TASK-ACCEPT | implements | SR-SECURITY |  |
+| TASK-ACCEPT | implements | C-DID |  |
+| TASK-ACCEPT | implements | SR-DID |  |
+| TASK-ACCEPT | implements | C-CLOCK |  |
+| TASK-ACCEPT | implements | SR-CLOCK |  |
+| TASK-ACCEPT | implements | C-SYNTHETIC-SOURCE |  |
+| TASK-ACCEPT | implements | C-ROUTINE |  |
+| TASK-ACCEPT | implements | SR-ROUTINE |  |
+| TASK-ACCEPT | implements | C-ROUTINE-RESULTS |  |
 | TASK-BASE | implements | C-PLATFORM |  |
 | TASK-BASE | implements | SR-PLATFORM |  |
 | TASK-BASE | implements | C-BOUNDARY |  |
 | TASK-BASE | implements | SR-BOUNDARY |  |
 | TASK-BASE | implements | C-CLIENT |  |
 | TASK-BASE | implements | SR-CLIENT |  |
-| TASK-TP | implements | C-TRANSPORT-MESSAGE |  |
-| TASK-TP | implements | SR-TRANSPORT-MESSAGE |  |
-| TASK-TP | implements | C-TRANSPORT-FLOW |  |
-| TASK-TP | implements | SR-TRANSPORT-FLOW |  |
-| TASK-TP | implements | C-TRANSPORT-TIMERS |  |
-| TASK-TP | implements | SR-TRANSPORT-TIMERS |  |
-| TASK-UDS | implements | C-UDS-COMMON |  |
-| TASK-UDS | implements | SR-UDS-COMMON |  |
-| TASK-UDS | implements | C-SESSION |  |
-| TASK-UDS | implements | SR-SESSION |  |
-| TASK-UDS | implements | C-SECURITY |  |
-| TASK-UDS | implements | SR-SECURITY |  |
 | TASK-DATA | implements | C-DID |  |
 | TASK-DATA | implements | SR-DID |  |
 | TASK-DATA | implements | C-CLOCK |  |
@@ -182,32 +196,6 @@ Kind: `implementation_task` · Owner: `seif`
 | TASK-DATA | implements | C-ROUTINE-RESULTS |  |
 | TASK-DATA | implements | C-BOUNDARY |  |
 | TASK-DATA | implements | SR-BOUNDARY |  |
-| TASK-UNIT | implements | C-PLATFORM |  |
-| TASK-UNIT | implements | SR-PLATFORM |  |
-| TASK-UNIT | implements | C-BOUNDARY |  |
-| TASK-UNIT | implements | SR-BOUNDARY |  |
-| TASK-UNIT | implements | C-CLIENT |  |
-| TASK-UNIT | implements | SR-CLIENT |  |
-| TASK-UNIT | implements | C-TRANSPORT-MESSAGE |  |
-| TASK-UNIT | implements | SR-TRANSPORT-MESSAGE |  |
-| TASK-UNIT | implements | C-TRANSPORT-FLOW |  |
-| TASK-UNIT | implements | SR-TRANSPORT-FLOW |  |
-| TASK-UNIT | implements | C-TRANSPORT-TIMERS |  |
-| TASK-UNIT | implements | SR-TRANSPORT-TIMERS |  |
-| TASK-UNIT | implements | C-UDS-COMMON |  |
-| TASK-UNIT | implements | SR-UDS-COMMON |  |
-| TASK-UNIT | implements | C-SESSION |  |
-| TASK-UNIT | implements | SR-SESSION |  |
-| TASK-UNIT | implements | C-SECURITY |  |
-| TASK-UNIT | implements | SR-SECURITY |  |
-| TASK-UNIT | implements | C-DID |  |
-| TASK-UNIT | implements | SR-DID |  |
-| TASK-UNIT | implements | C-CLOCK |  |
-| TASK-UNIT | implements | SR-CLOCK |  |
-| TASK-UNIT | implements | C-SYNTHETIC-SOURCE |  |
-| TASK-UNIT | implements | C-ROUTINE |  |
-| TASK-UNIT | implements | SR-ROUTINE |  |
-| TASK-UNIT | implements | C-ROUTINE-RESULTS |  |
 | TASK-JOIN | implements | C-PLATFORM |  |
 | TASK-JOIN | implements | SR-PLATFORM |  |
 | TASK-JOIN | implements | C-BOUNDARY |  |
@@ -260,39 +248,51 @@ Kind: `implementation_task` · Owner: `seif`
 | TASK-PEER | implements | C-ROUTINE |  |
 | TASK-PEER | implements | SR-ROUTINE |  |
 | TASK-PEER | implements | C-ROUTINE-RESULTS |  |
-| TASK-ACCEPT | implements | C-PLATFORM |  |
-| TASK-ACCEPT | implements | SR-PLATFORM |  |
-| TASK-ACCEPT | implements | C-BOUNDARY |  |
-| TASK-ACCEPT | implements | SR-BOUNDARY |  |
-| TASK-ACCEPT | implements | C-CLIENT |  |
-| TASK-ACCEPT | implements | SR-CLIENT |  |
-| TASK-ACCEPT | implements | C-TRANSPORT-MESSAGE |  |
-| TASK-ACCEPT | implements | SR-TRANSPORT-MESSAGE |  |
-| TASK-ACCEPT | implements | C-TRANSPORT-FLOW |  |
-| TASK-ACCEPT | implements | SR-TRANSPORT-FLOW |  |
-| TASK-ACCEPT | implements | C-TRANSPORT-TIMERS |  |
-| TASK-ACCEPT | implements | SR-TRANSPORT-TIMERS |  |
-| TASK-ACCEPT | implements | C-UDS-COMMON |  |
-| TASK-ACCEPT | implements | SR-UDS-COMMON |  |
-| TASK-ACCEPT | implements | C-SESSION |  |
-| TASK-ACCEPT | implements | SR-SESSION |  |
-| TASK-ACCEPT | implements | C-SECURITY |  |
-| TASK-ACCEPT | implements | SR-SECURITY |  |
-| TASK-ACCEPT | implements | C-DID |  |
-| TASK-ACCEPT | implements | SR-DID |  |
-| TASK-ACCEPT | implements | C-CLOCK |  |
-| TASK-ACCEPT | implements | SR-CLOCK |  |
-| TASK-ACCEPT | implements | C-SYNTHETIC-SOURCE |  |
-| TASK-ACCEPT | implements | C-ROUTINE |  |
-| TASK-ACCEPT | implements | SR-ROUTINE |  |
-| TASK-ACCEPT | implements | C-ROUTINE-RESULTS |  |
+| TASK-TP | implements | C-TRANSPORT-MESSAGE |  |
+| TASK-TP | implements | SR-TRANSPORT-MESSAGE |  |
+| TASK-TP | implements | C-TRANSPORT-FLOW |  |
+| TASK-TP | implements | SR-TRANSPORT-FLOW |  |
+| TASK-TP | implements | C-TRANSPORT-TIMERS |  |
+| TASK-TP | implements | SR-TRANSPORT-TIMERS |  |
+| TASK-UDS | implements | C-UDS-COMMON |  |
+| TASK-UDS | implements | SR-UDS-COMMON |  |
+| TASK-UDS | implements | C-SESSION |  |
+| TASK-UDS | implements | SR-SESSION |  |
+| TASK-UDS | implements | C-SECURITY |  |
+| TASK-UDS | implements | SR-SECURITY |  |
+| TASK-UNIT | implements | C-PLATFORM |  |
+| TASK-UNIT | implements | SR-PLATFORM |  |
+| TASK-UNIT | implements | C-BOUNDARY |  |
+| TASK-UNIT | implements | SR-BOUNDARY |  |
+| TASK-UNIT | implements | C-CLIENT |  |
+| TASK-UNIT | implements | SR-CLIENT |  |
+| TASK-UNIT | implements | C-TRANSPORT-MESSAGE |  |
+| TASK-UNIT | implements | SR-TRANSPORT-MESSAGE |  |
+| TASK-UNIT | implements | C-TRANSPORT-FLOW |  |
+| TASK-UNIT | implements | SR-TRANSPORT-FLOW |  |
+| TASK-UNIT | implements | C-TRANSPORT-TIMERS |  |
+| TASK-UNIT | implements | SR-TRANSPORT-TIMERS |  |
+| TASK-UNIT | implements | C-UDS-COMMON |  |
+| TASK-UNIT | implements | SR-UDS-COMMON |  |
+| TASK-UNIT | implements | C-SESSION |  |
+| TASK-UNIT | implements | SR-SESSION |  |
+| TASK-UNIT | implements | C-SECURITY |  |
+| TASK-UNIT | implements | SR-SECURITY |  |
+| TASK-UNIT | implements | C-DID |  |
+| TASK-UNIT | implements | SR-DID |  |
+| TASK-UNIT | implements | C-CLOCK |  |
+| TASK-UNIT | implements | SR-CLOCK |  |
+| TASK-UNIT | implements | C-SYNTHETIC-SOURCE |  |
+| TASK-UNIT | implements | C-ROUTINE |  |
+| TASK-UNIT | implements | SR-ROUTINE |  |
+| TASK-UNIT | implements | C-ROUTINE-RESULTS |  |
 
 ## Verification evidence
 
 | Evidence | Recorded result |
 |---|---|
 | documentation_quality | {"advisories": [], "errors": [], "records": 8, "status": "pass"} |
-| semantic_evaluation | {"findings": 0, "status": "pending"} |
+| semantic_evaluation | {"findings": 0, "status": "completed"} |
 
 Measured coverage follows its actual source scope. Mapped checks and missing fixtures are not executed passes.
 
