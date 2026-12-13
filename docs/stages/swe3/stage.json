@@ -3513,6 +3513,14 @@
       }
     ],
     "change_summary": "30 engineering records. Exact revision and verification status are shown above.",
+    "eligibility": {
+      "prerequisites": [
+        "swe1",
+        "swe2"
+      ],
+      "stale": true,
+      "status": "blocked"
+    },
     "evidence": {
       "build": {
         "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
