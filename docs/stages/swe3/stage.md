@@ -4,17 +4,17 @@ Document format: `ejad-stage-v1`
 
 ## Review identity
 
-Status: **drafting**
+Status: **awaiting_evaluation**
 
 Run: `RUN-e21bf306d2ad42968c699c914de66bb6`
 
-Exact submitted revision: `None`
+Exact submitted revision: `9cff3537387a5f88051fdd313cf902ef4d2bf7892fa8ff8794605e001f62f488`
 
 An approval applies to the recorded revision. Working-file edits and Git commits do not establish approval.
 
 ## Scope and inputs
 
-Current workflow status: **drafting** · earlier baseline affected: **True**
+Current workflow status: **awaiting_evaluation** · earlier baseline affected: **True**
 
 Prerequisite reviews/work: none.
 
@@ -255,7 +255,7 @@ Kind: `verification_obligation` · Owner: `seif`
 - **acceptance:** The configured independent checker must exercise every named criterion on the frozen candidate and report exact outputs/state. Until that receipt exists, this obligation is open. Compile/link success alone is insufficient.
 - **future stage:** swe4
 - **method:** SWE.4 unit tests with boundary, malformed-input, state-transition and error-path cases; peer-visible obligations continue to SWE.6.
-- **verifies checks:** ["SR-CLIENT-CHK-SYS-PROJECT-CLIENT", "SR-PLATFORM-CHK-SYS-PROJECT-C11", "SR-PLATFORM-CHK-SYS-PROJECT-CAN", "SR-PLATFORM-CHK-SYS-TP-NORMAL-MAPPING", "SR-PLATFORM-CHK-SYS-TP-PATH-IDENTITY", "SR-PLATFORM-CHK-PADDING-TX", "SR-PLATFORM-CHK-PADDING-RX", "SR-UDS-COMMON-CHK-UDS-POSITIVE-SID", "SR-UDS-COMMON-CHK-UDS-NEGATIVE-SID", "SR-UDS-COMMON-CHK-UDS-UNKNOWN-SID", "SR-UDS-COMMON-CHK-UDS-SID-SESSION", "SR-UDS-COMMON-CHK-UDS-SUB-LENGTH", "SR-UDS-COMMON-CHK-UDS-SUB-UNSUPPORTED", "SR-UDS-COMMON-CHK-UDS-SUB-SESSION", "SR-UDS-COMMON-CHK-UDS-POSITIVE-SENT", "SR-UDS-COMMON-CHK-UDS-POSITIVE-SUPPRESSED", "SR-UDS-COMMON-CHK-UDS-NEGATIVE-NOT-SUPPRESSED", "SR-UDS-COMMON-CHK-SYS-UDS-FUNCTIONAL-CONDITIONAL", "SR-UDS-COMMON-CHK-UDS-PENDING-CURRENT-PROFILE"]
+- **verifies checks:** ["SR-PLATFORM-CHK-SYS-PROJECT-C11", "SR-PLATFORM-CHK-SYS-PROJECT-CAN", "SR-PLATFORM-CHK-SYS-TP-NORMAL-MAPPING", "SR-PLATFORM-CHK-SYS-TP-PATH-IDENTITY", "SR-PLATFORM-CHK-PADDING-TX", "SR-PLATFORM-CHK-PADDING-RX", "SR-UDS-COMMON-CHK-UDS-POSITIVE-SID", "SR-UDS-COMMON-CHK-UDS-NEGATIVE-SID", "SR-UDS-COMMON-CHK-UDS-UNKNOWN-SID", "SR-UDS-COMMON-CHK-UDS-SID-SESSION", "SR-UDS-COMMON-CHK-UDS-SUB-LENGTH", "SR-UDS-COMMON-CHK-UDS-SUB-UNSUPPORTED", "SR-UDS-COMMON-CHK-UDS-SUB-SESSION", "SR-UDS-COMMON-CHK-UDS-POSITIVE-SENT", "SR-UDS-COMMON-CHK-UDS-POSITIVE-SUPPRESSED", "SR-UDS-COMMON-CHK-UDS-NEGATIVE-NOT-SUPPRESSED", "SR-UDS-COMMON-CHK-SYS-UDS-FUNCTIONAL-CONDITIONAL", "SR-UDS-COMMON-CHK-UDS-PENDING-CURRENT-PROFILE"]
 
 ### VO-C-ROUTINE · Memory-Only Routine Service — unit verification obligation
 
@@ -343,7 +343,7 @@ Kind: `verification_obligation` · Owner: `seif`
 - **acceptance:** The configured independent checker must exercise every named criterion on the frozen candidate and report exact outputs/state. Until that receipt exists, this obligation is open. Compile/link success alone is insufficient.
 - **future stage:** swe4
 - **method:** SWE.4 unit tests with boundary, malformed-input, state-transition and error-path cases; peer-visible obligations continue to SWE.6.
-- **verifies checks:** ["SR-BOUNDARY-CHK-SYS-PROJECT-EXERCISE-BASIS", "SR-BOUNDARY-CHK-SYS-PROJECT-EVIDENCE", "SR-BOUNDARY-CHK-SYS-PROJECT-PROFILE-REVIEW", "SR-BOUNDARY-CHK-SYS-PROJECT-SERVICES", "SR-BOUNDARY-CHK-ALLOC-MODEL-REAL-CONFUSION", "SR-BOUNDARY-CHK-ALLOC-FALSE-COOLING-EVIDENCE", "SR-BOUNDARY-CHK-ALLOC-FALSE-ACCESS-EVIDENCE", "SR-BOUNDARY-CHK-FSR-MODEL-REAL-CONFUSION", "SR-BOUNDARY-CHK-FSR-FALSE-COOLING-EVIDENCE", "SR-BOUNDARY-CHK-FSR-FALSE-ACCESS-EVIDENCE", "SR-CLIENT-CHK-SYS-PROJECT-CLIENT", "SR-CLOCK-CHK-ALLOC-FALSE-COOLING-EVIDENCE", "SR-CLOCK-CHK-FSR-FALSE-COOLING-EVIDENCE", "SR-DID-CHK-RDBI-LOCKED", "SR-DID-CHK-RDBI-OVERSIZE", "SR-DID-CHK-RDBI-MIXED-SUPPORTED", "SR-DID-CHK-RDBI-NONE-SUPPORTED", "SR-DID-CHK-SYS-RDBI-REPEATED", "SR-DID-CHK-RDBI-GRAMMAR", "SR-DID-CHK-RDBI-COUNT", "SR-DID-CHK-SYS-RDBI-RESPONSE", "SR-DID-CHK-ALLOC-FALSE-ACCESS-EVIDENCE", "SR-DID-CHK-F1A0-NO-SAMPLE", "SR-DID-CHK-F1A0-VALID-SAMPLE", "SR-DID-CHK-F1A0-INVALID-INCOMPLETE", "SR-DID-CHK-F1A0-INVALID-RANGE", "SR-DID-CHK-RDBI-VALID-REQUEST", "SR-PLATFORM-CHK-SYS-PROJECT-C11", "SR-PLATFORM-CHK-SYS-PROJECT-CAN", "SR-PLATFORM-CHK-SYS-TP-NORMAL-MAPPING", "SR-PLATFORM-CHK-SYS-TP-PATH-IDENTITY", "SR-PLATFORM-CHK-PADDING-TX", "SR-PLATFORM-CHK-PADDING-RX", "SR-ROUTINE-CHK-RC-MINIMUM", "SR-ROUTINE-CHK-RC-UNSUPPORTED-RID", "SR-ROUTINE-CHK-RC-LOCKED", "SR-ROUTINE-CHK-RC-UNSUPPORTED-CONTROL", "SR-ROUTINE-CHK-RC-OPTION-LENGTH", "SR-ROUTINE-CHK-RC-OPTION-RANGE", "SR-ROUTINE-CHK-RC-CONDITION", "SR-ROUTINE-CHK-RC-SEQUENCE", "SR-ROUTINE-CHK-SYS-RC-REQUEST", "SR-ROUTINE-CHK-RC-FAN-RESPONSE", "SR-ROUTINE-CHK-RC-STOP-INACTIVE", "SR-ROUTINE-CHK-RC-RESULT-UNAVAILABLE", "SR-ROUTINE-CHK-RC-RESTART-ACTIVE", "SR-ROUTINE-CHK-RC-START-WINDOW", "SR-ROUTINE-CHK-RC-STOP-WINDOW", "SR-ROUTINE-CHK-ALLOC-FALSE-ACCESS-EVIDENCE", "SR-ROUTINE-CHK-ALLOC-MODEL-REAL-CONFUSION", "SR-ROUTINE-CHK-RC-SUM-START-RESPONSE", "SR-ROUTINE-CHK-RC-SUM-RESULT-RESPONSE", "SR-SECURITY-CHK-SA-LOCKED-SECURED", "SR-SECURITY-CHK-SA-LOCKED-UNSECURED", "SR-SECURITY-CHK-SYS-SA-DELAY-RESET", "SR-SECURITY-CHK-SA-PENDING-WRONG-TYPE", "SR-SECURITY-CHK-SA-MALFORMED-KEY", "SR-SECURITY-CHK-SA-SEED-CONDITION", "SR-SECURITY-CHK-SA-SEED-DURING-LOCKOUT", "SR-SECURITY-CHK-SA-WRONG-KEY-BELOW-THRESHOLD", "SR-SECURITY-CHK-SA-WRONG-KEY-THRESHOLD", "SR-SECURITY-CHK-SA-SEED-RESPONSE", "SR-SECURITY-CHK-SA-SEED-UNLOCKED", "SR-SECURITY-CHK-SA-KEY-WITHOUT-SEED", "SR-SECURITY-CHK-SA-VALID-KEY", "SR-SECURITY-CHK-SA-FAILED-OTHER-LEVEL", "SR-SECURITY-CHK-SA-SEED-EXTRA-DATA", "SR-SECURITY-CHK-SA-UNSUPPORTED-TYPE", "SR-SESSION-CHK-DSC-UNSUPPORTED-SESSION", "SR-SESSION-CHK-DSC-LENGTH", "SR-SESSION-CHK-DSC-CONDITIONS", "SR-SESSION-CHK-SYS-DSC-REQUEST", "SR-SESSION-CHK-SYS-DSC-RESPONSE", "SR-SESSION-CHK-PERMISSION-10", "SR-SESSION-CHK-PERMISSION-F190", "SR-SESSION-CHK-PERMISSION-F1A0-DEFAULT", "SR-SESSION-CHK-PERMISSION-F1A0-LOCKED", "SR-SESSION-CHK-PERMISSION-F1A0-UNLOCKED", "SR-SESSION-CHK-PERMISSION-27", "SR-SESSION-CHK-DSC-STARTUP", "SR-SESSION-CHK-DSC-DEFAULT-IDLE", "SR-SESSION-CHK-DSC-EXTENDED-EXPIRY", "SR-SESSION-CHK-DSC-SWITCH-SUCCESS", "SR-SESSION-CHK-DSC-SWITCH-REJECT", "SR-SESSION-CHK-DSC-SAME-SESSION", "SR-SESSION-CHK-DSC-TRANSITION-TO-EXT", "SR-SESSION-CHK-DSC-TRANSITION-REENTER", "SR-SESSION-CHK-DSC-TRANSITION-DEFAULT", "SR-SESSION-CHK-PERMISSION-31-DEFAULT", "SR-SESSION-CHK-PERMISSION-31-EXTENDED-LOCKED", "SR-SESSION-CHK-PERMISSION-31-EXTENDED-UNLOCKED", "SR-TRANSPORT-FLOW-CHK-FC-SENDER-CTS", "SR-TRANSPORT-FLOW-CHK-FC-RECEIVER-CTS", "SR-TRANSPORT-FLOW-CHK-FC-SENDER-OVERFLOW", "SR-TRANSPORT-FLOW-CHK-FC-RECEIVER-OVERFLOW", "SR-TRANSPORT-FLOW-CHK-SYS-TP-FC-PARAMETER-POLICY", "SR-TRANSPORT-FLOW-CHK-SYS-TP-FC-WAIT", "SR-TRANSPORT-FLOW-CHK-SYS-TP-FS-ERROR", "SR-TRANSPORT-FLOW-CHK-SYS-TP-STMIN", "SR-TRANSPORT-FLOW-CHK-SYS-TP-STMIN-RESERVED", "SR-TRANSPORT-FLOW-CHK-SYS-TP-NWFTMAX", "SR-TRANSPORT-FLOW-CHK-SYS-TP-WAIT-OVERRUN", "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-IDLE", "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-RX", "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-TX", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-MESSAGE", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-PCI", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SF", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SF-ERROR", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-FF-ENCODING", "SR-TRANSPORT-MESSAGE-CHK-FF-INVALID-LENGTH", "SR-TRANSPORT-MESSAGE-CHK-FF-OVERSIZE", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-RXDL", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-CF", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SN-ERROR", "SR-TRANSPORT-TIMERS-CHK-NBR-NAR-PERFORMANCE", "SR-TRANSPORT-TIMERS-CHK-NCS-NAS-PERFORMANCE", "SR-TRANSPORT-TIMERS-CHK-N-AS", "SR-TRANSPORT-TIMERS-CHK-N-AR", "SR-TRANSPORT-TIMERS-CHK-N-BS", "SR-TRANSPORT-TIMERS-CHK-N-CR", "SR-TRANSPORT-TIMERS-CHK-RESULT-PRIORITY-REACHABILITY", "SR-UDS-COMMON-CHK-UDS-POSITIVE-SID", "SR-UDS-COMMON-CHK-UDS-NEGATIVE-SID", "SR-UDS-COMMON-CHK-UDS-UNKNOWN-SID", "SR-UDS-COMMON-CHK-UDS-SID-SESSION", "SR-UDS-COMMON-CHK-UDS-SUB-LENGTH", "SR-UDS-COMMON-CHK-UDS-SUB-UNSUPPORTED", "SR-UDS-COMMON-CHK-UDS-SUB-SESSION", "SR-UDS-COMMON-CHK-UDS-POSITIVE-SENT", "SR-UDS-COMMON-CHK-UDS-POSITIVE-SUPPRESSED", "SR-UDS-COMMON-CHK-UDS-NEGATIVE-NOT-SUPPRESSED", "SR-UDS-COMMON-CHK-SYS-UDS-FUNCTIONAL-CONDITIONAL", "SR-UDS-COMMON-CHK-UDS-PENDING-CURRENT-PROFILE"]
+- **verifies checks:** ["SR-BOUNDARY-CHK-SYS-PROJECT-EXERCISE-BASIS", "SR-BOUNDARY-CHK-SYS-PROJECT-EVIDENCE", "SR-BOUNDARY-CHK-SYS-PROJECT-PROFILE-REVIEW", "SR-BOUNDARY-CHK-SYS-PROJECT-SERVICES", "SR-BOUNDARY-CHK-ALLOC-MODEL-REAL-CONFUSION", "SR-BOUNDARY-CHK-ALLOC-FALSE-COOLING-EVIDENCE", "SR-BOUNDARY-CHK-ALLOC-FALSE-ACCESS-EVIDENCE", "SR-BOUNDARY-CHK-FSR-MODEL-REAL-CONFUSION", "SR-BOUNDARY-CHK-FSR-FALSE-COOLING-EVIDENCE", "SR-BOUNDARY-CHK-FSR-FALSE-ACCESS-EVIDENCE", "SR-CLOCK-CHK-ALLOC-FALSE-COOLING-EVIDENCE", "SR-CLOCK-CHK-FSR-FALSE-COOLING-EVIDENCE", "SR-DID-CHK-RDBI-LOCKED", "SR-DID-CHK-RDBI-OVERSIZE", "SR-DID-CHK-RDBI-MIXED-SUPPORTED", "SR-DID-CHK-RDBI-NONE-SUPPORTED", "SR-DID-CHK-SYS-RDBI-REPEATED", "SR-DID-CHK-RDBI-GRAMMAR", "SR-DID-CHK-RDBI-COUNT", "SR-DID-CHK-SYS-RDBI-RESPONSE", "SR-DID-CHK-ALLOC-FALSE-ACCESS-EVIDENCE", "SR-DID-CHK-F1A0-NO-SAMPLE", "SR-DID-CHK-F1A0-VALID-SAMPLE", "SR-DID-CHK-F1A0-INVALID-INCOMPLETE", "SR-DID-CHK-F1A0-INVALID-RANGE", "SR-DID-CHK-RDBI-VALID-REQUEST", "SR-PLATFORM-CHK-SYS-PROJECT-C11", "SR-PLATFORM-CHK-SYS-PROJECT-CAN", "SR-PLATFORM-CHK-SYS-TP-NORMAL-MAPPING", "SR-PLATFORM-CHK-SYS-TP-PATH-IDENTITY", "SR-PLATFORM-CHK-PADDING-TX", "SR-PLATFORM-CHK-PADDING-RX", "SR-ROUTINE-CHK-RC-MINIMUM", "SR-ROUTINE-CHK-RC-UNSUPPORTED-RID", "SR-ROUTINE-CHK-RC-LOCKED", "SR-ROUTINE-CHK-RC-UNSUPPORTED-CONTROL", "SR-ROUTINE-CHK-RC-OPTION-LENGTH", "SR-ROUTINE-CHK-RC-OPTION-RANGE", "SR-ROUTINE-CHK-RC-CONDITION", "SR-ROUTINE-CHK-RC-SEQUENCE", "SR-ROUTINE-CHK-SYS-RC-REQUEST", "SR-ROUTINE-CHK-RC-FAN-RESPONSE", "SR-ROUTINE-CHK-RC-STOP-INACTIVE", "SR-ROUTINE-CHK-RC-RESULT-UNAVAILABLE", "SR-ROUTINE-CHK-RC-RESTART-ACTIVE", "SR-ROUTINE-CHK-RC-START-WINDOW", "SR-ROUTINE-CHK-RC-STOP-WINDOW", "SR-ROUTINE-CHK-ALLOC-FALSE-ACCESS-EVIDENCE", "SR-ROUTINE-CHK-ALLOC-MODEL-REAL-CONFUSION", "SR-ROUTINE-CHK-RC-SUM-START-RESPONSE", "SR-ROUTINE-CHK-RC-SUM-RESULT-RESPONSE", "SR-SECURITY-CHK-SA-LOCKED-SECURED", "SR-SECURITY-CHK-SA-LOCKED-UNSECURED", "SR-SECURITY-CHK-SYS-SA-DELAY-RESET", "SR-SECURITY-CHK-SA-PENDING-WRONG-TYPE", "SR-SECURITY-CHK-SA-MALFORMED-KEY", "SR-SECURITY-CHK-SA-SEED-CONDITION", "SR-SECURITY-CHK-SA-SEED-DURING-LOCKOUT", "SR-SECURITY-CHK-SA-WRONG-KEY-BELOW-THRESHOLD", "SR-SECURITY-CHK-SA-WRONG-KEY-THRESHOLD", "SR-SECURITY-CHK-SA-SEED-RESPONSE", "SR-SECURITY-CHK-SA-SEED-UNLOCKED", "SR-SECURITY-CHK-SA-KEY-WITHOUT-SEED", "SR-SECURITY-CHK-SA-VALID-KEY", "SR-SECURITY-CHK-SA-FAILED-OTHER-LEVEL", "SR-SECURITY-CHK-SA-SEED-EXTRA-DATA", "SR-SECURITY-CHK-SA-UNSUPPORTED-TYPE", "SR-SESSION-CHK-DSC-UNSUPPORTED-SESSION", "SR-SESSION-CHK-DSC-LENGTH", "SR-SESSION-CHK-DSC-CONDITIONS", "SR-SESSION-CHK-SYS-DSC-REQUEST", "SR-SESSION-CHK-SYS-DSC-RESPONSE", "SR-SESSION-CHK-PERMISSION-10", "SR-SESSION-CHK-PERMISSION-F190", "SR-SESSION-CHK-PERMISSION-F1A0-DEFAULT", "SR-SESSION-CHK-PERMISSION-F1A0-LOCKED", "SR-SESSION-CHK-PERMISSION-F1A0-UNLOCKED", "SR-SESSION-CHK-PERMISSION-27", "SR-SESSION-CHK-DSC-STARTUP", "SR-SESSION-CHK-DSC-DEFAULT-IDLE", "SR-SESSION-CHK-DSC-EXTENDED-EXPIRY", "SR-SESSION-CHK-DSC-SWITCH-SUCCESS", "SR-SESSION-CHK-DSC-SWITCH-REJECT", "SR-SESSION-CHK-DSC-SAME-SESSION", "SR-SESSION-CHK-DSC-TRANSITION-TO-EXT", "SR-SESSION-CHK-DSC-TRANSITION-REENTER", "SR-SESSION-CHK-DSC-TRANSITION-DEFAULT", "SR-SESSION-CHK-PERMISSION-31-DEFAULT", "SR-SESSION-CHK-PERMISSION-31-EXTENDED-LOCKED", "SR-SESSION-CHK-PERMISSION-31-EXTENDED-UNLOCKED", "SR-TRANSPORT-FLOW-CHK-FC-SENDER-CTS", "SR-TRANSPORT-FLOW-CHK-FC-RECEIVER-CTS", "SR-TRANSPORT-FLOW-CHK-FC-SENDER-OVERFLOW", "SR-TRANSPORT-FLOW-CHK-FC-RECEIVER-OVERFLOW", "SR-TRANSPORT-FLOW-CHK-SYS-TP-FC-PARAMETER-POLICY", "SR-TRANSPORT-FLOW-CHK-SYS-TP-FC-WAIT", "SR-TRANSPORT-FLOW-CHK-SYS-TP-FS-ERROR", "SR-TRANSPORT-FLOW-CHK-SYS-TP-STMIN", "SR-TRANSPORT-FLOW-CHK-SYS-TP-STMIN-RESERVED", "SR-TRANSPORT-FLOW-CHK-SYS-TP-NWFTMAX", "SR-TRANSPORT-FLOW-CHK-SYS-TP-WAIT-OVERRUN", "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-IDLE", "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-RX", "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-TX", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-MESSAGE", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-PCI", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SF", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SF-ERROR", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-FF-ENCODING", "SR-TRANSPORT-MESSAGE-CHK-FF-INVALID-LENGTH", "SR-TRANSPORT-MESSAGE-CHK-FF-OVERSIZE", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-RXDL", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-CF", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SN-ERROR", "SR-TRANSPORT-TIMERS-CHK-NBR-NAR-PERFORMANCE", "SR-TRANSPORT-TIMERS-CHK-NCS-NAS-PERFORMANCE", "SR-TRANSPORT-TIMERS-CHK-N-AS", "SR-TRANSPORT-TIMERS-CHK-N-AR", "SR-TRANSPORT-TIMERS-CHK-N-BS", "SR-TRANSPORT-TIMERS-CHK-N-CR", "SR-TRANSPORT-TIMERS-CHK-RESULT-PRIORITY-REACHABILITY", "SR-UDS-COMMON-CHK-UDS-POSITIVE-SID", "SR-UDS-COMMON-CHK-UDS-NEGATIVE-SID", "SR-UDS-COMMON-CHK-UDS-UNKNOWN-SID", "SR-UDS-COMMON-CHK-UDS-SID-SESSION", "SR-UDS-COMMON-CHK-UDS-SUB-LENGTH", "SR-UDS-COMMON-CHK-UDS-SUB-UNSUPPORTED", "SR-UDS-COMMON-CHK-UDS-SUB-SESSION", "SR-UDS-COMMON-CHK-UDS-POSITIVE-SENT", "SR-UDS-COMMON-CHK-UDS-POSITIVE-SUPPRESSED", "SR-UDS-COMMON-CHK-UDS-NEGATIVE-NOT-SUPPRESSED", "SR-UDS-COMMON-CHK-SYS-UDS-FUNCTIONAL-CONDITIONAL", "SR-UDS-COMMON-CHK-UDS-PENDING-CURRENT-PROFILE"]
 
 ### VO-CLIENT-ACCEPTANCE · Independent Python peer acceptance — SWE.6 obligation
 
@@ -392,9 +392,12 @@ Kind: `verification_obligation` · Owner: `seif`
 | SWU-C-BOUNDARY | constrained_by | ALLOC-COOL-ROAD |  |
 | SWU-C-BOUNDARY | constrained_by | ALLOC-COOL-THERMAL |  |
 | SWU-C-BOUNDARY | constrained_by | ALLOC-UNINTENDED-MOTION |  |
+| SWU-C-BOUNDARY | implements | TASK-BASE |  |
+| SWU-C-BOUNDARY | implements | TASK-DATA |  |
 | SWU-C-CLIENT | implements | C-CLIENT |  |
 | SWU-C-CLIENT | implements | IF-CLIENT |  |
 | SWU-C-CLIENT | implements | B-CLIENT |  |
+| SWU-C-CLIENT | implements | TASK-BASE |  |
 | SWU-C-CLOCK | implements | C-CLOCK |  |
 | SWU-C-CLOCK | implements | IF-CLOCK |  |
 | SWU-C-CLOCK | implements | IF-SYNTHETIC-OBSERVATION |  |
@@ -403,6 +406,7 @@ Kind: `verification_obligation` · Owner: `seif`
 | SWU-C-CLOCK | constrained_by | ALLOC-FALSE-ACCESS-EVIDENCE |  |
 | SWU-C-CLOCK | constrained_by | ALLOC-FALSE-COOLING-EVIDENCE |  |
 | SWU-C-CLOCK | constrained_by | ALLOC-MODEL-REAL-CONFUSION |  |
+| SWU-C-CLOCK | implements | TASK-DATA |  |
 | SWU-C-DID | implements | C-DID |  |
 | SWU-C-DID | implements | IF-DID |  |
 | SWU-C-DID | implements | B-DID |  |
@@ -411,6 +415,7 @@ Kind: `verification_obligation` · Owner: `seif`
 | SWU-C-DID | constrained_by | ALLOC-FALSE-COOLING-EVIDENCE |  |
 | SWU-C-DID | constrained_by | ALLOC-MODEL-REAL-CONFUSION |  |
 | SWU-C-DID | implements | BUD-TRANSPORT-MESSAGE |  |
+| SWU-C-DID | implements | TASK-DATA |  |
 | SWU-C-PLATFORM | implements | C-PLATFORM |  |
 | SWU-C-PLATFORM | implements | IF-PLATFORM |  |
 | SWU-C-PLATFORM | implements | B-CLIENT |  |
@@ -418,6 +423,7 @@ Kind: `verification_obligation` · Owner: `seif`
 | SWU-C-PLATFORM | implements | B-UDS-COMMON |  |
 | SWU-C-PLATFORM | implements | SR-PLATFORM |  |
 | SWU-C-PLATFORM | implements | BUD-PLATFORM |  |
+| SWU-C-PLATFORM | implements | TASK-BASE |  |
 | SWU-C-ROUTINE | implements | C-ROUTINE |  |
 | SWU-C-ROUTINE | implements | IF-ROUTINE |  |
 | SWU-C-ROUTINE | implements | IF-ROUTINE-RESULTS |  |
@@ -429,6 +435,7 @@ Kind: `verification_obligation` · Owner: `seif`
 | SWU-C-ROUTINE | constrained_by | ALLOC-FALSE-ACCESS-EVIDENCE |  |
 | SWU-C-ROUTINE | constrained_by | ALLOC-FALSE-COOLING-EVIDENCE |  |
 | SWU-C-ROUTINE | constrained_by | ALLOC-MODEL-REAL-CONFUSION |  |
+| SWU-C-ROUTINE | implements | TASK-DATA |  |
 | SWU-C-ROUTINE-RESULTS | implements | C-ROUTINE-RESULTS |  |
 | SWU-C-ROUTINE-RESULTS | implements | IF-ROUTINE |  |
 | SWU-C-ROUTINE-RESULTS | implements | IF-ROUTINE-RESULTS |  |
@@ -437,39 +444,46 @@ Kind: `verification_obligation` · Owner: `seif`
 | SWU-C-ROUTINE-RESULTS | implements | B-ROUTINE-RESULTS |  |
 | SWU-C-ROUTINE-RESULTS | implements | B-SESSION |  |
 | SWU-C-ROUTINE-RESULTS | implements | SR-ROUTINE |  |
+| SWU-C-ROUTINE-RESULTS | implements | TASK-DATA |  |
 | SWU-C-SECURITY | implements | C-SECURITY |  |
 | SWU-C-SECURITY | implements | IF-SECURITY |  |
 | SWU-C-SECURITY | implements | B-SECURITY |  |
 | SWU-C-SECURITY | implements | B-SESSION |  |
 | SWU-C-SECURITY | implements | SR-SECURITY |  |
 | SWU-C-SECURITY | implements | BUD-SECURITY |  |
+| SWU-C-SECURITY | implements | TASK-UDS |  |
 | SWU-C-SESSION | implements | C-SESSION |  |
 | SWU-C-SESSION | implements | IF-SESSION |  |
 | SWU-C-SESSION | implements | B-SESSION |  |
 | SWU-C-SESSION | implements | SR-SESSION |  |
 | SWU-C-SESSION | implements | BUD-SESSION |  |
+| SWU-C-SESSION | implements | TASK-UDS |  |
 | SWU-C-SYNTHETIC-SOURCE | implements | C-SYNTHETIC-SOURCE |  |
 | SWU-C-SYNTHETIC-SOURCE | implements | IF-SYNTHETIC-OBSERVATION |  |
 | SWU-C-SYNTHETIC-SOURCE | implements | SR-CLOCK |  |
 | SWU-C-SYNTHETIC-SOURCE | constrained_by | ALLOC-FALSE-COOLING-EVIDENCE |  |
 | SWU-C-SYNTHETIC-SOURCE | constrained_by | ALLOC-MODEL-REAL-CONFUSION |  |
+| SWU-C-SYNTHETIC-SOURCE | implements | TASK-DATA |  |
 | SWU-C-TRANSPORT-FLOW | implements | C-TRANSPORT-FLOW |  |
 | SWU-C-TRANSPORT-FLOW | implements | IF-TRANSPORT-FLOW |  |
 | SWU-C-TRANSPORT-FLOW | implements | B-TRANSPORT-FLOW |  |
 | SWU-C-TRANSPORT-FLOW | implements | B-UDS-COMMON |  |
 | SWU-C-TRANSPORT-FLOW | implements | SR-TRANSPORT-FLOW |  |
 | SWU-C-TRANSPORT-FLOW | implements | BUD-TRANSPORT-FLOW |  |
+| SWU-C-TRANSPORT-FLOW | implements | TASK-TP |  |
 | SWU-C-TRANSPORT-MESSAGE | implements | C-TRANSPORT-MESSAGE |  |
 | SWU-C-TRANSPORT-MESSAGE | implements | IF-TRANSPORT-MESSAGE |  |
 | SWU-C-TRANSPORT-MESSAGE | implements | B-TRANSPORT-MESSAGE |  |
 | SWU-C-TRANSPORT-MESSAGE | implements | B-UDS-COMMON |  |
 | SWU-C-TRANSPORT-MESSAGE | implements | SR-TRANSPORT-MESSAGE |  |
 | SWU-C-TRANSPORT-MESSAGE | implements | BUD-TRANSPORT-MESSAGE |  |
+| SWU-C-TRANSPORT-MESSAGE | implements | TASK-TP |  |
 | SWU-C-TRANSPORT-TIMERS | implements | C-TRANSPORT-TIMERS |  |
 | SWU-C-TRANSPORT-TIMERS | implements | IF-TRANSPORT-TIMERS |  |
 | SWU-C-TRANSPORT-TIMERS | implements | B-TRANSPORT-TIMERS |  |
 | SWU-C-TRANSPORT-TIMERS | implements | SR-TRANSPORT-TIMERS |  |
 | SWU-C-TRANSPORT-TIMERS | implements | BUD-TRANSPORT-TIMERS |  |
+| SWU-C-TRANSPORT-TIMERS | implements | TASK-TP |  |
 | SWU-C-UDS-COMMON | implements | C-UDS-COMMON |  |
 | SWU-C-UDS-COMMON | implements | IF-UDS-COMMON |  |
 | SWU-C-UDS-COMMON | implements | B-BOUNDARY |  |
@@ -486,6 +500,7 @@ Kind: `verification_obligation` · Owner: `seif`
 | SWU-C-UDS-COMMON | implements | B-UDS-COMMON |  |
 | SWU-C-UDS-COMMON | implements | SR-UDS-COMMON |  |
 | SWU-C-UDS-COMMON | implements | BUD-UDS-COMMON |  |
+| SWU-C-UDS-COMMON | implements | TASK-UDS |  |
 | VO-C-BOUNDARY | verifies | SWU-C-BOUNDARY |  |
 | VO-C-BOUNDARY | verifies | SR-BOUNDARY |  |
 | VO-C-BOUNDARY | verifies | B-BOUNDARY |  |
@@ -528,14 +543,11 @@ Kind: `verification_obligation` · Owner: `seif`
 | VO-C-DID | verifies | SWU-C-UDS-COMMON |  |
 | VO-C-PLATFORM | verifies | SWU-C-PLATFORM |  |
 | VO-C-PLATFORM | verifies | SR-PLATFORM |  |
-| VO-C-PLATFORM | verifies | B-CLIENT |  |
 | VO-C-PLATFORM | verifies | B-PLATFORM |  |
 | VO-C-PLATFORM | verifies | B-UDS-COMMON |  |
 | VO-C-PLATFORM | verifies | C-PLATFORM |  |
 | VO-C-PLATFORM | verifies | IF-PLATFORM |  |
 | VO-C-PLATFORM | verifies | BUD-PLATFORM |  |
-| VO-C-PLATFORM | verifies | SR-CLIENT |  |
-| VO-C-PLATFORM | verifies | C-CLIENT |  |
 | VO-C-PLATFORM | verifies | C-UDS-COMMON |  |
 | VO-C-PLATFORM | verifies | SWU-C-UDS-COMMON |  |
 | VO-C-PLATFORM | verifies | SR-UDS-COMMON |  |
@@ -667,7 +679,6 @@ Kind: `verification_obligation` · Owner: `seif`
 | VO-C-UDS-COMMON | verifies | SWU-C-UDS-COMMON |  |
 | VO-C-UDS-COMMON | verifies | SR-UDS-COMMON |  |
 | VO-C-UDS-COMMON | verifies | B-BOUNDARY |  |
-| VO-C-UDS-COMMON | verifies | B-CLIENT |  |
 | VO-C-UDS-COMMON | verifies | B-CLOCK |  |
 | VO-C-UDS-COMMON | verifies | B-DID |  |
 | VO-C-UDS-COMMON | verifies | B-PLATFORM |  |
@@ -684,8 +695,6 @@ Kind: `verification_obligation` · Owner: `seif`
 | VO-C-UDS-COMMON | verifies | SR-BOUNDARY |  |
 | VO-C-UDS-COMMON | verifies | C-BOUNDARY |  |
 | VO-C-UDS-COMMON | verifies | SWU-C-BOUNDARY |  |
-| VO-C-UDS-COMMON | verifies | SR-CLIENT |  |
-| VO-C-UDS-COMMON | verifies | C-CLIENT |  |
 | VO-C-UDS-COMMON | verifies | C-PLATFORM |  |
 | VO-C-UDS-COMMON | verifies | SWU-C-PLATFORM |  |
 | VO-C-UDS-COMMON | verifies | SR-CLOCK |  |
@@ -806,7 +815,9 @@ Kind: `verification_obligation` · Owner: `seif`
 
 | Evidence | Recorded result |
 |---|---|
-| semantic_evaluation | {"findings": 0, "status": "not-run"} |
+| build | {"candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2", "details": "factory results RUN-e21bf306d2ad42968c699c914de66bb6 build", "runtime_link": "not-configured", "status": {"host": "pass", "target": "not-run"}} |
+| documentation_quality | {"advisories": [], "errors": [], "records": 30, "status": "pass"} |
+| semantic_evaluation | {"findings": 0, "status": "pending"} |
 
 ### Author-side construction checks
 
@@ -817,10 +828,21 @@ Kind: `verification_obligation` · Owner: `seif`
 | LOCAL-SWE3-HOST-EXEC-01 | pass | 59 | Reran all 59 assertions against the corrected candidate with strict C11, ASan/UBSan and link checking. This includes exact UDS vectors, reserved STmin across subsequent CTS blocks, and the valid 1.8 s transfer timer-restart regression. |
 | LOCAL-SWE3-HOST-SERVER-EXEC-01 | pass | 0 | Recompiled and linked the standalone C11 server against the corrected candidate with no unresolved symbols, then ran --help successfully. The SocketCAN runtime was not started. |
 | LOCAL-SWE3-RX-WAIT-01 | pass | 0 | Reran the exact requirements-derived receiver wait/recovery harness against the checkpointed C candidate. Verified three FC.WAIT frames maximum, no fourth frame and N_WFT_OVRN, and readiness recovery to CTS before accepting the complete CF/PDU. |
-| LOCAL-SWE3-RX-WAIT-BLOCK-01 | pass | 9 | Reran an eight-assertion strict C11 ASan/UBSan harness against the corrected candidate. It covers later-boundary WAIT, the second and third WAIT, N_WFT_OVRN with no fourth frame, readiness recovery to CTS, ignoring CF before CTS confirmation, and accepting it after confirmation. |
+| LOCAL-SWE3-RX-WAIT-BLOCK-01 | pass | 9 | Reran a nine-assertion strict C11 ASan/UBSan harness against the corrected candidate. It covers later-boundary WAIT, the second and third WAIT, N_WFT_OVRN with no fourth frame, readiness recovery to CTS, ignoring CF before CTS confirmation, and accepting it after confirmation. |
 
 Measured coverage follows its actual source scope. Mapped checks and missing fixtures are not executed passes.
 
 ## Open items and decisions
 
-No new item recorded in this document; inherited holds remain governed by the runtime.
+- {"blocking": false, "description": "Verify the software response for VO-IF-SYNTHETIC-OBSERVATION.", "future_stage": "swe6", "id": "GAP-83618623d6a437a44eaa", "target": "SR-CLOCK/synthetic_observation"}
+- {"blocking": false, "description": "Independent peer evidence is pending: The response SID, echoed parameters and data exactly match the reviewed reference-traced response vectors for that state; compare raw bytes, not only library success.", "future_stage": "swe6", "id": "GAP-d3dee3efc325abd9213c", "target": "ACC-UDS-POSITIVE"}
+- {"blocking": false, "description": "Independent peer evidence is pending: The exact negative response and applicable NRC precedence match the reviewed matrix; no unintended state change or side effect occurs.", "future_stage": "swe6", "id": "GAP-03f7e671329a7681ff34", "target": "ACC-UDS-NEGATIVE"}
+- {"blocking": false, "description": "Independent peer evidence is pending: Allowed requests succeed; restricted requests return the reviewed service-specific NRC, and expiry/reset transitions match the reviewed session policy.", "future_stage": "swe6", "id": "GAP-dd661c65c16082a6e0fa", "target": "ACC-SESSION"}
+- {"blocking": false, "description": "Independent peer evidence is pending: Exact positive/negative bytes, lock/unlock state and attempt-counter behavior match reviewed vectors; demo success establishes no production security claim.", "future_stage": "swe6", "id": "GAP-d28c972f486de9a9eb7e", "target": "ACC-SECURITY-KEY"}
+- {"blocking": false, "description": "Independent peer evidence is pending: Attempt counting, NRCs, delay and reset/persistence policy match the reviewed matrix; captured event/timing evidence demonstrates the agreed host behavior.", "future_stage": "swe6", "id": "GAP-f7be4f753b86c6ed466f", "target": "ACC-SECURITY-DELAY"}
+- {"blocking": false, "description": "Independent peer evidence is pending: Reassembled bytes equal the original payload; SF/FF/CF lengths, sequence numbers, limits, overflow handling and recovery match the reviewed ISO-TP checks.", "future_stage": "swe6", "id": "GAP-fcaa212c29e72104448b", "target": "ACC-ISOTP-MULTIFRAME"}
+- {"blocking": false, "description": "Independent peer evidence is pending: Observed frame count, FC boundaries, minimum separation and WAIT/overflow/timeout response match the reviewed transport checks, with host timestamp uncertainty reported.", "future_stage": "swe6", "id": "GAP-f4173f9b3d75cd632401", "target": "ACC-ISOTP-FC"}
+- {"blocking": false, "description": "Independent peer evidence is pending: No corrupted request reaches UDS; the transfer abort/discard and subsequent recovery match reviewed transport rules and raw captures.", "future_stage": "swe6", "id": "GAP-c161dd6e7591fc73ee70", "target": "ACC-ISOTP-SEQUENCE"}
+- {"blocking": false, "description": "Independent peer evidence is pending: The server exhibits the reviewed discard/abort/error behavior, emits no unintended UDS response or routine effect, and accepts a later valid request as specified.", "future_stage": "swe6", "id": "GAP-3047f6cb9cd13ec8175d", "target": "ACC-ISOTP-MALFORMED"}
+- {"blocking": false, "description": "Independent peer evidence is pending: The applicable transfer times out at the reviewed event boundary/budget; partial payload is not dispatched and fresh traffic recovers as specified.", "future_stage": "swe6", "id": "GAP-56a60fb420474403673c", "target": "ACC-ISOTP-TIMEOUT"}
+- {"blocking": false, "description": "Requirement-level behavior evidence is pending.", "future_stage": "swe6", "id": "GAP-8c5292db765cd86a039d", "target": null}

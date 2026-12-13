@@ -496,9 +496,10 @@
       },
       {
         "outputs": [
-          "VO-CLIENT-ACCEPTANCE"
+          "VO-CLIENT-ACCEPTANCE",
+          "VO-C-CLIENT"
         ],
-        "rationale": "The external Python peer and its accepted raw-byte/state/timing criteria are carried by VO-CLIENT-ACCEPTANCE at SWE.6. All ten ACC cases, pins, fixture identities, and engineer-reviewed pending status are retained; no C unit or boundary constant claims peer acceptance.",
+        "rationale": "VO-C-CLIENT checks the C build boundary at SWE.4. The external Python peer and its accepted raw-byte/state/timing criteria are carried by VO-CLIENT-ACCEPTANCE at SWE.6. All ten ACC cases, pins, fixture identities, and engineer-reviewed pending status are retained; no C unit or boundary constant claims peer acceptance.",
         "status": "covered",
         "target": "SR-CLIENT"
       },
@@ -595,6 +596,49 @@
         "rationale": "Typed SWE.3 unit trace and verification obligation recorded; verification remains pending until its planned independent result is supplied.",
         "status": "covered",
         "target": "SR-UDS-COMMON"
+      },
+      {
+        "outputs": [
+          "SWU-C-PLATFORM",
+          "SWU-C-BOUNDARY",
+          "SWU-C-CLIENT"
+        ],
+        "rationale": "Recheck the C build and external peer boundary. Existing units retain the pinned source. Host results support construction only.",
+        "status": "covered",
+        "target": "TASK-BASE"
+      },
+      {
+        "outputs": [
+          "SWU-C-TRANSPORT-MESSAGE",
+          "SWU-C-TRANSPORT-FLOW",
+          "SWU-C-TRANSPORT-TIMERS"
+        ],
+        "rationale": "Recheck framing, flow control and timers. Existing units retain the pinned source. Host results support construction only.",
+        "status": "covered",
+        "target": "TASK-TP"
+      },
+      {
+        "outputs": [
+          "SWU-C-UDS-COMMON",
+          "SWU-C-SESSION",
+          "SWU-C-SECURITY"
+        ],
+        "rationale": "Recheck dispatch, session and demo security. Existing units retain the pinned source. Host results support construction only.",
+        "status": "covered",
+        "target": "TASK-UDS"
+      },
+      {
+        "outputs": [
+          "SWU-C-DID",
+          "SWU-C-CLOCK",
+          "SWU-C-SYNTHETIC-SOURCE",
+          "SWU-C-ROUTINE",
+          "SWU-C-ROUTINE-RESULTS",
+          "SWU-C-BOUNDARY"
+        ],
+        "rationale": "Recheck synthetic observations and routine stores. Existing units retain the pinned source. Host results support construction only.",
+        "status": "covered",
+        "target": "TASK-DATA"
       }
     ],
     "files": [
@@ -640,12 +684,13 @@
           }
         ],
         "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
-        "command": "/usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4 -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src/ejad_server.c project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/block_wait_review.c -Wl,--no-undefined -o project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/audit_block_wait_corrected && project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/audit_block_wait_corrected",
+        "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" && rm -f \"$exe\"",
         "detail": "Reran the exact provided reviewer reproducer against the corrected candidate. Resource loss at the later BS=8 boundary emits WAIT (0x31), sets the resource-wait state and begins transmitted WAIT count at one.",
         "id": "LOCAL-SWE3-AUDIT-BLOCK-WAIT-01",
         "inputs": [
           "Exact corrected candidate src/ejad_server.c and src/ejad_server.h",
-          "Frozen C harness; GNU GCC 13 strict C11, ASan and UBSan"
+          "Frozen C harness; GNU GCC 13 strict C11, ASan and UBSan",
+          "GCC 13.3.0 x86_64-linux-gnu. Reproduced with exit 0 and byte-identical stdout and stderr."
         ],
         "status": "pass",
         "targets": [
@@ -672,14 +717,15 @@
           }
         ],
         "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
-        "command": "/usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4 -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src/ejad_server.c project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/repro.c -Wl,--no-undefined -o project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/audit_repro_corrected2 && project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/audit_repro_corrected2",
+        "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-AUDIT-REPRO-01/repro.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" && rm -f \"$exe\"",
         "detail": "Reran the frozen review reproducer against the corrected candidate. It confirms a valid long transfer remains active beyond one timer interval and reserved STmin stays 127 ms after a later lower-STmin CTS. This is author-side evidence only.",
         "id": "LOCAL-SWE3-AUDIT-REPRO-01",
         "inputs": [
           "review audit supplied /tmp/ejad-swe3-review-audit/repro.c; frozen byte-for-byte as draft/artifacts/repro.c",
           "submitted src/ejad_server.c/src/ejad_server.h from draft/snapshot/src",
           "approved-contracts.h copied to /tmp/ejad-build/ejad_approved_contracts.h",
-          "GNU GCC 13 strict C11; ASan+UBSan; link option --no-undefined"
+          "GNU GCC 13 strict C11; ASan+UBSan; link option --no-undefined",
+          "GCC 13.3.0 x86_64-linux-gnu. Reproduced with exit 0 and byte-identical stdout and stderr."
         ],
         "status": "pass",
         "targets": [
@@ -706,13 +752,14 @@
           }
         ],
         "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
-        "command": "/usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4 -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src/ejad_server.c project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/host_check.c -Wl,--no-undefined -o project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/host_check_corrected2 && project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/host_check_corrected2",
+        "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-HOST-EXEC-01/host_check.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" && rm -f \"$exe\"",
         "detail": "Reran all 59 assertions against the corrected candidate with strict C11, ASan/UBSan and link checking. This includes exact UDS vectors, reserved STmin across subsequent CTS blocks, and the valid 1.8 s transfer timer-restart regression.",
         "id": "LOCAL-SWE3-HOST-EXEC-01",
         "inputs": [
           "submitted C source extracted to draft/snapshot/src; host harness embedded as draft/artifacts/host_check.c SHA256=394524e29c5bf98fab5129db2954cc030c9ef5fb1f8b43a960fb4f0415628545",
           "approved-contracts.h copied to /tmp/ejad-build/ejad_approved_contracts.h",
-          "GNU GCC 13 strict C11; ASan+UBSan; link option --no-undefined"
+          "GNU GCC 13 strict C11; ASan+UBSan; link option --no-undefined",
+          "GCC 13.3.0 x86_64-linux-gnu. Reproduced with exit 0 and byte-identical stdout and stderr."
         ],
         "status": "pass",
         "targets": [
@@ -749,14 +796,15 @@
           }
         ],
         "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
-        "command": "/usr/bin/x86_64-linux-gnu-gcc-13 -DEJAD_SERVER_STANDALONE -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4 -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src/ejad_server.c project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/ejad_main.c -Wl,--no-undefined -o project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/ejad_server_corrected2 && project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/ejad_server_corrected2 --help",
+        "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -DEJAD_SERVER_STANDALONE -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-HOST-SERVER-EXEC-01/ejad_main.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" --help && rm -f \"$exe\"",
         "detail": "Recompiled and linked the standalone C11 server against the corrected candidate with no unresolved symbols, then ran --help successfully. The SocketCAN runtime was not started.",
         "id": "LOCAL-SWE3-HOST-SERVER-EXEC-01",
         "inputs": [
           "submitted src/ejad_server.c/src/ejad_server.h from draft/snapshot/src",
           "main entry-point source embedded as draft/artifacts/ejad_main.c",
           "approved-contracts.h copied to /tmp/ejad-build/ejad_approved_contracts.h",
-          "GNU GCC 13 strict C11; link option --no-undefined"
+          "GNU GCC 13 strict C11; link option --no-undefined",
+          "GCC 13.3.0 x86_64-linux-gnu. Reproduced with exit 0 and byte-identical stdout and stderr."
         ],
         "status": "pass",
         "targets": [
@@ -785,12 +833,13 @@
           }
         ],
         "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
-        "command": "/usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4 -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src/ejad_server.c project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/rx_wait_check.c -Wl,--no-undefined -o project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/rx_wait_initial_corrected2 && project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/rx_wait_initial_corrected2",
+        "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-RX-WAIT-01/rx_wait_check.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" && rm -f \"$exe\"",
         "detail": "Reran the exact requirements-derived receiver wait/recovery harness against the checkpointed C candidate. Verified three FC.WAIT frames maximum, no fourth frame and N_WFT_OVRN, and readiness recovery to CTS before accepting the complete CF/PDU.",
         "id": "LOCAL-SWE3-RX-WAIT-01",
         "inputs": [
           "Exact corrected candidate src/ejad_server.c and src/ejad_server.h",
-          "Focused host harness; GNU GCC 13 strict C11 with ASan+UBSan; generated approved contracts header"
+          "Focused host harness; GNU GCC 13 strict C11 with ASan+UBSan; generated approved contracts header",
+          "GCC 13.3.0 x86_64-linux-gnu. Reproduced with exit 0 and byte-identical stdout and stderr."
         ],
         "status": "pass",
         "targets": [
@@ -817,12 +866,13 @@
           }
         ],
         "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
-        "command": "/usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4 -Iproject/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/snapshot/src/ejad_server.c project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/later_block_wait.c -Wl,--no-undefined -o project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/later_block_wait_corrected && project/.factory/runs/RUN-4c11c3cc948146a5bcd02d00e4de6ec4/draft/artifacts/later_block_wait_corrected",
-        "detail": "Reran an eight-assertion strict C11 ASan/UBSan harness against the corrected candidate. It covers later-boundary WAIT, the second and third WAIT, N_WFT_OVRN with no fourth frame, readiness recovery to CTS, ignoring CF before CTS confirmation, and accepting it after confirmation.",
+        "command": "cd project/code && exe=$(mktemp) && /usr/bin/x86_64-linux-gnu-gcc-13 -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -I. -Isrc src/ejad_server.c tests/construction/LOCAL-SWE3-RX-WAIT-BLOCK-01/later_block_wait.c -Wl,--no-undefined -o \"$exe\" && \"$exe\" && rm -f \"$exe\"",
+        "detail": "Reran a nine-assertion strict C11 ASan/UBSan harness against the corrected candidate. It covers later-boundary WAIT, the second and third WAIT, N_WFT_OVRN with no fourth frame, readiness recovery to CTS, ignoring CF before CTS confirmation, and accepting it after confirmation.",
         "id": "LOCAL-SWE3-RX-WAIT-BLOCK-01",
         "inputs": [
           "Exact corrected candidate src/ejad_server.c and src/ejad_server.h",
-          "Frozen C harness; GNU GCC 13 strict C11, ASan and UBSan"
+          "Frozen C harness; GNU GCC 13 strict C11, ASan and UBSan",
+          "GCC 13.3.0 x86_64-linux-gnu. Reproduced with exit 0 and byte-identical stdout and stderr."
         ],
         "status": "pass",
         "targets": [
@@ -886,6 +936,14 @@
           {
             "relation": "constrained_by",
             "target": "ALLOC-UNINTENDED-MOTION"
+          },
+          {
+            "relation": "implements",
+            "target": "TASK-BASE"
+          },
+          {
+            "relation": "implements",
+            "target": "TASK-DATA"
           }
         ],
         "owner": "seif",
@@ -918,6 +976,10 @@
           {
             "relation": "implements",
             "target": "B-CLIENT"
+          },
+          {
+            "relation": "implements",
+            "target": "TASK-BASE"
           }
         ],
         "owner": "seif",
@@ -969,6 +1031,10 @@
           {
             "relation": "constrained_by",
             "target": "ALLOC-MODEL-REAL-CONFUSION"
+          },
+          {
+            "relation": "implements",
+            "target": "TASK-DATA"
           }
         ],
         "owner": "seif",
@@ -1020,6 +1086,10 @@
           {
             "relation": "implements",
             "target": "BUD-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "implements",
+            "target": "TASK-DATA"
           }
         ],
         "owner": "seif",
@@ -1069,6 +1139,10 @@
           {
             "relation": "implements",
             "target": "BUD-PLATFORM"
+          },
+          {
+            "relation": "implements",
+            "target": "TASK-BASE"
           }
         ],
         "owner": "seif",
@@ -1132,6 +1206,10 @@
           {
             "relation": "constrained_by",
             "target": "ALLOC-MODEL-REAL-CONFUSION"
+          },
+          {
+            "relation": "implements",
+            "target": "TASK-DATA"
           }
         ],
         "owner": "seif",
@@ -1183,6 +1261,10 @@
           {
             "relation": "implements",
             "target": "SR-ROUTINE"
+          },
+          {
+            "relation": "implements",
+            "target": "TASK-DATA"
           }
         ],
         "owner": "seif",
@@ -1226,6 +1308,10 @@
           {
             "relation": "implements",
             "target": "BUD-SECURITY"
+          },
+          {
+            "relation": "implements",
+            "target": "TASK-UDS"
           }
         ],
         "owner": "seif",
@@ -1265,6 +1351,10 @@
           {
             "relation": "implements",
             "target": "BUD-SESSION"
+          },
+          {
+            "relation": "implements",
+            "target": "TASK-UDS"
           }
         ],
         "owner": "seif",
@@ -1304,6 +1394,10 @@
           {
             "relation": "constrained_by",
             "target": "ALLOC-MODEL-REAL-CONFUSION"
+          },
+          {
+            "relation": "implements",
+            "target": "TASK-DATA"
           }
         ],
         "owner": "seif",
@@ -1348,6 +1442,10 @@
           {
             "relation": "implements",
             "target": "BUD-TRANSPORT-FLOW"
+          },
+          {
+            "relation": "implements",
+            "target": "TASK-TP"
           }
         ],
         "owner": "seif",
@@ -1392,6 +1490,10 @@
           {
             "relation": "implements",
             "target": "BUD-TRANSPORT-MESSAGE"
+          },
+          {
+            "relation": "implements",
+            "target": "TASK-TP"
           }
         ],
         "owner": "seif",
@@ -1431,6 +1533,10 @@
           {
             "relation": "implements",
             "target": "BUD-TRANSPORT-TIMERS"
+          },
+          {
+            "relation": "implements",
+            "target": "TASK-TP"
           }
         ],
         "owner": "seif",
@@ -1515,6 +1621,10 @@
           {
             "relation": "implements",
             "target": "BUD-UDS-COMMON"
+          },
+          {
+            "relation": "implements",
+            "target": "TASK-UDS"
           }
         ],
         "owner": "seif",
@@ -1782,7 +1892,6 @@
           "future_stage": "swe4",
           "method": "SWE.4 unit tests with boundary, malformed-input, state-transition and error-path cases; peer-visible obligations continue to SWE.6.",
           "verifies_checks": [
-            "SR-CLIENT-CHK-SYS-PROJECT-CLIENT",
             "SR-PLATFORM-CHK-SYS-PROJECT-C11",
             "SR-PLATFORM-CHK-SYS-PROJECT-CAN",
             "SR-PLATFORM-CHK-SYS-TP-NORMAL-MAPPING",
@@ -1817,10 +1926,6 @@
           },
           {
             "relation": "verifies",
-            "target": "B-CLIENT"
-          },
-          {
-            "relation": "verifies",
             "target": "B-PLATFORM"
           },
           {
@@ -1838,14 +1943,6 @@
           {
             "relation": "verifies",
             "target": "BUD-PLATFORM"
-          },
-          {
-            "relation": "verifies",
-            "target": "SR-CLIENT"
-          },
-          {
-            "relation": "verifies",
-            "target": "C-CLIENT"
           },
           {
             "relation": "verifies",
@@ -2712,7 +2809,6 @@
             "SR-BOUNDARY-CHK-FSR-MODEL-REAL-CONFUSION",
             "SR-BOUNDARY-CHK-FSR-FALSE-COOLING-EVIDENCE",
             "SR-BOUNDARY-CHK-FSR-FALSE-ACCESS-EVIDENCE",
-            "SR-CLIENT-CHK-SYS-PROJECT-CLIENT",
             "SR-CLOCK-CHK-ALLOC-FALSE-COOLING-EVIDENCE",
             "SR-CLOCK-CHK-FSR-FALSE-COOLING-EVIDENCE",
             "SR-DID-CHK-RDBI-LOCKED",
@@ -2856,10 +2952,6 @@
           },
           {
             "relation": "verifies",
-            "target": "B-CLIENT"
-          },
-          {
-            "relation": "verifies",
             "target": "B-CLOCK"
           },
           {
@@ -2921,14 +3013,6 @@
           {
             "relation": "verifies",
             "target": "SWU-C-BOUNDARY"
-          },
-          {
-            "relation": "verifies",
-            "target": "SR-CLIENT"
-          },
-          {
-            "relation": "verifies",
-            "target": "C-CLIENT"
           },
           {
             "relation": "verifies",
@@ -3495,7 +3579,7 @@
         "status": "pass"
       },
       {
-        "detail": "Reran an eight-assertion strict C11 ASan/UBSan harness against the corrected candidate. It covers later-boundary WAIT, the second and third WAIT, N_WFT_OVRN with no fourth frame, readiness recovery to CTS, ignoring CF before CTS confirmation, and accepting it after confirmation.",
+        "detail": "Reran a nine-assertion strict C11 ASan/UBSan harness against the corrected candidate. It covers later-boundary WAIT, the second and third WAIT, N_WFT_OVRN with no fourth frame, readiness recovery to CTS, ignoring CF before CTS confirmation, and accepting it after confirmation.",
         "id": "LOCAL-SWE3-RX-WAIT-BLOCK-01",
         "pass_markers": 9,
         "status": "pass"
@@ -3505,19 +3589,119 @@
     "eligibility": {
       "prerequisites": [],
       "stale": true,
-      "status": "drafting"
+      "status": "awaiting_evaluation"
     },
     "evidence": {
+      "build": {
+        "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
+        "details": "factory results RUN-e21bf306d2ad42968c699c914de66bb6 build",
+        "runtime_link": "not-configured",
+        "status": {
+          "host": "pass",
+          "target": "not-run"
+        }
+      },
+      "documentation_quality": {
+        "advisories": [],
+        "errors": [],
+        "records": 30,
+        "status": "pass"
+      },
       "semantic_evaluation": {
         "findings": 0,
-        "status": "not-run"
+        "status": "pending"
       }
     },
-    "open_items": [],
-    "proposal_digest": "0d22aaf07656f7ce2ffd5f8894a3fbd9253fe4a39bde3311a29b236659d9ec3d",
-    "revision": null,
+    "open_items": [
+      {
+        "blocking": false,
+        "description": "Verify the software response for VO-IF-SYNTHETIC-OBSERVATION.",
+        "future_stage": "swe6",
+        "id": "GAP-83618623d6a437a44eaa",
+        "target": "SR-CLOCK/synthetic_observation"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: The response SID, echoed parameters and data exactly match the reviewed reference-traced response vectors for that state; compare raw bytes, not only library success.",
+        "future_stage": "swe6",
+        "id": "GAP-d3dee3efc325abd9213c",
+        "target": "ACC-UDS-POSITIVE"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: The exact negative response and applicable NRC precedence match the reviewed matrix; no unintended state change or side effect occurs.",
+        "future_stage": "swe6",
+        "id": "GAP-03f7e671329a7681ff34",
+        "target": "ACC-UDS-NEGATIVE"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: Allowed requests succeed; restricted requests return the reviewed service-specific NRC, and expiry/reset transitions match the reviewed session policy.",
+        "future_stage": "swe6",
+        "id": "GAP-dd661c65c16082a6e0fa",
+        "target": "ACC-SESSION"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: Exact positive/negative bytes, lock/unlock state and attempt-counter behavior match reviewed vectors; demo success establishes no production security claim.",
+        "future_stage": "swe6",
+        "id": "GAP-d28c972f486de9a9eb7e",
+        "target": "ACC-SECURITY-KEY"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: Attempt counting, NRCs, delay and reset/persistence policy match the reviewed matrix; captured event/timing evidence demonstrates the agreed host behavior.",
+        "future_stage": "swe6",
+        "id": "GAP-f7be4f753b86c6ed466f",
+        "target": "ACC-SECURITY-DELAY"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: Reassembled bytes equal the original payload; SF/FF/CF lengths, sequence numbers, limits, overflow handling and recovery match the reviewed ISO-TP checks.",
+        "future_stage": "swe6",
+        "id": "GAP-fcaa212c29e72104448b",
+        "target": "ACC-ISOTP-MULTIFRAME"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: Observed frame count, FC boundaries, minimum separation and WAIT/overflow/timeout response match the reviewed transport checks, with host timestamp uncertainty reported.",
+        "future_stage": "swe6",
+        "id": "GAP-f4173f9b3d75cd632401",
+        "target": "ACC-ISOTP-FC"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: No corrupted request reaches UDS; the transfer abort/discard and subsequent recovery match reviewed transport rules and raw captures.",
+        "future_stage": "swe6",
+        "id": "GAP-c161dd6e7591fc73ee70",
+        "target": "ACC-ISOTP-SEQUENCE"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: The server exhibits the reviewed discard/abort/error behavior, emits no unintended UDS response or routine effect, and accepts a later valid request as specified.",
+        "future_stage": "swe6",
+        "id": "GAP-3047f6cb9cd13ec8175d",
+        "target": "ACC-ISOTP-MALFORMED"
+      },
+      {
+        "blocking": false,
+        "description": "Independent peer evidence is pending: The applicable transfer times out at the reviewed event boundary/budget; partial payload is not dispatched and fresh traffic recovers as specified.",
+        "future_stage": "swe6",
+        "id": "GAP-56a60fb420474403673c",
+        "target": "ACC-ISOTP-TIMEOUT"
+      },
+      {
+        "blocking": false,
+        "description": "Requirement-level behavior evidence is pending.",
+        "future_stage": "swe6",
+        "id": "GAP-8c5292db765cd86a039d",
+        "target": null
+      }
+    ],
+    "proposal_digest": "53638d868437916cf7b1b21bae3ccb57048ea48a46325c995a362aca645d24af",
+    "revision": "9cff3537387a5f88051fdd313cf902ef4d2bf7892fa8ff8794605e001f62f488",
     "run": "RUN-e21bf306d2ad42968c699c914de66bb6",
-    "status": "drafting",
+    "status": "awaiting_evaluation",
     "upstream_runs": {
       "analyze-safety": "RUN-b44718a7cc364e1e8b2a4e7e82405702",
       "extract-reqs": "RUN-212515d17acd4990a27bf10b67033e81",
@@ -3528,6 +3712,11 @@
       "swe2": "RUN-b6f175d8f9554541809a7320229e1180"
     },
     "working_files": {
+      "ejad_approved_contracts.h": "74c06bb0a48bf8d15109c813941182fc9ebfa11ebf535951fe45097cc0a0f990",
+      "src/client_peer_boundary.h": "0c833399f4c33db19968958e49260896a8c6c04e966050cbb956070ba4d64200",
+      "src/ejad_main.c": "4151769691d788a688e2d0b468b01cccb55abc38969ac910a704ba0516a83ca7",
+      "src/ejad_server.c": "f64f7b10996219494f4f56a793efb7ea2c70796a6a376051b481a5b0446b4693",
+      "src/ejad_server.h": "740a8228217d99a85c79ab190e2ecf948741d7670f26687d112eaeeac03e60be",
       "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.c": "a7b686f546b6ab5b98019145c7b6fd22d3d1b3f62b4a2f6a09d2d31c5b0523bb",
       "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.stdout": "0074a40b5f7ce76290beea0ff534a1ccf418e125ec6a57c00d9960a3e06c955a",
