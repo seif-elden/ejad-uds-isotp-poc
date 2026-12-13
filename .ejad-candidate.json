@@ -5,6 +5,11 @@
       "revision": "f99d7ef030ad28bfe049419b2c4b6387be825dcabe2aef5f38a2aefb15fbb138",
       "run": "RUN-4c11c3cc948146a5bcd02d00e4de6ec4",
       "status": "awaiting_review"
+    },
+    "swe4": {
+      "revision": "7b0dfd455eaae555ce1749098d890ccaea660031a2374aa8d844abbb4f9f8638",
+      "run": "RUN-6099c83b8901480dbf1acd6519019a6e",
+      "status": "changes_requested"
     }
   },
   "note": "Git checkpoints preserve work. Only the recorded exact engineering review establishes approval."
