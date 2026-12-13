@@ -1,18 +1,7 @@
 {
   "format": "ejad-stage-v1",
   "proposal": {
-    "change_resolutions": [
-      {
-        "change": "CHANGE-52775efc03a24b08a2e1b819a8857856",
-        "decision": "updated",
-        "rationale": "Removed the artificial C software unit/obligation for the Python peer and added VO-CLIENT-ACCEPTANCE linked to SR-CLIENT and approved architecture at future_stage swe6, without a software-unit link. All ten peer cases remain pending until engineer-reviewed evidence."
-      },
-      {
-        "change": "CHANGE-f9890c3cc8ea4920a04e9f0985604d64",
-        "decision": "updated",
-        "rationale": "Updated SWU-C-TRANSPORT-FLOW and its C unit implementation with an explicit internal RX resource-readiness state, maximum-three transmitted WAIT behavior, ready-to-CTS recovery, and N_WFT_OVRN/no-fourth-WAIT exhaustion. Preserved existing sender WAIT, reserved-STmin and long-transfer regressions."
-      }
-    ],
+    "change_resolutions": [],
     "dispositions": [
       {
         "outputs": [
@@ -3514,132 +3503,31 @@
     ],
     "change_summary": "30 engineering records. Exact revision and verification status are shown above.",
     "eligibility": {
-      "prerequisites": [
-        "swe1",
-        "swe2"
-      ],
+      "prerequisites": [],
       "stale": true,
-      "status": "blocked"
+      "status": "drafting"
     },
     "evidence": {
-      "build": {
-        "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
-        "details": "factory results RUN-4c11c3cc948146a5bcd02d00e4de6ec4 build",
-        "runtime_link": "not-configured",
-        "status": {
-          "host": "pass",
-          "target": "not-run"
-        }
-      },
       "semantic_evaluation": {
         "findings": 0,
-        "status": "completed"
+        "status": "not-run"
       }
     },
-    "open_items": [
-      {
-        "blocking": false,
-        "description": "Verify the software response for VO-IF-SYNTHETIC-OBSERVATION.",
-        "future_stage": "swe6",
-        "id": "GAP-83618623d6a437a44eaa",
-        "target": "SR-CLOCK/synthetic_observation"
-      },
-      {
-        "blocking": false,
-        "description": "Independent peer evidence is pending: The response SID, echoed parameters and data exactly match the reviewed reference-traced response vectors for that state; compare raw bytes, not only library success.",
-        "future_stage": "swe6",
-        "id": "GAP-d3dee3efc325abd9213c",
-        "target": "ACC-UDS-POSITIVE"
-      },
-      {
-        "blocking": false,
-        "description": "Independent peer evidence is pending: The exact negative response and applicable NRC precedence match the reviewed matrix; no unintended state change or side effect occurs.",
-        "future_stage": "swe6",
-        "id": "GAP-03f7e671329a7681ff34",
-        "target": "ACC-UDS-NEGATIVE"
-      },
-      {
-        "blocking": false,
-        "description": "Independent peer evidence is pending: Allowed requests succeed; restricted requests return the reviewed service-specific NRC, and expiry/reset transitions match the reviewed session policy.",
-        "future_stage": "swe6",
-        "id": "GAP-dd661c65c16082a6e0fa",
-        "target": "ACC-SESSION"
-      },
-      {
-        "blocking": false,
-        "description": "Independent peer evidence is pending: Exact positive/negative bytes, lock/unlock state and attempt-counter behavior match reviewed vectors; demo success establishes no production security claim.",
-        "future_stage": "swe6",
-        "id": "GAP-d28c972f486de9a9eb7e",
-        "target": "ACC-SECURITY-KEY"
-      },
-      {
-        "blocking": false,
-        "description": "Independent peer evidence is pending: Attempt counting, NRCs, delay and reset/persistence policy match the reviewed matrix; captured event/timing evidence demonstrates the agreed host behavior.",
-        "future_stage": "swe6",
-        "id": "GAP-f7be4f753b86c6ed466f",
-        "target": "ACC-SECURITY-DELAY"
-      },
-      {
-        "blocking": false,
-        "description": "Independent peer evidence is pending: Reassembled bytes equal the original payload; SF/FF/CF lengths, sequence numbers, limits, overflow handling and recovery match the reviewed ISO-TP checks.",
-        "future_stage": "swe6",
-        "id": "GAP-fcaa212c29e72104448b",
-        "target": "ACC-ISOTP-MULTIFRAME"
-      },
-      {
-        "blocking": false,
-        "description": "Independent peer evidence is pending: Observed frame count, FC boundaries, minimum separation and WAIT/overflow/timeout response match the reviewed transport checks, with host timestamp uncertainty reported.",
-        "future_stage": "swe6",
-        "id": "GAP-f4173f9b3d75cd632401",
-        "target": "ACC-ISOTP-FC"
-      },
-      {
-        "blocking": false,
-        "description": "Independent peer evidence is pending: No corrupted request reaches UDS; the transfer abort/discard and subsequent recovery match reviewed transport rules and raw captures.",
-        "future_stage": "swe6",
-        "id": "GAP-c161dd6e7591fc73ee70",
-        "target": "ACC-ISOTP-SEQUENCE"
-      },
-      {
-        "blocking": false,
-        "description": "Independent peer evidence is pending: The server exhibits the reviewed discard/abort/error behavior, emits no unintended UDS response or routine effect, and accepts a later valid request as specified.",
-        "future_stage": "swe6",
-        "id": "GAP-3047f6cb9cd13ec8175d",
-        "target": "ACC-ISOTP-MALFORMED"
-      },
-      {
-        "blocking": false,
-        "description": "Independent peer evidence is pending: The applicable transfer times out at the reviewed event boundary/budget; partial payload is not dispatched and fresh traffic recovers as specified.",
-        "future_stage": "swe6",
-        "id": "GAP-56a60fb420474403673c",
-        "target": "ACC-ISOTP-TIMEOUT"
-      },
-      {
-        "blocking": false,
-        "description": "Requirement-level behavior evidence is pending.",
-        "future_stage": "swe6",
-        "id": "GAP-8c5292db765cd86a039d",
-        "target": null
-      }
-    ],
-    "proposal_digest": "f040790f93ca44a9c2ae0d8cea77813733d8cb71c56010b095954a3a7a35806e",
-    "revision": "f99d7ef030ad28bfe049419b2c4b6387be825dcabe2aef5f38a2aefb15fbb138",
-    "run": "RUN-4c11c3cc948146a5bcd02d00e4de6ec4",
-    "status": "approved",
+    "open_items": [],
+    "proposal_digest": "0d22aaf07656f7ce2ffd5f8894a3fbd9253fe4a39bde3311a29b236659d9ec3d",
+    "revision": null,
+    "run": "RUN-e21bf306d2ad42968c699c914de66bb6",
+    "status": "drafting",
     "upstream_runs": {
       "analyze-safety": "RUN-b44718a7cc364e1e8b2a4e7e82405702",
       "extract-reqs": "RUN-212515d17acd4990a27bf10b67033e81",
+      "plan-implementation": "RUN-7fe4e30be913426089c79ca3aa693758",
       "prepare-safety-concept": "RUN-11703cc3fc6a412296d1d1e51003fdd9",
       "scout-project": "RUN-396598188ad34c37add847f9e9cf7b96",
-      "swe1": "RUN-8ed00bf4e3474b0ab593e86b30bb72e1",
-      "swe2": "RUN-bf25d01ba11a4dbe8654ceb3da971a03"
+      "swe1": "RUN-43490d88bfb74a179c561da0b5a325f7",
+      "swe2": "RUN-b6f175d8f9554541809a7320229e1180"
     },
     "working_files": {
-      "ejad_approved_contracts.h": "74c06bb0a48bf8d15109c813941182fc9ebfa11ebf535951fe45097cc0a0f990",
-      "src/client_peer_boundary.h": "0c833399f4c33db19968958e49260896a8c6c04e966050cbb956070ba4d64200",
-      "src/ejad_main.c": "4151769691d788a688e2d0b468b01cccb55abc38969ac910a704ba0516a83ca7",
-      "src/ejad_server.c": "f64f7b10996219494f4f56a793efb7ea2c70796a6a376051b481a5b0446b4693",
-      "src/ejad_server.h": "740a8228217d99a85c79ab190e2ecf948741d7670f26687d112eaeeac03e60be",
       "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.c": "a7b686f546b6ab5b98019145c7b6fd22d3d1b3f62b4a2f6a09d2d31c5b0523bb",
       "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "tests/construction/LOCAL-SWE3-AUDIT-BLOCK-WAIT-01/block_wait_review.stdout": "0074a40b5f7ce76290beea0ff534a1ccf418e125ec6a57c00d9960a3e06c955a",
