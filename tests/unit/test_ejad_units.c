@@ -576,12 +576,14 @@ EJAD_TEST(test_n_bs_n_cr_boundaries_and_priority)
     EjadServer s; EjadCanFrame in,out; bool has=false;
     prepare_server(&s); in=frame(0x7E0U,(const uint8_t[]){3,0x22,0xF1,0x90,0,0,0,0});
     (void)ejad_server_receive(&s,&in,NOW,&out,&has); EJAD_EXPECT_TRUE(s.tx_active);
+    EJAD_EXPECT_TRUE(s.tx_active); EJAD_EXPECT_FALSE(s.rx_active);
     ejad_server_tx_submitted(&s,NOW); ejad_server_tx_confirm(&s,NOW+1U);
     in=frame(0x7E0U,(const uint8_t[]){0x33,0,0,0,0,0,0,0});
     (void)ejad_server_receive(&s,&in,NOW+UINT64_C(1000000001),&out,&has);
     EJAD_EXPECT_FALSE(s.tx_active); EJAD_EXPECT_EQ_UINT(s.last_transport_result,EJAD_N_TIMEOUT_BS);
     prepare_server(&s); in=frame(0x7E0U,(const uint8_t[]){0x10,8,0x31,1,2,1,0,2});
     (void)ejad_server_receive(&s,&in,NOW,&out,&has); ejad_server_tx_submitted(&s,NOW); ejad_server_tx_confirm(&s,NOW+1U);
+    EJAD_EXPECT_FALSE(s.tx_active); EJAD_EXPECT_TRUE(s.rx_active);
     in=frame(0x7E0U,(const uint8_t[]){0x22,0,3,0,0,0,0,0});
     (void)ejad_server_receive(&s,&in,NOW+UINT64_C(1000000001),&out,&has);
     EJAD_EXPECT_FALSE(s.rx_active); EJAD_EXPECT_EQ_UINT(s.last_transport_result,EJAD_N_TIMEOUT_CR);
@@ -620,3 +622,335 @@ EJAD_TEST(test_fc_wait_restarts_bs_and_unrelated_frames_filter)
     EJAD_EXPECT_FALSE(s.tx_active); EJAD_EXPECT_EQ_UINT(s.last_transport_result,EJAD_N_TIMEOUT_BS);
 }
 
+
+static void receive_later_block(EjadServer *s, EjadCanFrame *out, bool *has,
+                                uint64_t t, bool unavailable_at_boundary)
+{
+    uint8_t sn;
+    EjadCanFrame in;
+    in=frame(0x7E0U,(const uint8_t[]){0x10,130,0x99,0x55,0x55,0x55,0x55,0x55});
+    (void)ejad_server_receive(s,&in,t,out,has);
+    ejad_server_tx_submitted(s,t); ejad_server_tx_confirm(s,t+1U);
+    t+=2U;
+    for(sn=1U;sn<=8U;++sn){
+        uint8_t d[8]={0}; size_t j;
+        d[0]=(uint8_t)(0x20U|sn);
+        for(j=0U;j<7U;++j)d[j+1U]=(uint8_t)(sn+j);
+        if(unavailable_at_boundary&&sn==8U)ejad_server_set_rx_resource_available(s,false);
+        in=frame(0x7E0U,d);
+        (void)ejad_server_receive(s,&in,t,out,has);
+        if(sn<8U) EJAD_EXPECT_FALSE(*has);
+        t+=1U;
+    }
+    EJAD_EXPECT_EQ_UINT(s->rx_used,62U);
+}
+
+EJAD_TEST(test_rx_later_block_resource_loss_sends_wait)
+{
+    EjadServer s; EjadCanFrame out; bool has=false;
+    prepare_server(&s);
+    receive_later_block(&s,&out,&has,NOW,true);
+    EJAD_EXPECT_TRUE(has); EJAD_EXPECT_EQ_UINT(out.data[0],0x31U);
+    EJAD_EXPECT_EQ_UINT(s.rx_wait_count,1U); EJAD_EXPECT_TRUE(s.rx_waiting_resource);
+    EJAD_EXPECT_TRUE(s.rx_active);
+}
+
+EJAD_TEST(test_rx_later_block_wait_exhaustion_no_fourth)
+{
+    EjadServer s; EjadCanFrame out; bool has=false; uint64_t t=NOW;
+    prepare_server(&s);
+    receive_later_block(&s,&out,&has,t,true);
+    EJAD_EXPECT_TRUE(has); EJAD_EXPECT_EQ_UINT(out.data[0],0x31U);
+    ejad_server_tx_submitted(&s,t+20U); ejad_server_tx_confirm(&s,t+21U);
+    (void)ejad_server_poll(&s,t+22U,&out,&has);
+    EJAD_EXPECT_TRUE(has); EJAD_EXPECT_EQ_UINT(out.data[0],0x31U); EJAD_EXPECT_EQ_UINT(s.rx_wait_count,2U);
+    ejad_server_tx_submitted(&s,t+23U); ejad_server_tx_confirm(&s,t+24U);
+    (void)ejad_server_poll(&s,t+25U,&out,&has);
+    EJAD_EXPECT_TRUE(has); EJAD_EXPECT_EQ_UINT(out.data[0],0x31U); EJAD_EXPECT_EQ_UINT(s.rx_wait_count,3U);
+    ejad_server_tx_submitted(&s,t+26U); ejad_server_tx_confirm(&s,t+27U);
+    (void)ejad_server_poll(&s,t+28U,&out,&has);
+    EJAD_EXPECT_FALSE(has); EJAD_EXPECT_EQ_UINT(s.last_transport_result,EJAD_N_WFT_OVRN);
+    EJAD_EXPECT_FALSE(s.rx_active); EJAD_EXPECT_EQ_UINT(s.rx_wait_count,0U);
+}
+
+EJAD_TEST(test_rx_later_block_wait_recovery_requires_cts_confirmation)
+{
+    EjadServer s; EjadCanFrame out,in; bool has=false; uint64_t t=NOW;
+    uint8_t cf[8]={0x29,9,9,9,9,9,9,9};
+    prepare_server(&s);
+    receive_later_block(&s,&out,&has,t,true);
+    EJAD_EXPECT_TRUE(has); EJAD_EXPECT_EQ_UINT(out.data[0],0x31U);
+    ejad_server_tx_submitted(&s,t+20U); ejad_server_tx_confirm(&s,t+21U);
+    ejad_server_set_rx_resource_available(&s,true);
+    (void)ejad_server_poll(&s,t+22U,&out,&has);
+    EJAD_EXPECT_TRUE(has); EJAD_EXPECT_EQ_UINT(out.data[0],0x30U);
+    EJAD_EXPECT_TRUE(s.rx_fc_confirmation_pending); EJAD_EXPECT_EQ_UINT(s.rx_used,62U);
+    in=frame(0x7E0U,cf);
+    (void)ejad_server_receive(&s,&in,t+23U,&out,&has);
+    EJAD_EXPECT_FALSE(has); EJAD_EXPECT_EQ_UINT(s.rx_used,62U);
+    ejad_server_tx_submitted(&s,t+24U); ejad_server_tx_confirm(&s,t+25U);
+    (void)ejad_server_receive(&s,&in,t+26U,&out,&has);
+    EJAD_EXPECT_FALSE(has); EJAD_EXPECT_EQ_UINT(s.rx_used,69U);
+    EJAD_EXPECT_TRUE(s.rx_active);
+}
+
+static uint64_t stmin_gap_ns(uint8_t code)
+{
+    if(code<=0x7FU)return (uint64_t)code*NS_MS;
+    return (uint64_t)(code-0xF0U)*UINT64_C(100000);
+}
+
+static void verify_valid_stmin(uint8_t code)
+{
+    EjadServer s; EjadCanFrame in,out; bool has=false; uint64_t t=NOW,gap=stmin_gap_ns(code);
+    prepare_server(&s);
+    in=frame(0x7E0U,(const uint8_t[]){5,0x22,0xF1,0x90,0xF1,0x90,0,0});
+    (void)ejad_server_receive(&s,&in,t,&out,&has);
+    EJAD_EXPECT_TRUE(has);
+    ejad_server_tx_submitted(&s,t); ejad_server_tx_confirm(&s,t+1U); t+=2U;
+    in=frame(0x7E0U,(uint8_t[]){0x30,0,code,0,0,0,0,0});
+    (void)ejad_server_receive(&s,&in,t,&out,&has);
+    EJAD_EXPECT_FALSE(has);
+    t+=gap;
+    (void)ejad_server_poll(&s,t,&out,&has);
+    EJAD_EXPECT_TRUE(has); EJAD_EXPECT_EQ_UINT((out.data[0]&0x0FU),1U);
+    ejad_server_tx_submitted(&s,t); ejad_server_tx_confirm(&s,t+1U); ++t;
+    if(gap>0U){
+        (void)ejad_server_poll(&s,t+gap-1U,&out,&has);
+        EJAD_EXPECT_FALSE(has);
+    }
+    (void)ejad_server_poll(&s,t+gap,&out,&has);
+    EJAD_EXPECT_TRUE(has); EJAD_EXPECT_EQ_UINT((out.data[0]&0x0FU),2U);
+    EJAD_EXPECT_EQ_UINT(s.tx_stmin_ns,gap); EJAD_EXPECT_FALSE(s.tx_stmin_reserved);
+}
+
+EJAD_TEST(test_tx_all_valid_millisecond_stmin_encodings)
+{
+    uint8_t code;
+    for(code=0U;code<=0x7FU;++code) verify_valid_stmin(code);
+}
+
+EJAD_TEST(test_tx_all_valid_microsecond_stmin_encodings)
+{
+    uint8_t code;
+    for(code=0xF1U;code<=0xF9U;++code) verify_valid_stmin(code);
+}
+
+EJAD_TEST(test_fc_wait_then_cts_releases_sender)
+{
+    EjadServer s; EjadCanFrame in,out; bool has=false;
+    prepare_server(&s);
+    in=frame(0x7E0U,(const uint8_t[]){5,0x22,0xF1,0x90,0xF1,0x90,0,0});
+    (void)ejad_server_receive(&s,&in,NOW,&out,&has); EJAD_EXPECT_TRUE(has);
+    ejad_server_tx_submitted(&s,NOW); ejad_server_tx_confirm(&s,NOW+1U);
+    in=frame(0x7E0U,(const uint8_t[]){0x31,0xFE,0xFF,0,0,0,0,0});
+    (void)ejad_server_receive(&s,&in,NOW+2U,&out,&has);
+    EJAD_EXPECT_FALSE(has); EJAD_EXPECT_TRUE(s.tx_active); EJAD_EXPECT_TRUE(s.tx_wait_fc);
+    (void)ejad_server_poll(&s,NOW+3U,&out,&has); EJAD_EXPECT_FALSE(has);
+    in=frame(0x7E0U,(const uint8_t[]){0x30,1,0,0,0,0,0,0});
+    (void)ejad_server_receive(&s,&in,NOW+4U,&out,&has);
+    EJAD_EXPECT_TRUE(has); EJAD_EXPECT_EQ_UINT((out.data[0]&0xF0U),0x20U);
+    EJAD_EXPECT_EQ_UINT(s.tx_block_size,1U); EJAD_EXPECT_FALSE(s.tx_wait_fc);
+}
+
+EJAD_TEST(test_f1a0_clock_unavailable_age_boundaries)
+{
+    static const uint8_t expected[14]={0x62,0xF1,0xA0,0x01,0x83,50,0x01,0xF4,0xFF,0x9C,0,42,0xFF,0xFF};
+    EjadServer s; uint8_t out[32]; size_t n; bool suppressed; uint64_t stamps[4]={NOW,NOW,NOW,NOW+1U};
+    uint64_t times[4]={NOW,NOW+UINT64_C(200000000),NOW+UINT64_C(201000000),NOW}; size_t i;
+    prepare_unlocked(&s);
+    for(i=0U;i<4U;++i){
+        ejad_synthetic_set(0x1FU,50U,500U,-100,42U,stamps[i]);
+        call_uds(&s,(const uint8_t[]){0x22,0xF1,0xA0},3U,times[i],out,&n,&suppressed);
+        EJAD_EXPECT_EQ_UINT(n,14U); EJAD_EXPECT_EQ_MEM(out,expected,sizeof(expected));
+        EJAD_EXPECT_EQ_UINT((out[4]&0x0CU),0U);
+    }
+    EJAD_EXPECT_FALSE(s.fan_active);
+}
+
+EJAD_TEST(test_tx_adapts_changed_cts_policy)
+{
+    EjadServer s; EjadCanFrame in,out; bool has=false;
+    prepare_server(&s);
+    in=frame(0x7E0U,(const uint8_t[]){5,0x22,0xF1,0x90,0xF1,0x90,0,0});
+    (void)ejad_server_receive(&s,&in,NOW,&out,&has); ejad_server_tx_submitted(&s,NOW); ejad_server_tx_confirm(&s,NOW+1U);
+    in=frame(0x7E0U,(const uint8_t[]){0x30,1,0,0,0,0,0,0});
+    (void)ejad_server_receive(&s,&in,NOW+2U,&out,&has); EJAD_EXPECT_TRUE(has);
+    ejad_server_tx_submitted(&s,NOW+2U); ejad_server_tx_confirm(&s,NOW+3U);
+    EJAD_EXPECT_TRUE(s.tx_wait_fc);
+    in=frame(0x7E0U,(const uint8_t[]){0x30,0,1,0,0,0,0,0});
+    (void)ejad_server_receive(&s,&in,NOW+4U,&out,&has);
+    EJAD_EXPECT_FALSE(has); EJAD_EXPECT_EQ_UINT(s.tx_block_size,0U);
+    EJAD_EXPECT_EQ_UINT(s.tx_stmin_ns,NS_MS);
+    (void)ejad_server_poll(&s,NOW+4U+NS_MS-1U,&out,&has); EJAD_EXPECT_FALSE(has);
+    (void)ejad_server_poll(&s,NOW+4U+NS_MS,&out,&has); EJAD_EXPECT_TRUE(has);
+}
+
+EJAD_TEST(test_unexpected_cf_and_fc_are_ignored_while_idle)
+{
+    EjadServer s; EjadCanFrame in,out; bool has=false;
+    prepare_server(&s);
+    in=frame(0x7E0U,(const uint8_t[]){0x21,1,2,3,4,5,6,7});
+    (void)ejad_server_receive(&s,&in,NOW,&out,&has); EJAD_EXPECT_FALSE(has); EJAD_EXPECT_FALSE(s.rx_active);
+    in=frame(0x7E0U,(const uint8_t[]){0x30,8,0,0,0,0,0,0});
+    (void)ejad_server_receive(&s,&in,NOW+1U,&out,&has); EJAD_EXPECT_FALSE(has); EJAD_EXPECT_FALSE(s.tx_active);
+    EJAD_EXPECT_EQ_UINT(s.last_transport_result,EJAD_N_OK);
+}
+
+EJAD_TEST(test_unexpected_fc_ignored_during_receive)
+{
+    EjadServer s; EjadCanFrame in,out; bool has=false;
+    prepare_unlocked(&s);
+    in=frame(0x7E0U,(const uint8_t[]){0x10,20,0x99,1,2,3,4,5});
+    (void)ejad_server_receive(&s,&in,NOW,&out,&has); EJAD_EXPECT_TRUE(has);
+    ejad_server_tx_submitted(&s,NOW); ejad_server_tx_confirm(&s,NOW+1U);
+    in=frame(0x7E0U,(const uint8_t[]){0x30,8,0,0,0,0,0,0});
+    (void)ejad_server_receive(&s,&in,NOW+2U,&out,&has);
+    EJAD_EXPECT_FALSE(has); EJAD_EXPECT_TRUE(s.rx_active); EJAD_EXPECT_EQ_UINT(s.last_transport_result,EJAD_N_OK);
+}
+
+EJAD_TEST(test_unexpected_sf_ignored_during_transmit)
+{
+    EjadServer s; EjadCanFrame in,out; bool has=false;
+    prepare_server(&s);
+    in=frame(0x7E0U,(const uint8_t[]){5,0x22,0xF1,0x90,0xF1,0x90,0,0});
+    (void)ejad_server_receive(&s,&in,NOW,&out,&has); EJAD_EXPECT_TRUE(has);
+    ejad_server_tx_submitted(&s,NOW); ejad_server_tx_confirm(&s,NOW+1U);
+    in=frame(0x7E0U,(const uint8_t[]){1,0x3E,0,0,0,0,0,0});
+    (void)ejad_server_receive(&s,&in,NOW+2U,&out,&has);
+    EJAD_EXPECT_FALSE(has); EJAD_EXPECT_TRUE(s.tx_active); EJAD_EXPECT_TRUE(s.tx_wait_fc);
+    EJAD_EXPECT_EQ_UINT(s.last_transport_result,EJAD_N_OK);
+}
+
+EJAD_TEST(test_injected_receiver_br_ar_budget)
+{
+    EjadServer s; EjadCanFrame in,out; bool has=false; uint64_t started=NOW,requested,confirmed;
+    prepare_unlocked(&s);
+    in=frame(0x7E0U,(const uint8_t[]){0x10,20,0x99,1,2,3,4,5});
+    (void)ejad_server_receive(&s,&in,started,&out,&has); EJAD_EXPECT_TRUE(has);
+    requested=started+UINT64_C(100000000); ejad_server_tx_submitted(&s,requested);
+    confirmed=requested+UINT64_C(100000000); ejad_server_tx_confirm(&s,confirmed);
+    EJAD_EXPECT_TRUE(requested-started+confirmed-requested<UINT64_C(900000000));
+    EJAD_EXPECT_TRUE(s.rx_active); EJAD_EXPECT_FALSE(s.rx_fc_confirmation_pending);
+}
+
+EJAD_TEST(test_injected_sender_cs_as_budget)
+{
+    EjadServer s; EjadCanFrame in,out; bool has=false; uint64_t started=NOW,requested,confirmed;
+    prepare_server(&s);
+    in=frame(0x7E0U,(const uint8_t[]){5,0x22,0xF1,0x90,0xF1,0x90,0,0});
+    (void)ejad_server_receive(&s,&in,started,&out,&has); ejad_server_tx_submitted(&s,started); ejad_server_tx_confirm(&s,started+1U);
+    in=frame(0x7E0U,(const uint8_t[]){0x30,0,0,0,0,0,0,0});
+    (void)ejad_server_receive(&s,&in,started+2U,&out,&has);
+    requested=started+2U; EJAD_EXPECT_TRUE(has); EJAD_EXPECT_EQ_UINT(out.data[0],0x21U);
+    ejad_server_tx_submitted(&s,requested); confirmed=requested+UINT64_C(100000000); ejad_server_tx_confirm(&s,confirmed);
+    EJAD_EXPECT_TRUE(confirmed-(started+2U)<UINT64_C(900000000)); EJAD_EXPECT_FALSE(s.tx_confirmation_pending);
+}
+
+EJAD_TEST(test_pending_seed_different_send_key)
+{
+    EjadServer s; uint8_t a[32]; size_t n;
+    const uint8_t seq[]={0x7F,0x27,0x24};
+    prepare_server(&s); s.session=3U;
+    call_uds(&s,(const uint8_t[]){0x27,1},2,NOW,a,&n,NULL);
+    EJAD_EXPECT_TRUE(s.seed_pending);
+    call_uds(&s,(const uint8_t[]){0x27,4,0xA4,0xA7,0xA6,0xA1},6,NOW+1,a,&n,NULL);
+    EJAD_EXPECT_EQ_UINT(n,3);
+    EJAD_EXPECT_EQ_UINT(a[2],0x24);
+    EJAD_EXPECT_EQ_MEM(a,seq,3);
+    EJAD_EXPECT_FALSE(s.unlocked);
+    EJAD_EXPECT_EQ_UINT(s.failed_keys,0);
+}
+
+EJAD_TEST(test_malformed_pending_key)
+{
+    EjadServer s; uint8_t a[32]; size_t n;
+    prepare_server(&s); s.session=3U;
+    call_uds(&s,(const uint8_t[]){0x27,1},2,NOW,a,&n,NULL);
+    EJAD_EXPECT_TRUE(s.seed_pending);
+    call_uds(&s,(const uint8_t[]){0x27,2,1},3,NOW+1,a,&n,NULL);
+    EJAD_EXPECT_EQ_UINT(n,3); EJAD_EXPECT_EQ_UINT(a[2],0x13);
+    EJAD_EXPECT_FALSE(s.unlocked); EJAD_EXPECT_EQ_UINT(s.failed_keys,0);
+}
+
+EJAD_TEST(test_restart_delay_diagnostics)
+{
+    EjadServer s; uint8_t a[32]; size_t n; uint64_t end;
+    ejad_server_init(&s); end=s.lockout_until_ns;
+    EJAD_EXPECT_TRUE(end>=10000U*NS_MS);
+    s.session=3U;
+    call_uds(&s,(const uint8_t[]){0x27,1},2,end-4U,a,&n,NULL);
+    EJAD_EXPECT_EQ_UINT(a[2],0x37); EJAD_EXPECT_FALSE(s.seed_pending);
+    call_uds(&s,(const uint8_t[]){0x22,0xF1,0x90},3,end-3U,a,&n,NULL);
+    EJAD_EXPECT_EQ_UINT(n,20); EJAD_EXPECT_EQ_UINT(a[0],0x62);
+    call_uds(&s,(const uint8_t[]){0x22,0xF1,0xA0},3,end-2U,a,&n,NULL);
+    EJAD_EXPECT_EQ_UINT(a[2],0x33); EJAD_EXPECT_FALSE(s.unlocked);
+    call_uds(&s,(const uint8_t[]){0x27,1},2,end-1U,a,&n,NULL);
+    EJAD_EXPECT_EQ_UINT(a[2],0x37);
+    call_uds(&s,(const uint8_t[]){0x27,1},2,end,a,&n,NULL);
+    EJAD_EXPECT_EQ_UINT(n,6); EJAD_EXPECT_TRUE(s.seed_pending);
+}
+
+EJAD_TEST(test_session_service_eligibility)
+{
+    EjadServer s; uint8_t a[32]; size_t n;
+    const uint8_t denied[]={0x7F,0x27,0x7F};
+    prepare_server(&s);
+    call_uds(&s,(const uint8_t[]){0x27,1},2,NOW,a,&n,NULL);
+    EJAD_EXPECT_EQ_MEM(a,denied,3); EJAD_EXPECT_EQ_UINT(n,3);
+    EJAD_EXPECT_EQ_UINT(s.session,1); EJAD_EXPECT_FALSE(s.seed_pending);
+    call_uds(&s,(const uint8_t[]){0x22,0xF1,0x90},3,NOW+10000U*NS_MS,a,&n,NULL);
+    EJAD_EXPECT_EQ_UINT(s.session,1); EJAD_EXPECT_EQ_UINT(n,20);
+    call_uds(&s,(const uint8_t[]){0x10,3,0},3,NOW+10001U*NS_MS,a,&n,NULL);
+    EJAD_EXPECT_EQ_UINT(a[2],0x13);
+    call_uds(&s,(const uint8_t[]){0x10,0x83},2,NOW+10002U*NS_MS,a,&n,NULL);
+    EJAD_EXPECT_EQ_UINT(s.session,3);
+    call_uds(&s,(const uint8_t[]){0x27,1},2,NOW+10003U*NS_MS,a,&n,NULL);
+    EJAD_EXPECT_EQ_UINT(n,6); EJAD_EXPECT_TRUE(s.seed_pending);
+}
+
+EJAD_TEST(test_routine_permissions)
+{
+    EjadServer s; uint8_t a[32]; size_t n; uint8_t req[]={0x31,3,2,1};
+    for(req[3]=1;req[3]<=2;req[3]++){
+        prepare_server(&s);
+        call_uds(&s,req,4,NOW,a,&n,NULL); EJAD_EXPECT_EQ_UINT(a[2],0x31);
+        s.session=3;
+        call_uds(&s,req,4,NOW+1,a,&n,NULL); EJAD_EXPECT_EQ_UINT(a[2],0x33);
+        EJAD_EXPECT_FALSE(s.sum_available); EJAD_EXPECT_FALSE(s.fan_available);
+        s.unlocked=true;
+        call_uds(&s,req,4,NOW+2,a,&n,NULL); EJAD_EXPECT_EQ_UINT(a[2],0x24);
+    }
+}
+
+EJAD_TEST(test_physical_padding)
+{
+    EjadServer s; EjadCanFrame in,out; bool has=false;
+    const uint8_t expected[]={3,0x7F,0x99,0x11,0,0,0,0};
+    prepare_server(&s);
+    in=frame(0x7DF,(const uint8_t[]){1,0x99,0,0,0,0,0,0});
+    (void)ejad_server_receive(&s,&in,NOW,&out,&has); EJAD_EXPECT_FALSE(has);
+    in.can_id=0x7E0;
+    (void)ejad_server_receive(&s,&in,NOW+1,&out,&has); EJAD_EXPECT_TRUE(has);
+    EJAD_EXPECT_EQ_UINT(out.dlc,8); EJAD_EXPECT_EQ_MEM(out.data,expected,8);
+}
+
+EJAD_TEST(test_rx_replace_and_short_cf)
+{
+    EjadServer s; EjadCanFrame in,out; bool has=false;
+    prepare_server(&s);
+    in=frame(0x7E0,(const uint8_t[]){0x10,20,0x99,1,2,3,4,5});
+    in.dlc=7;
+    (void)ejad_server_receive(&s,&in,NOW,&out,&has); EJAD_EXPECT_FALSE(has);
+    in.dlc=8;
+    (void)ejad_server_receive(&s,&in,NOW+1,&out,&has); EJAD_EXPECT_TRUE(has);
+    ejad_server_tx_submitted(&s,NOW+1); ejad_server_tx_confirm(&s,NOW+2);
+    in.data[0]=0x21; in.dlc=7;
+    (void)ejad_server_receive(&s,&in,NOW+3,&out,&has);
+    EJAD_EXPECT_FALSE(has); EJAD_EXPECT_EQ_UINT(s.rx_used,6);
+    in=frame(0x7E0,(const uint8_t[]){1,0x99,0,0,0,0,0,0});
+    (void)ejad_server_receive(&s,&in,NOW+4,&out,&has);
+    EJAD_EXPECT_TRUE(has); EJAD_EXPECT_FALSE(s.rx_active);
+    EJAD_EXPECT_EQ_UINT(s.last_transport_result,EJAD_N_UNEXP_PDU);
+    EJAD_EXPECT_EQ_UINT(out.data[3],0x11);
+}
