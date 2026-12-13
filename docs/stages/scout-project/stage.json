@@ -458,6 +458,11 @@
   "runtime": {
     "author_checks": [],
     "change_summary": "13 engineering records. Exact revision and verification status are shown above.",
+    "eligibility": {
+      "prerequisites": [],
+      "stale": false,
+      "status": "approved"
+    },
     "evidence": {
       "semantic_evaluation": {
         "findings": 2,
