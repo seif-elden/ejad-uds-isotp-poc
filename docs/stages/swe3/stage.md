@@ -4,17 +4,17 @@ Document format: `ejad-stage-v1`
 
 ## Review identity
 
-Status: **approved**
+Status: **drafting**
 
-Run: `RUN-e21bf306d2ad42968c699c914de66bb6`
+Run: `RUN-9a46f1af60d6479bb0b33ac6246500ae`
 
-Exact submitted revision: `53a79bcf2de10c6c3900c7a00cf9d206b623910ba4706b6dcf4384764e67926e`
+Exact submitted revision: `None`
 
 An approval applies to the recorded revision. Working-file edits and Git commits do not establish approval.
 
 ## Scope and inputs
 
-Current workflow status: **approved** · earlier baseline affected: **False**
+Current workflow status: **drafting** · earlier baseline affected: **True**
 
 Prerequisite reviews/work: none.
 
@@ -30,7 +30,7 @@ Prerequisite reviews/work: none.
 
 ## Changes
 
-30 engineering records. Exact revision and verification status are shown above.
+Editable draft carried from RUN-e21bf306d2ad42968c699c914de66bb6 for revalidation against the new inputs. Previous execution verdicts and approvals were not imported.
 
 ## Engineering records
 
@@ -815,9 +815,7 @@ Kind: `verification_obligation` · Owner: `seif`
 
 | Evidence | Recorded result |
 |---|---|
-| build | {"candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2", "details": "factory results RUN-e21bf306d2ad42968c699c914de66bb6 build", "runtime_link": "not-configured", "status": {"host": "pass", "target": "not-run"}} |
-| documentation_quality | {"advisories": [], "errors": [], "records": 30, "status": "pass"} |
-| semantic_evaluation | {"findings": 0, "status": "completed"} |
+| semantic_evaluation | {"findings": 0, "status": "not-run"} |
 
 ### Author-side construction checks
 
@@ -834,15 +832,4 @@ Measured coverage follows its actual source scope. Mapped checks and missing fix
 
 ## Open items and decisions
 
-- {"blocking": false, "description": "Verify the software response for VO-IF-SYNTHETIC-OBSERVATION.", "future_stage": "swe6", "id": "GAP-83618623d6a437a44eaa", "target": "SR-CLOCK/synthetic_observation"}
-- {"blocking": false, "description": "Independent peer evidence is pending: The response SID, echoed parameters and data exactly match the reviewed reference-traced response vectors for that state; compare raw bytes, not only library success.", "future_stage": "swe6", "id": "GAP-d3dee3efc325abd9213c", "target": "ACC-UDS-POSITIVE"}
-- {"blocking": false, "description": "Independent peer evidence is pending: The exact negative response and applicable NRC precedence match the reviewed matrix; no unintended state change or side effect occurs.", "future_stage": "swe6", "id": "GAP-03f7e671329a7681ff34", "target": "ACC-UDS-NEGATIVE"}
-- {"blocking": false, "description": "Independent peer evidence is pending: Allowed requests succeed; restricted requests return the reviewed service-specific NRC, and expiry/reset transitions match the reviewed session policy.", "future_stage": "swe6", "id": "GAP-dd661c65c16082a6e0fa", "target": "ACC-SESSION"}
-- {"blocking": false, "description": "Independent peer evidence is pending: Exact positive/negative bytes, lock/unlock state and attempt-counter behavior match reviewed vectors; demo success establishes no production security claim.", "future_stage": "swe6", "id": "GAP-d28c972f486de9a9eb7e", "target": "ACC-SECURITY-KEY"}
-- {"blocking": false, "description": "Independent peer evidence is pending: Attempt counting, NRCs, delay and reset/persistence policy match the reviewed matrix; captured event/timing evidence demonstrates the agreed host behavior.", "future_stage": "swe6", "id": "GAP-f7be4f753b86c6ed466f", "target": "ACC-SECURITY-DELAY"}
-- {"blocking": false, "description": "Independent peer evidence is pending: Reassembled bytes equal the original payload; SF/FF/CF lengths, sequence numbers, limits, overflow handling and recovery match the reviewed ISO-TP checks.", "future_stage": "swe6", "id": "GAP-fcaa212c29e72104448b", "target": "ACC-ISOTP-MULTIFRAME"}
-- {"blocking": false, "description": "Independent peer evidence is pending: Observed frame count, FC boundaries, minimum separation and WAIT/overflow/timeout response match the reviewed transport checks, with host timestamp uncertainty reported.", "future_stage": "swe6", "id": "GAP-f4173f9b3d75cd632401", "target": "ACC-ISOTP-FC"}
-- {"blocking": false, "description": "Independent peer evidence is pending: No corrupted request reaches UDS; the transfer abort/discard and subsequent recovery match reviewed transport rules and raw captures.", "future_stage": "swe6", "id": "GAP-c161dd6e7591fc73ee70", "target": "ACC-ISOTP-SEQUENCE"}
-- {"blocking": false, "description": "Independent peer evidence is pending: The server exhibits the reviewed discard/abort/error behavior, emits no unintended UDS response or routine effect, and accepts a later valid request as specified.", "future_stage": "swe6", "id": "GAP-3047f6cb9cd13ec8175d", "target": "ACC-ISOTP-MALFORMED"}
-- {"blocking": false, "description": "Independent peer evidence is pending: The applicable transfer times out at the reviewed event boundary/budget; partial payload is not dispatched and fresh traffic recovers as specified.", "future_stage": "swe6", "id": "GAP-56a60fb420474403673c", "target": "ACC-ISOTP-TIMEOUT"}
-- {"blocking": false, "description": "Requirement-level behavior evidence is pending.", "future_stage": "swe6", "id": "GAP-8c5292db765cd86a039d", "target": null}
+No new item recorded in this document; inherited holds remain governed by the runtime.
