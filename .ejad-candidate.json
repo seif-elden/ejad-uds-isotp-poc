@@ -8,9 +8,9 @@
     },
     "swe4": {
       "candidate_sha256": "ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c",
-      "revision": "4123a3767a41b927fe04db38b855bebdfacb0b4b4bed7fd78260d9d0ce2b60f5",
+      "revision": "e8647323b8d710bc7d23c4d3c5087f84af7f577a8634d690fca00bdddf4a8ff6",
       "run": "RUN-6d381fd325fc48d1aaa0ce6817150f95",
-      "status": "awaiting_evaluation"
+      "status": "changes_requested"
     }
   },
   "note": "Git checkpoints preserve work. Only the recorded exact engineering review establishes approval."
