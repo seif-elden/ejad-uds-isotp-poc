@@ -8,7 +8,7 @@ Status: **drafting**
 
 Run: `RUN-6d381fd325fc48d1aaa0ce6817150f95`
 
-Exact submitted revision: `None`
+Exact submitted revision: `3970ba0b8a87e2d27d8881acae62ffaa3b942c54abd1bc34cc4fe9e771a8c6ad`
 
 An approval applies to the recorded revision. Working-file edits and Git commits do not establish approval.
 
@@ -31,7 +31,7 @@ Prerequisite reviews/work: none.
 
 ## Changes
 
-Editable draft carried from RUN-3345052b470b4c61b5e24e7ccf3d55e0 for revalidation against the new inputs. Previous execution verdicts and approvals were not imported.
+72 engineering records. Exact revision and verification status are shown above.
 
 ## Engineering records
 
@@ -42,7 +42,7 @@ Review the pinned four C source/header inputs, generated contracts and actual co
 Kind: `unit_verification_measure` · Owner: `seif`
 
 - **acceptance:** Review the pinned four C source/header inputs, generated contracts and actual compilation and link commands alongside the external declaration. No Python object or kernel ISO-TP. No external execution credit.
-- **entry:** Build frozen SWE.3 candidate 6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2 with the registered C cases.
+- **entry:** Build frozen SWE.3 candidate ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c with the registered C cases.
 - **environment:** Linux x86_64 host, GCC C11 and factory unit runner with isolated processes and simulated protocol times.
 - **exit:** Record all case verdicts, shared file coverage, sampled mutations and analyzer findings. Resolve failures before approval.
 - **regression:** Repeat the full BUILD group on affected changes and rerun the suite on a revised candidate.
@@ -55,7 +55,7 @@ Use physical CAN frames and inspect exact PCI, addressing, padding, sequence and
 Kind: `unit_verification_measure` · Owner: `seif`
 
 - **acceptance:** Use physical CAN frames and inspect exact PCI, addressing, padding, sequence and errors. No partial dispatch or functional-addressing claim.
-- **entry:** Build frozen SWE.3 candidate 6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2 with the registered C cases.
+- **entry:** Build frozen SWE.3 candidate ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c with the registered C cases.
 - **environment:** Linux x86_64 host, GCC C11 and factory unit runner with isolated processes and simulated protocol times.
 - **exit:** Record all case verdicts, shared file coverage, sampled mutations and analyzer findings. Resolve failures before approval.
 - **regression:** Repeat the full CAN group on affected changes and rerun the suite on a revised candidate.
@@ -68,11 +68,24 @@ Separate received WAIT from receiver WAIT exhaustion. Check confirmation order, 
 Kind: `unit_verification_measure` · Owner: `seif`
 
 - **acceptance:** Separate received WAIT from receiver WAIT exhaustion. Check confirmation order, pacing, expiry and recovery. Injected times demonstrate logical sequencing only. Physical timing and peer observations require later evidence.
-- **entry:** Build frozen SWE.3 candidate 6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2 with the registered C cases.
+- **entry:** Build frozen SWE.3 candidate ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c with the registered C cases.
 - **environment:** Linux x86_64 host, GCC C11 and factory unit runner with isolated processes and simulated protocol times.
 - **exit:** Record all case verdicts, shared file coverage, sampled mutations and analyzer findings. Resolve failures before approval.
 - **regression:** Repeat the full FLOW group on affected changes and rerun the suite on a revised candidate.
 - **technique:** state-transition
+
+### MEASURE-INSPECTION · Frozen build and scope inspection
+
+Inspected the runtime unit inventory against the checkout by SHA-256. ejad_approved_contracts.h 74c06bb0a48bf8d15109c813941182fc9ebfa11ebf535951fe45097cc0a0f990, src/client_peer_boundary.h 0c833399f4c33db19968958e49260896a8c6c04e966050cbb956070ba4d64200, src/ejad_main.c 4151769691d788a688e2d0b468b01cccb55abc38969ac910a704ba0516a83ca7, src/ejad_server.c 817d90cdacd50081fca2dfe4afaddca2fdb37ec86b3a18a2f97d7f9a568b4bd7, src/ejad_server.h 740a8228217d99a85c79ab190e2ecf948741d7670f26687d112eaeeac03e60be
+
+Kind: `unit_verification_measure` · Owner: `seif`
+
+- **acceptance:** Check both build and declaration. Inspect SR-BOUNDARY and factory status. SWE.1 95cc0c8ffc80, SWE.2 d96942d23dd9, plan 5776fd1d9507 and SWE.3 b8bc349ba685 are the reviewed baselines. RH-01 under AB-01 remains synthetic and unrated. The profile supplies no vehicle precondition for NRC 22 and no separate supported subfunction restriction for 7E. Default-session SecurityAccess fails at SID eligibility first. Those conditions are not dynamically exercised.
+- **entry:** Frozen candidate ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c. GCC 13.3.0 from the pinned unit root with -std=c11 -Wall -Wextra -Werror -pedantic-errors -fdiagnostics-color=never -I. -Isrc -DEJAD_SERVER_STANDALONE src/ejad_server.c src/ejad_main.c -Wl,--no-undefined.
+- **environment:** ELF SHA-256 22f877e762bfc7e8d317225e34e6c5df670564cb9868ef32a1e954ec5631acf2. readelf -d showed only libc.so.6. nm -u showed no Python symbols or loader. Reviewed raw CAN socket, SIOCGIFINDEX and frame write in ejad_server.c. Only C11 application code handles ISO-TP. No physical actuator, flash or reset command in the four service paths.
+- **exit:** OPEN-CONTEXT, OPEN-QUALIFICATION, OPEN-REFERENCES and OPEN-ACCEPTANCE remain deferred. The virtual interface is now up, but no external case or target timing passes from this evidence. Review the frozen captures separately from runner verdicts.
+- **regression:** Repeat the inspection and refresh both captured fixtures after any change of candidate, build flags, dependencies, profile or ledger.
+- **technique:** static-analysis
 
 ### MEASURE-OBS · Obs unit checks
 
@@ -81,7 +94,7 @@ Inspect the RH-01 hypothetical AB-01 scope, current review ledger and synthetic-
 Kind: `unit_verification_measure` · Owner: `seif`
 
 - **acceptance:** Inspect the RH-01 hypothetical AB-01 scope, current review ledger and synthetic-only data paths alongside the vectors. No physical effects, real safety classification or acceptance claim. Check original sample identity, byte order and unavailable freshness.
-- **entry:** Build frozen SWE.3 candidate 6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2 with the registered C cases.
+- **entry:** Build frozen SWE.3 candidate ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c with the registered C cases.
 - **environment:** Linux x86_64 host, GCC C11 and factory unit runner with isolated processes and simulated protocol times.
 - **exit:** Record all case verdicts, shared file coverage, sampled mutations and analyzer findings. Resolve failures before approval.
 - **regression:** Repeat the full OBS group on affected changes and rerun the suite on a revised candidate.
@@ -94,7 +107,7 @@ Compare response bytes and state with the active service, session and permission
 Kind: `unit_verification_measure` · Owner: `seif`
 
 - **acceptance:** Compare response bytes and state with the active service, session and permission matrix. Confirm NRC precedence and retained result isolation. Review conditional checks separately where no operating condition or subfunction-only restriction exists.
-- **entry:** Build frozen SWE.3 candidate 6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2 with the registered C cases.
+- **entry:** Build frozen SWE.3 candidate ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c with the registered C cases.
 - **environment:** Linux x86_64 host, GCC C11 and factory unit runner with isolated processes and simulated protocol times.
 - **exit:** Record all case verdicts, shared file coverage, sampled mutations and analyzer findings. Resolve failures before approval.
 - **regression:** Repeat the full SERVICES group on affected changes and rerun the suite on a revised candidate.
@@ -102,15 +115,27 @@ Kind: `unit_verification_measure` · Owner: `seif`
 
 ### UT-BOUNDARY-IS-SYNTHETIC-ONLY · Boundary is synthetic only
 
-Boundary is synthetic only. Inspect the RH-01 hypothetical AB-01 scope, current review ledger and synthetic-only data paths alongside the vectors. No physical effects, real safety classification or acceptance claim. Check original sample identity, byte order and unavailable freshness.
+Boundary is synthetic only. Return 10 bytes with positive SID 71, demand 50 and synthetic flag 80. The in-memory fan becomes active.
 
 Kind: `unit_test_case` · Owner: `seif`
 
-- **covers:** ["ALLOC-FALSE-ACCESS-EVIDENCE", "ALLOC-MODEL-REAL-CONFUSION", "SR-BOUNDARY-CHK-ALLOC-MODEL-REAL-CONFUSION", "SR-BOUNDARY-CHK-FSR-MODEL-REAL-CONFUSION", "SR-BOUNDARY-CHK-SYS-PROJECT-EVIDENCE", "SR-BOUNDARY-CHK-SYS-PROJECT-EXERCISE-BASIS", "SR-BOUNDARY-CHK-SYS-PROJECT-PROFILE-REVIEW", "SR-ROUTINE-CHK-ALLOC-FALSE-ACCESS-EVIDENCE", "SR-ROUTINE-CHK-ALLOC-MODEL-REAL-CONFUSION", "VO-C-BOUNDARY"]
-- **expected:** No control/flash/reset/hardware effect is reachable; any unverified physical isolation stays external/preflight. Exercise data/effects remain modeled and never claim actual actuator control or qualified evidence. Acceptance stays pending until engineer supplies candidate-bound evidence; actual context/qualification/source/physical/target holds remain explicit. RH-01 is identified as hypothetical AB-01; exercise safety chain remains unrated/null/no ASIL-QM; no real evidence, HARA, rating or certification claim is made. Only this proposal is submitted for human review; no design or implementation begins until approved; historical profile proposals do not override normative behavior. Acceptance, modeled action and observed model state remain distinct; no routine result authorizes physical access or confirms isolation/temperature safety. Only approved memory/synthetic-state effects occur; no hardware, actuator, flash or reset side effect, including after demo unlock. Scope review only for unconfigured conditions and ledger assertions. No dynamic NRC 22 or subfunction-only NRC 7E path claimed.
+- **covers:** ["ALLOC-MODEL-REAL-CONFUSION", "SR-BOUNDARY-CHK-FSR-MODEL-REAL-CONFUSION", "SR-ROUTINE-CHK-ALLOC-FALSE-ACCESS-EVIDENCE", "SR-ROUTINE-CHK-ALLOC-MODEL-REAL-CONFUSION", "VO-C-BOUNDARY"]
+- **expected:** Return 10 bytes with positive SID 71, demand 50 and synthetic flag 80. The in-memory fan becomes active.
 - **file:** test_ejad_units.c
-- **inputs:** Inspect all operations and side effects including malformed, error, and demo-unlocked paths. Review normal/error protocol flows after demonstration security succeeds. Review release/evidence ledger with acceptance and safety result statuses. Inspect all proposed records/outputs and their evidence labels. Review exact service/DID/routine/session/security/timer profile against references. Exercise start accepted/pending, result availability, stop and invalidation paths; try to infer safe access. Invoke routine in each protocol/security/error branch and inspect effects.
+- **inputs:** Start synthetic RID 0202 with demand 50 and no observation.
 - **test function:** test_boundary_is_synthetic_only
+
+### UT-BUILD-INSPECTION-SNAPSHOT · Build inspection snapshot
+
+Build inspection snapshot. Only the C sources and headers enter the build. libc is the sole dynamic dependency. No Python imports or dynamic loader. Snapshot consistency only, with current source and linker inspection required.
+
+Kind: `unit_test_case` · Owner: `seif`
+
+- **covers:** ["SR-CLIENT-CHK-SYS-PROJECT-C-BOUNDARY", "SR-PLATFORM-CHK-SYS-PROJECT-C11", "VO-C-CLIENT"]
+- **expected:** Only the C sources and headers enter the build. libc is the sole dynamic dependency. No Python imports or dynamic loader. Snapshot consistency only, with current source and linker inspection required.
+- **file:** test_ejad_units.c
+- **inputs:** Inspect pinned compile inputs, ELF dependencies and undefined symbol list recorded by the structural measure.
+- **test function:** test_build_inspection_snapshot
 
 ### UT-CF-LAST-PAYLOAD-BYTE · Cf last payload byte
 
@@ -123,6 +148,42 @@ Kind: `unit_test_case` · Owner: `seif`
 - **file:** test_ejad_units.c
 - **inputs:** Start RID 0201/0202 and observe request reception completion and first response. Start RID 0201 with operand bytes 00 02 00 03. Exercise valid SF and segmented transfers and inject a mid-transfer failure.
 - **test function:** test_cf_last_payload_byte
+
+### UT-CF-NONZERO-PADDING-BLOCKS-DISPATCH · Cf nonzero padding blocks dispatch
+
+Cf nonzero padding blocks dispatch. Use physical CAN frames and inspect exact PCI, addressing, padding, sequence and errors. No partial dispatch or functional-addressing claim.
+
+Kind: `unit_test_case` · Owner: `seif`
+
+- **covers:** ["SR-PLATFORM-CHK-PADDING-RX", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-MESSAGE"]
+- **expected:** Accept only configured DLC=8 frames with 0x00 unused bytes under this proposed profile; reject invalid pad before UDS dispatch. Only complete, error-free payload bytes reach UDS; failed/partial transfers produce the contracted result and no UDS request.
+- **file:** test_ejad_units.c
+- **inputs:** Receive padded frames with correct DLC/pad and with short DLC or nonzero pad. Exercise valid SF and segmented transfers and inject a mid-transfer failure.
+- **test function:** test_cf_nonzero_padding_blocks_dispatch
+
+### UT-COMPLETE-PAYLOAD-SERVICE-ALLOWLIST · Complete payload service allowlist
+
+Complete payload service allowlist. SID 10, 27 and 22 respond positively, locked 31 returns NRC 33, all other SIDs return NRC 11. Only modeled state and CAN replies are in scope. Structural inspection covers side effects.
+
+Kind: `unit_test_case` · Owner: `seif`
+
+- **covers:** ["SR-BOUNDARY-CHK-ALLOC-MODEL-REAL-CONFUSION", "SR-BOUNDARY-CHK-FSR-MODEL-REAL-CONFUSION", "SR-BOUNDARY-CHK-SYS-PROJECT-SERVICES", "SR-UDS-COMMON-CHK-UDS-UNKNOWN-SID"]
+- **expected:** SID 10, 27 and 22 respond positively, locked 31 returns NRC 33, all other SIDs return NRC 11. Only modeled state and CAN replies are in scope. Structural inspection covers side effects.
+- **file:** test_ejad_units.c
+- **inputs:** At the physical RX ID, issue complete SF requests for selected services and every other SID. Inspect C dispatch, state writes and external calls.
+- **test function:** test_complete_payload_service_allowlist
+
+### UT-COMPLETE-ROUTINE-GRAMMAR · Complete routine grammar
+
+Complete routine grammar. Compare response bytes and state with the active service, session and permission matrix. Confirm NRC precedence and retained result isolation. Review conditional checks separately where no operating condition or subfunction-only restriction exists.
+
+Kind: `unit_test_case` · Owner: `seif`
+
+- **covers:** ["SR-ROUTINE-CHK-RC-OPTION-LENGTH", "SR-ROUTINE-CHK-SYS-RC-REQUEST"]
+- **expected:** Return NRC 13. Decode SID/control/RID order; preserve suppression bit; accept only exact selected per-RID option grammar and reject reserved/unsupported controls.
+- **file:** test_ejad_units.c
+- **inputs:** Send supported start control with wrong option-record length. Exercise each supported RID/control with missing, exact, and extra option bytes; include control suppression bit.
+- **test function:** test_complete_routine_grammar
 
 ### UT-DID-COUNT-AND-RESPONSE-SIZE-BOUNDARIES · Did count and response size boundaries
 
@@ -246,26 +307,26 @@ Kind: `unit_test_case` · Owner: `seif`
 
 ### UT-INJECTED-RECEIVER-BR-AR-BUDGET · Injected receiver br ar budget
 
-Injected receiver br ar budget. Separate received WAIT from receiver WAIT exhaustion. Check confirmation order, pacing, expiry and recovery. Injected times demonstrate logical sequencing only. Physical timing and peer observations require later evidence.
+Injected receiver br ar budget. Receiver stays active, confirmation gate clears and simulated N_Br plus N_Ar stays below 900 ms. No measured target latency.
 
 Kind: `unit_test_case` · Owner: `seif`
 
 - **covers:** ["SR-TRANSPORT-TIMERS-CHK-NBR-NAR-PERFORMANCE"]
-- **expected:** N_Br + N_Ar < 900 ms for proposed N_Bs_timeout 1000 ms. Host event simulation only.
+- **expected:** Receiver stays active, confirmation gate clears and simulated N_Br plus N_Ar stays below 900 ms. No measured target latency.
 - **file:** test_ejad_units.c
-- **inputs:** Measure receiver N_Br + N_Ar from the applicable data-link events.
+- **inputs:** Inject FF indication and FC request and confirmation at +100 and +200 ms.
 - **test function:** test_injected_receiver_br_ar_budget
 
 ### UT-INJECTED-SENDER-CS-AS-BUDGET · Injected sender cs as budget
 
-Injected sender cs as budget. Separate received WAIT from receiver WAIT exhaustion. Check confirmation order, pacing, expiry and recovery. Injected times demonstrate logical sequencing only. Physical timing and peer observations require later evidence.
+Injected sender cs as budget. First CF is 21, pending confirmation clears and simulated N_Cs plus N_As stays below 900 ms. No measured target latency.
 
 Kind: `unit_test_case` · Owner: `seif`
 
 - **covers:** ["SR-TRANSPORT-TIMERS-CHK-NCS-NAS-PERFORMANCE"]
-- **expected:** N_Cs + N_As < 900 ms for proposed N_Cr_timeout 1000 ms. Host event simulation only.
+- **expected:** First CF is 21, pending confirmation clears and simulated N_Cs plus N_As stays below 900 ms. No measured target latency.
 - **file:** test_ejad_units.c
-- **inputs:** Measure sender N_Cs + N_As from the applicable data-link events.
+- **inputs:** Inject CTS with zero gap, then confirm the emitted CF after 100 ms.
 - **test function:** test_injected_sender_cs_as_budget
 
 ### UT-MALFORMED-PENDING-KEY · Malformed pending key
@@ -306,14 +367,14 @@ Kind: `unit_test_case` · Owner: `seif`
 
 ### UT-PEER-IS-EXTERNAL · Peer is external
 
-Peer is external. Review the pinned four C source/header inputs, generated contracts and actual compilation and link commands alongside the external declaration. No Python object or kernel ISO-TP. No external execution credit.
+Peer is external. C11, external peer marker and RX/TX identifiers match. Only a declaration check. The separate build inspection is also required.
 
 Kind: `unit_test_case` · Owner: `seif`
 
-- **covers:** ["SR-CLIENT-CHK-SYS-PROJECT-C-BOUNDARY", "SR-PLATFORM-CHK-SYS-PROJECT-C11", "VO-C-CLIENT"]
-- **expected:** Review the pinned four C source/header inputs, generated contracts and actual compilation and link commands alongside the external declaration. No Python object or kernel ISO-TP. No external execution credit.
+- **covers:** ["VO-C-CLIENT"]
+- **expected:** C11, external peer marker and RX/TX identifiers match. Only a declaration check. The separate build inspection is also required.
 - **file:** test_ejad_units.c
-- **inputs:** Build/link the frozen C candidate and inspect its declared source/link inputs and the C-side client boundary declaration. Compile the server/transport as C11 with /usr/bin/gcc and confirm no kernel ISO-TP socket or service performs segmentation/reassembly.
+- **inputs:** Compile the declaration alongside candidate headers and registered tests.
 - **test function:** test_peer_is_external
 
 ### UT-PENDING-SEED-DIFFERENT-SEND-KEY · Pending seed different send key
@@ -346,10 +407,10 @@ Platform ids and padding. Use physical CAN frames and inspect exact PCI, address
 
 Kind: `unit_test_case` · Owner: `seif`
 
-- **covers:** ["SR-PLATFORM-CHK-SYS-PROJECT-CAN", "SR-PLATFORM-CHK-SYS-TP-NORMAL-MAPPING", "SR-PLATFORM-CHK-SYS-TP-PATH-IDENTITY", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-FF-ENCODING", "VO-C-PLATFORM"]
-- **expected:** Only the proposed vcan0, Classical CAN 11-bit physical path uses RX 0x7E0 and TX 0x7E8. Each PDU maps the configured N_AI to 0x7E0/0x7E8 and begins data with N_PCI; no address prefix is added. Every PDU retains the same configured N_AI; no payload, state, or timer is shared with an unconfigured path. Lengths 8–4095 use 12-bit FF_DL; >4095 uses zero FF_DL prefix and 32-bit big-endian length, parsed before buffer decision.
+- **covers:** ["SR-PLATFORM-CHK-SYS-PROJECT-CAN", "SR-PLATFORM-CHK-SYS-TP-NORMAL-MAPPING", "VO-C-PLATFORM"]
+- **expected:** Only the proposed vcan0, Classical CAN 11-bit physical path uses RX 0x7E0 and TX 0x7E8. Each PDU maps the configured N_AI to 0x7E0/0x7E8 and begins data with N_PCI; no address prefix is added.
 - **file:** test_ejad_units.c
-- **inputs:** Observe the configured bench link and CAN frame IDs. Exchange a request and response on the configured normal-addressed path. Transfer each supported message across all constituent frames. Exercise FF lengths 8, 4095, 4096, and the 2016 escape form above 4095.
+- **inputs:** Observe the configured bench link and CAN frame IDs. Exchange a request and response on the configured normal-addressed path.
 - **test function:** test_platform_ids_and_padding
 
 ### UT-RESERVED-PCI · Reserved pci
@@ -375,6 +436,18 @@ Kind: `unit_test_case` · Owner: `seif`
 - **file:** test_ejad_units.c
 - **inputs:** During active lockout, request F1A0 or a protected routine. During active lockout, read unsecured F190 and use other permitted diagnostic communication. Request seed while 10000 ms delay remains active. Reach failed-key threshold, restart in locked state, then test delay boundary. Read F190 in default and extended sessions.
 - **test function:** test_restart_delay_diagnostics
+
+### UT-REVIEW-LEDGER-SNAPSHOT · Review ledger snapshot
+
+Review ledger snapshot. RH-01 remains hypothetical and unrated. The approved service profile precedes this recheck. External acceptance, qualification, references and actual context stay open. No live ledger or qualification claim.
+
+Kind: `unit_test_case` · Owner: `seif`
+
+- **covers:** ["SR-BOUNDARY-CHK-SYS-PROJECT-EVIDENCE", "SR-BOUNDARY-CHK-SYS-PROJECT-EXERCISE-BASIS", "SR-BOUNDARY-CHK-SYS-PROJECT-PROFILE-REVIEW"]
+- **expected:** RH-01 remains hypothetical and unrated. The approved service profile precedes this recheck. External acceptance, qualification, references and actual context stay open. No live ledger or qualification claim.
+- **file:** test_ejad_units.c
+- **inputs:** Inspect SR-BOUNDARY, stage approvals and open evidence gaps captured before this run.
+- **test function:** test_review_ledger_snapshot
 
 ### UT-ROUTINE-0202-START-STOP-RESULTS · Routine 0202 start stop results
 
@@ -442,10 +515,10 @@ Routine validation and isolation. Compare response bytes and state with the acti
 
 Kind: `unit_test_case` · Owner: `seif`
 
-- **covers:** ["SR-BOUNDARY-CHK-ALLOC-MODEL-REAL-CONFUSION", "SR-ROUTINE-CHK-RC-LOCKED", "SR-ROUTINE-CHK-RC-MINIMUM", "SR-ROUTINE-CHK-RC-OPTION-LENGTH", "SR-ROUTINE-CHK-RC-OPTION-RANGE", "SR-ROUTINE-CHK-RC-UNSUPPORTED-CONTROL", "SR-ROUTINE-CHK-RC-UNSUPPORTED-RID", "SR-SESSION-CHK-PERMISSION-31-EXTENDED-LOCKED"]
-- **expected:** No control/flash/reset/hardware effect is reachable; any unverified physical isolation stays external/preflight. Return NRC 33 before control-type validation. Return NRC 13 after common checks. Return NRC 13. Return NRC 31 for invalid profile option value. Return NRC 12 after RID security check. Return NRC 31 at the RID/session-support step. For each selected RID, return NRC 0x33 and do not change routine state; the security gate applies before routine control.
+- **covers:** ["SR-ROUTINE-CHK-RC-LOCKED", "SR-ROUTINE-CHK-RC-MINIMUM", "SR-ROUTINE-CHK-RC-OPTION-LENGTH", "SR-ROUTINE-CHK-RC-OPTION-RANGE", "SR-ROUTINE-CHK-RC-UNSUPPORTED-CONTROL", "SR-ROUTINE-CHK-RC-UNSUPPORTED-RID", "SR-SESSION-CHK-PERMISSION-31-EXTENDED-LOCKED"]
+- **expected:** Return NRC 33 before control-type validation. Return NRC 13 after common checks. Return NRC 13. Return NRC 31 for invalid profile option value. Return NRC 12 after RID security check. Return NRC 31 at the RID/session-support step. For each selected RID, return NRC 0x33 and do not change routine state; the security gate applies before routine control.
 - **file:** test_ejad_units.c
-- **inputs:** Inspect all operations and side effects including malformed, error, and demo-unlocked paths. Request a supported secured RID in extended session while level 01 is locked. Send RoutineControl with fewer than SID, control type and two-byte RID. Send supported start control with wrong option-record length. Send RID 0202 start with demand value 101. Request unsupported control type for supported unlocked RID. Send unsupported RID 0xFFFF. Request RID 0201 and RID 0202 while in extendedSession 0x03 with demo level 0x01 locked.
+- **inputs:** Request a supported secured RID in extended session while level 01 is locked. Send RoutineControl with fewer than SID, control type and two-byte RID. Send supported start control with wrong option-record length. Send RID 0202 start with demand value 101. Request unsupported control type for supported unlocked RID. Send unsupported RID 0xFFFF. Request RID 0201 and RID 0202 while in extendedSession 0x03 with demo level 0x01 locked.
 - **test function:** test_routine_validation_and_isolation
 
 ### UT-RX-FIRST-FRAME-LENGTHS-AND-OVERFLOW · Rx first frame lengths and overflow
@@ -462,14 +535,14 @@ Kind: `unit_test_case` · Owner: `seif`
 
 ### UT-RX-LATER-BLOCK-RESOURCE-LOSS-SENDS-WAIT · Rx later block resource loss sends wait
 
-Rx later block resource loss sends wait. Separate received WAIT from receiver WAIT exhaustion. Check confirmation order, pacing, expiry and recovery. Injected times demonstrate logical sequencing only. Physical timing and peer observations require later evidence.
+Rx later block resource loss sends wait. Emit WAIT with count one and retain reassembly state.
 
 Kind: `unit_test_case` · Owner: `seif`
 
 - **covers:** ["SR-TRANSPORT-FLOW-CHK-SYS-TP-NWFTMAX"]
-- **expected:** No more than three WAIT FCs are sent consecutively; N_WFTmax governs transmitted WAIT count.
+- **expected:** Emit WAIT with count one and retain reassembly state.
 - **file:** test_ejad_units.c
-- **inputs:** Cause receiver resource delay during segmented reception.
+- **inputs:** Remove receiver resources at the eighth CF following a confirmed CTS.
 - **test function:** test_rx_later_block_resource_loss_sends_wait
 
 ### UT-RX-LATER-BLOCK-WAIT-EXHAUSTION-NO-FOURTH · Rx later block wait exhaustion no fourth
@@ -486,14 +559,14 @@ Kind: `unit_test_case` · Owner: `seif`
 
 ### UT-RX-LATER-BLOCK-WAIT-RECOVERY-REQUIRES-CTS-CONFIRMATION · Rx later block wait recovery requires cts confirmation
 
-Rx later block wait recovery requires cts confirmation. Separate received WAIT from receiver WAIT exhaustion. Check confirmation order, pacing, expiry and recovery. Injected times demonstrate logical sequencing only. Physical timing and peer observations require later evidence.
+Rx later block wait recovery requires cts confirmation. Resume with CTS. Ignore CF before confirmation and advance from 62 to 69 bytes only afterward.
 
 Kind: `unit_test_case` · Owner: `seif`
 
 - **covers:** ["SR-TRANSPORT-FLOW-CHK-SYS-TP-NWFTMAX"]
-- **expected:** No more than three WAIT FCs are sent consecutively; N_WFTmax governs transmitted WAIT count.
+- **expected:** Resume with CTS. Ignore CF before confirmation and advance from 62 to 69 bytes only afterward.
 - **file:** test_ejad_units.c
-- **inputs:** Cause receiver resource delay during segmented reception.
+- **inputs:** Restore resources after later-block WAIT and offer CF before and after CTS confirmation.
 - **test function:** test_rx_later_block_wait_recovery_requires_cts_confirmation
 
 ### UT-RX-MALFORMED-SINGLE-FRAMES-ARE-IGNORED · Rx malformed single frames are ignored
@@ -502,10 +575,10 @@ Rx malformed single frames are ignored. Use physical CAN frames and inspect exac
 
 Kind: `unit_test_case` · Owner: `seif`
 
-- **covers:** ["SR-PLATFORM-CHK-PADDING-RX", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-PCI", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SF-ERROR"]
-- **expected:** Accept only configured DLC=8 frames with 0x00 unused bytes under this proposed profile; reject invalid pad before UDS dispatch. SF/FF/CF/FC are distinguished by PCI type; reserved types are ignored as unknown PDUs; DLC is not treated as UDS length. Invalid SF or padding is ignored and never dispatched; valid SF is accepted only under the selected DLC=8/0x00 receive policy.
+- **covers:** ["SR-PLATFORM-CHK-PADDING-RX", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SF-ERROR"]
+- **expected:** Accept only configured DLC=8 frames with 0x00 unused bytes under this proposed profile; reject invalid pad before UDS dispatch. Invalid SF or padding is ignored and never dispatched; valid SF is accepted only under the selected DLC=8/0x00 receive policy.
 - **file:** test_ejad_units.c
-- **inputs:** Receive padded frames with correct DLC/pad and with short DLC or nonzero pad. Inject all PCI high-nibble values and compare payload length against DLC. Inject SF_DL=0, SF_DL larger than data, short padded DLC, and bad pad bytes.
+- **inputs:** Receive padded frames with correct DLC/pad and with short DLC or nonzero pad. Inject SF_DL=0, SF_DL larger than data, short padded DLC, and bad pad bytes.
 - **test function:** test_rx_malformed_single_frames_are_ignored
 
 ### UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY · Rx multiblock sequence wrap and reassembly
@@ -514,10 +587,10 @@ Rx multiblock sequence wrap and reassembly. Use physical CAN frames and inspect 
 
 Kind: `unit_test_case` · Owner: `seif`
 
-- **covers:** ["SR-TRANSPORT-MESSAGE-CHK-SYS-TP-CF", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-MESSAGE", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-PCI", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-RXDL", "VO-C-TRANSPORT-MESSAGE"]
-- **expected:** First CF uses SN=1; SN increments modulo 16 without reset at FC; final padding is excluded and only declared bytes are delivered. Only complete, error-free payload bytes reach UDS; failed/partial transfers produce the contracted result and no UDS request. SF/FF/CF/FC are distinguished by PCI type; reserved types are ignored as unknown PDUs; DLC is not treated as UDS length. An 8-byte Classical CAN FF establishes RX_DL=8; non-final CFs obey that length and only permitted final shortening/padding is accepted.
+- **covers:** ["SR-TRANSPORT-FLOW-CHK-FC-RECEIVER-CTS", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-CF", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-MESSAGE", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-RXDL", "VO-C-TRANSPORT-MESSAGE"]
+- **expected:** Send CTS after each acceptable FF and at the required nonzero-BS block boundary, using the selected receive BS=8/STmin=5 ms. First CF uses SN=1; SN increments modulo 16 without reset at FC; final padding is excluded and only declared bytes are delivered. Only complete, error-free payload bytes reach UDS; failed/partial transfers produce the contracted result and no UDS request. An 8-byte Classical CAN FF establishes RX_DL=8; non-final CFs obey that length and only permitted final shortening/padding is accepted.
 - **file:** test_ejad_units.c
-- **inputs:** Reassemble payload across CF SN 15→0 and a block boundary. Exercise valid SF and segmented transfers and inject a mid-transfer failure. Inject all PCI high-nibble values and compare payload length against DLC. Vary FF CAN_DL and subsequent CF CAN_DL.
+- **inputs:** Receive segmented UDS requests requiring initial and nonzero-BS continuation CTS. Reassemble payload across CF SN 15→0 and a block boundary. Exercise valid SF and segmented transfers and inject a mid-transfer failure. Vary FF CAN_DL and subsequent CF CAN_DL.
 - **test function:** test_rx_multiblock_sequence_wrap_and_reassembly
 
 ### UT-RX-REASSEMBLY-SEQUENCE-AND-RECOVERY · Rx reassembly sequence and recovery
@@ -550,10 +623,10 @@ Rx single frame lower and upper payload sizes. Use physical CAN frames and inspe
 
 Kind: `unit_test_case` · Owner: `seif`
 
-- **covers:** ["SR-BOUNDARY-CHK-SYS-PROJECT-SERVICES", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SF", "SR-UDS-COMMON-CHK-UDS-UNKNOWN-SID"]
-- **expected:** Only selected services 0x10/27/22/31 are dispatched after complete C11 ISO-TP payload; no extra services are implied. Lengths 1–7 use SF with exact SF_DL; length 8 uses FF. Return negative response 7F, original SID, NRC 11.
+- **covers:** ["SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SF", "SR-UDS-COMMON-CHK-UDS-UNKNOWN-SID"]
+- **expected:** Lengths 1–7 use SF with exact SF_DL; length 8 uses FF. Return negative response 7F, original SID, NRC 11.
 - **file:** test_ejad_units.c
-- **inputs:** Exercise configured services and transport entry. Send payload lengths 1, 7, and 8 bytes on Classical CAN. Send an unsupported SID in a complete physical request.
+- **inputs:** Send payload lengths 1, 7, and 8 bytes on Classical CAN. Send an unsupported SID in a complete physical request.
 - **test function:** test_rx_single_frame_lower_and_upper_payload_sizes
 
 ### UT-SECURITY-ERRORS-AND-LOCKOUT-BOUNDARIES · Security errors and lockout boundaries
@@ -640,6 +713,18 @@ Kind: `unit_test_case` · Owner: `seif`
 - **inputs:** Exercise a session transition only if a reviewed configured transition condition is unsatisfied. Start the server and observe its active session. Request transition from default to extended session. Switch extended session back to default. Switch default to extended session. Send SID 10 in default and extended sessions. Send SID 0x10 with suppression/session bits and extra or missing bytes. Request default and extended session and inspect raw response. Send an otherwise-successful physical subfunction request with suppression bit 0. Send one supported positive request for each selected service. Send an otherwise-successful physical subfunction request with suppression bit 1.
 - **test function:** test_session_start_confirmation_and_suppression
 
+### UT-STARTUP-DELAY-CLOCK-UNITS · Startup delay clock units
+
+Startup delay clock units. Startup delay deadline is bracketed by both readings plus ten seconds. Remain locked.
+
+Kind: `unit_test_case` · Owner: `seif`
+
+- **covers:** ["SR-SECURITY-CHK-SYS-SA-DELAY-RESET"]
+- **expected:** Startup delay deadline is bracketed by both readings plus ten seconds. Remain locked.
+- **file:** test_ejad_units.c
+- **inputs:** Read CLOCK_MONOTONIC immediately before and after initialization.
+- **test function:** test_startup_delay_clock_units
+
 ### UT-SYNTHETIC-SOURCE-ABSENT-AND-CLEAR · Synthetic source absent and clear
 
 Synthetic source absent and clear. Inspect the RH-01 hypothetical AB-01 scope, current review ledger and synthetic-only data paths alongside the vectors. No physical effects, real safety classification or acceptance claim. Check original sample identity, byte order and unavailable freshness.
@@ -690,26 +775,26 @@ Kind: `unit_test_case` · Owner: `seif`
 
 ### UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS · Tx all valid microsecond stmin encodings
 
-Tx all valid microsecond stmin encodings. Separate received WAIT from receiver WAIT exhaustion. Check confirmation order, pacing, expiry and recovery. Injected times demonstrate logical sequencing only. Physical timing and peer observations require later evidence.
+Tx all valid microsecond stmin encodings. No second CF request before the decoded 100–900 microsecond gap from first confirmation.
 
 Kind: `unit_test_case` · Owner: `seif`
 
 - **covers:** ["SR-TRANSPORT-FLOW-CHK-SYS-TP-STMIN"]
-- **expected:** Each next request is no earlier than the decoded gap: 0–127 ms or 100–900 µs.
+- **expected:** No second CF request before the decoded 100–900 microsecond gap from first confirmation.
 - **file:** test_ejad_units.c
-- **inputs:** Measure CF data-link confirmation to next CF data-link request for each valid encoded STmin.
+- **inputs:** Exercise each STmin byte from F1 through F9 on the sender.
 - **test function:** test_tx_all_valid_microsecond_stmin_encodings
 
 ### UT-TX-ALL-VALID-MILLISECOND-STMIN-ENCODINGS · Tx all valid millisecond stmin encodings
 
-Tx all valid millisecond stmin encodings. Separate received WAIT from receiver WAIT exhaustion. Check confirmation order, pacing, expiry and recovery. Injected times demonstrate logical sequencing only. Physical timing and peer observations require later evidence.
+Tx all valid millisecond stmin encodings. No second CF request before the decoded 0–127 ms gap from first confirmation. Zero permits immediate emission.
 
 Kind: `unit_test_case` · Owner: `seif`
 
 - **covers:** ["SR-TRANSPORT-FLOW-CHK-SYS-TP-STMIN"]
-- **expected:** Each next request is no earlier than the decoded gap: 0–127 ms or 100–900 µs.
+- **expected:** No second CF request before the decoded 0–127 ms gap from first confirmation. Zero permits immediate emission.
 - **file:** test_ejad_units.c
-- **inputs:** Measure CF data-link confirmation to next CF data-link request for each valid encoded STmin.
+- **inputs:** Exercise each STmin byte from 00 through 7F on the sender.
 - **test function:** test_tx_all_valid_millisecond_stmin_encodings
 
 ### UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK · Tx block size eight finishes short final block
@@ -766,10 +851,10 @@ Uds common negative and suppression. Compare response bytes and state with the a
 
 Kind: `unit_test_case` · Owner: `seif`
 
-- **covers:** ["SR-BOUNDARY-CHK-SYS-PROJECT-SERVICES", "SR-UDS-COMMON-CHK-UDS-NEGATIVE-NOT-SUPPRESSED", "SR-UDS-COMMON-CHK-UDS-NEGATIVE-SID", "SR-UDS-COMMON-CHK-UDS-POSITIVE-SUPPRESSED", "SR-UDS-COMMON-CHK-UDS-SUB-LENGTH", "SR-UDS-COMMON-CHK-UDS-SUB-UNSUPPORTED", "SR-UDS-COMMON-CHK-UDS-UNKNOWN-SID", "VO-C-UDS-COMMON"]
-- **expected:** Only selected services 0x10/27/22/31 are dispatched after complete C11 ISO-TP payload; no extra services are implied. Transmit the applicable negative response; suppression affects only a positive response. Encode exactly 7F, original request SID, applicable NRC. Do not transmit the positive response. Return NRC 13 before support/session checks. Return NRC 12 after common checks and before active-session eligibility. Return negative response 7F, original SID, NRC 11.
+- **covers:** ["SR-UDS-COMMON-CHK-UDS-NEGATIVE-NOT-SUPPRESSED", "SR-UDS-COMMON-CHK-UDS-NEGATIVE-SID", "SR-UDS-COMMON-CHK-UDS-POSITIVE-SUPPRESSED", "SR-UDS-COMMON-CHK-UDS-SUB-LENGTH", "SR-UDS-COMMON-CHK-UDS-SUB-UNSUPPORTED", "SR-UDS-COMMON-CHK-UDS-UNKNOWN-SID", "VO-C-UDS-COMMON"]
+- **expected:** Transmit the applicable negative response; suppression affects only a positive response. Encode exactly 7F, original request SID, applicable NRC. Do not transmit the positive response. Return NRC 13 before support/session checks. Return NRC 12 after common checks and before active-session eligibility. Return negative response 7F, original SID, NRC 11.
 - **file:** test_ejad_units.c
-- **inputs:** Exercise configured services and transport entry. Send a malformed or unsupported subfunction request with suppression bit 1. Send a request that must be rejected for each selected service. Send an otherwise-successful physical subfunction request with suppression bit 1. Send a selected subfunction service with fewer than SID plus subfunction bytes. Send a well-formed unsupported subfunction. Send an unsupported SID in a complete physical request.
+- **inputs:** Send a malformed or unsupported subfunction request with suppression bit 1. Send a request that must be rejected for each selected service. Send an otherwise-successful physical subfunction request with suppression bit 1. Send a selected subfunction service with fewer than SID plus subfunction bytes. Send a well-formed unsupported subfunction. Send an unsupported SID in a complete physical request.
 - **test function:** test_uds_common_negative_and_suppression
 
 ### UT-UNEXPECTED-CF-AND-FC-ARE-IGNORED-WHILE-IDLE · Unexpected cf and fc are ignored while idle
@@ -808,18 +893,35 @@ Kind: `unit_test_case` · Owner: `seif`
 - **inputs:** Inject SF/FF/CF/FC during active response transmission.
 - **test function:** test_unexpected_sf_ignored_during_transmit
 
+### UT-WRONG-KEY-TYPES-AND-RESERVED · Wrong key types and reserved
+
+Wrong key types and reserved. Different defined sendKey types give NRC 24 while pending. Unsupported or reserved requests give NRC 12. No unlock or counter change.
+
+Kind: `unit_test_case` · Owner: `seif`
+
+- **covers:** ["SR-SECURITY-CHK-SA-PENDING-WRONG-TYPE", "SR-SECURITY-CHK-SA-UNSUPPORTED-TYPE"]
+- **expected:** Different defined sendKey types give NRC 24 while pending. Unsupported or reserved requests give NRC 12. No unlock or counter change.
+- **file:** test_ejad_units.c
+- **inputs:** Seed pending with 04, 84, 42, 60 and unsupported 00, 03, 44. Repeat 04 without seed.
+- **test function:** test_wrong_key_types_and_reserved
+
 ## Traceability
 
 | Record | Relation | Target | Source evidence IDs |
 |---|---|---|---|
+| MEASURE-BUILD | verifies | SWU-C-BOUNDARY |  |
 | MEASURE-BUILD | verifies | SWU-C-CLIENT |  |
 | MEASURE-BUILD | verifies | SWU-C-PLATFORM |  |
 | MEASURE-BUILD | verifies | SWU-C-UDS-COMMON |  |
 | MEASURE-BUILD | verifies | VO-C-CLIENT |  |
 | UT-PEER-IS-EXTERNAL | realizes | MEASURE-BUILD |  |
-| UT-PEER-IS-EXTERNAL | derives_from | SR-CLIENT |  |
-| UT-PEER-IS-EXTERNAL | derives_from | SR-PLATFORM |  |
 | UT-PEER-IS-EXTERNAL | derives_from | VO-C-CLIENT |  |
+| UT-BUILD-INSPECTION-SNAPSHOT | realizes | MEASURE-BUILD |  |
+| UT-BUILD-INSPECTION-SNAPSHOT | derives_from | SR-CLIENT |  |
+| UT-BUILD-INSPECTION-SNAPSHOT | derives_from | SR-PLATFORM |  |
+| UT-BUILD-INSPECTION-SNAPSHOT | derives_from | VO-C-CLIENT |  |
+| UT-REVIEW-LEDGER-SNAPSHOT | realizes | MEASURE-BUILD |  |
+| UT-REVIEW-LEDGER-SNAPSHOT | derives_from | SR-BOUNDARY |  |
 | MEASURE-OBS | verifies | SWU-C-BOUNDARY |  |
 | MEASURE-OBS | verifies | SWU-C-CLOCK |  |
 | MEASURE-OBS | verifies | SWU-C-DID |  |
@@ -833,7 +935,6 @@ Kind: `unit_test_case` · Owner: `seif`
 | MEASURE-OBS | verifies | VO-C-CLOCK |  |
 | MEASURE-OBS | verifies | VO-C-DID |  |
 | UT-BOUNDARY-IS-SYNTHETIC-ONLY | realizes | MEASURE-OBS |  |
-| UT-BOUNDARY-IS-SYNTHETIC-ONLY | derives_from | ALLOC-FALSE-ACCESS-EVIDENCE |  |
 | UT-BOUNDARY-IS-SYNTHETIC-ONLY | derives_from | ALLOC-MODEL-REAL-CONFUSION |  |
 | UT-BOUNDARY-IS-SYNTHETIC-ONLY | derives_from | SR-BOUNDARY |  |
 | UT-BOUNDARY-IS-SYNTHETIC-ONLY | derives_from | SR-ROUTINE |  |
@@ -921,13 +1022,11 @@ Kind: `unit_test_case` · Owner: `seif`
 | UT-ROUTINE-0202-VALID-FEEDBACK-AND-CONTEXT-INVALIDATION | derives_from | SR-ROUTINE |  |
 | UT-ROUTINE-0202-VALID-FEEDBACK-AND-CONTEXT-INVALIDATION | derives_from | VO-C-ROUTINE-RESULTS |  |
 | UT-ROUTINE-VALIDATION-AND-ISOLATION | realizes | MEASURE-SERVICES |  |
-| UT-ROUTINE-VALIDATION-AND-ISOLATION | derives_from | SR-BOUNDARY |  |
 | UT-ROUTINE-VALIDATION-AND-ISOLATION | derives_from | SR-ROUTINE |  |
 | UT-ROUTINE-VALIDATION-AND-ISOLATION | derives_from | SR-SESSION |  |
 | UT-ROUTINE-SUPPRESSED-POSITIVE-NEGATIVE-RETAINED | realizes | MEASURE-SERVICES |  |
 | UT-ROUTINE-SUPPRESSED-POSITIVE-NEGATIVE-RETAINED | derives_from | SR-UDS-COMMON |  |
 | UT-UDS-COMMON-NEGATIVE-AND-SUPPRESSION | realizes | MEASURE-SERVICES |  |
-| UT-UDS-COMMON-NEGATIVE-AND-SUPPRESSION | derives_from | SR-BOUNDARY |  |
 | UT-UDS-COMMON-NEGATIVE-AND-SUPPRESSION | derives_from | SR-UDS-COMMON |  |
 | UT-UDS-COMMON-NEGATIVE-AND-SUPPRESSION | derives_from | VO-C-UDS-COMMON |  |
 | UT-PENDING-SEED-DIFFERENT-SEND-KEY | realizes | MEASURE-SERVICES |  |
@@ -945,6 +1044,12 @@ Kind: `unit_test_case` · Owner: `seif`
 | UT-ROUTINE-PERMISSIONS | derives_from | SR-SESSION |  |
 | UT-SESSION-REENTRY-RETAINS-MODEL-CONTEXT | realizes | MEASURE-SERVICES |  |
 | UT-SESSION-REENTRY-RETAINS-MODEL-CONTEXT | derives_from | SR-SESSION |  |
+| UT-STARTUP-DELAY-CLOCK-UNITS | realizes | MEASURE-SERVICES |  |
+| UT-STARTUP-DELAY-CLOCK-UNITS | derives_from | SR-SECURITY |  |
+| UT-WRONG-KEY-TYPES-AND-RESERVED | realizes | MEASURE-SERVICES |  |
+| UT-WRONG-KEY-TYPES-AND-RESERVED | derives_from | SR-SECURITY |  |
+| UT-COMPLETE-ROUTINE-GRAMMAR | realizes | MEASURE-SERVICES |  |
+| UT-COMPLETE-ROUTINE-GRAMMAR | derives_from | SR-ROUTINE |  |
 | MEASURE-CAN | verifies | SWU-C-BOUNDARY |  |
 | MEASURE-CAN | verifies | SWU-C-PLATFORM |  |
 | MEASURE-CAN | verifies | SWU-C-ROUTINE |  |
@@ -958,13 +1063,11 @@ Kind: `unit_test_case` · Owner: `seif`
 | MEASURE-CAN | verifies | VO-C-TRANSPORT-TIMERS |  |
 | UT-PLATFORM-IDS-AND-PADDING | realizes | MEASURE-CAN |  |
 | UT-PLATFORM-IDS-AND-PADDING | derives_from | SR-PLATFORM |  |
-| UT-PLATFORM-IDS-AND-PADDING | derives_from | SR-TRANSPORT-MESSAGE |  |
 | UT-PLATFORM-IDS-AND-PADDING | derives_from | VO-C-PLATFORM |  |
 | UT-RX-MALFORMED-SINGLE-FRAMES-ARE-IGNORED | realizes | MEASURE-CAN |  |
 | UT-RX-MALFORMED-SINGLE-FRAMES-ARE-IGNORED | derives_from | SR-PLATFORM |  |
 | UT-RX-MALFORMED-SINGLE-FRAMES-ARE-IGNORED | derives_from | SR-TRANSPORT-MESSAGE |  |
 | UT-RX-SINGLE-FRAME-LOWER-AND-UPPER-PAYLOAD-SIZES | realizes | MEASURE-CAN |  |
-| UT-RX-SINGLE-FRAME-LOWER-AND-UPPER-PAYLOAD-SIZES | derives_from | SR-BOUNDARY |  |
 | UT-RX-SINGLE-FRAME-LOWER-AND-UPPER-PAYLOAD-SIZES | derives_from | SR-TRANSPORT-MESSAGE |  |
 | UT-RX-SINGLE-FRAME-LOWER-AND-UPPER-PAYLOAD-SIZES | derives_from | SR-UDS-COMMON |  |
 | UT-RX-FIRST-FRAME-LENGTHS-AND-OVERFLOW | realizes | MEASURE-CAN |  |
@@ -975,6 +1078,7 @@ Kind: `unit_test_case` · Owner: `seif`
 | UT-RX-REASSEMBLY-SEQUENCE-AND-RECOVERY | derives_from | SR-TRANSPORT-MESSAGE |  |
 | UT-RX-REASSEMBLY-SEQUENCE-AND-RECOVERY | derives_from | VO-C-TRANSPORT-MESSAGE |  |
 | UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY | realizes | MEASURE-CAN |  |
+| UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY | derives_from | SR-TRANSPORT-FLOW |  |
 | UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY | derives_from | SR-TRANSPORT-MESSAGE |  |
 | UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY | derives_from | VO-C-TRANSPORT-MESSAGE |  |
 | UT-TRANSPORT-TIMEOUT-AND-RECOVERY | realizes | MEASURE-CAN |  |
@@ -997,6 +1101,12 @@ Kind: `unit_test_case` · Owner: `seif`
 | UT-CF-LAST-PAYLOAD-BYTE | realizes | MEASURE-CAN |  |
 | UT-CF-LAST-PAYLOAD-BYTE | derives_from | SR-ROUTINE |  |
 | UT-CF-LAST-PAYLOAD-BYTE | derives_from | SR-TRANSPORT-MESSAGE |  |
+| UT-CF-NONZERO-PADDING-BLOCKS-DISPATCH | realizes | MEASURE-CAN |  |
+| UT-CF-NONZERO-PADDING-BLOCKS-DISPATCH | derives_from | SR-PLATFORM |  |
+| UT-CF-NONZERO-PADDING-BLOCKS-DISPATCH | derives_from | SR-TRANSPORT-MESSAGE |  |
+| UT-COMPLETE-PAYLOAD-SERVICE-ALLOWLIST | realizes | MEASURE-CAN |  |
+| UT-COMPLETE-PAYLOAD-SERVICE-ALLOWLIST | derives_from | SR-BOUNDARY |  |
+| UT-COMPLETE-PAYLOAD-SERVICE-ALLOWLIST | derives_from | SR-UDS-COMMON |  |
 | MEASURE-FLOW | verifies | SWU-C-PLATFORM |  |
 | MEASURE-FLOW | verifies | SWU-C-ROUTINE |  |
 | MEASURE-FLOW | verifies | SWU-C-TRANSPORT-FLOW |  |
@@ -1042,15 +1152,28 @@ Kind: `unit_test_case` · Owner: `seif`
 | UT-INJECTED-RECEIVER-BR-AR-BUDGET | derives_from | SR-TRANSPORT-TIMERS |  |
 | UT-INJECTED-SENDER-CS-AS-BUDGET | realizes | MEASURE-FLOW |  |
 | UT-INJECTED-SENDER-CS-AS-BUDGET | derives_from | SR-TRANSPORT-TIMERS |  |
+| MEASURE-INSPECTION | verifies | SWU-C-CLIENT |  |
+| MEASURE-INSPECTION | verifies | SWU-C-PLATFORM |  |
+| MEASURE-INSPECTION | verifies | SWU-C-BOUNDARY |  |
+| MEASURE-INSPECTION | verifies | VO-C-CLIENT |  |
+| MEASURE-INSPECTION | verifies | VO-C-PLATFORM |  |
+| MEASURE-INSPECTION | verifies | VO-C-BOUNDARY |  |
 
 ## Verification evidence
 
 | Evidence | Recorded result |
 |---|---|
 | semantic_evaluation | {"findings": 0, "status": "not-run"} |
+| unit_verification | {"case_results": {"pass": 66}, "details": "factory results RUN-6d381fd325fc48d1aaa0ce6817150f95 unit_verification", "environment": "host", "mutation": {"invalid": 0, "killed": 23, "not-run": 0, "score": 0.766667, "selected": 30, "survived": 7}, "snapshot_id": "127c88c1f2aaca0f2b3dfe349a34e5fcad738aa928ae5b9b95646b27dfef34d6", "static_analysis": "pass", "status": "pass"} |
 
 Measured coverage follows its actual source scope. Mapped checks and missing fixtures are not executed passes.
 
 ## Open items and decisions
 
-No new item recorded in this document; inherited holds remain governed by the runtime.
+- {"blocking": true, "description": "UVF-d8f5fab3a721b391324f3284 · Mutant < → <= at src/ejad_server.c:268:13 survived UT-COMPLETE-PAYLOAD-SERVICE-ALLOWLIST, UT-SESSION-EXPIRY-TRANSITION, UT-SESSION-REENTRY-RETAINS-MODEL-CONTEXT, UT-SESSION-START-CONFIRMATION-AND-SUPPRESSION Next: justify it, add or correct a test, or route a fix to SWE.3."}
+- {"blocking": true, "description": "UVF-a03a122c8a7d6300271dd408 · Mutant 0 → 1 at src/ejad_server.c:310:13 survived UT-SECURITY-SEED-AND-KEY Next: justify it, add or correct a test, or route a fix to SWE.3."}
+- {"blocking": true, "description": "UVF-a472dd5788e70399cd1e7944 · Mutant == → != at src/ejad_server.c:407:25 survived UT-SESSION-SERVICE-ELIGIBILITY Next: justify it, add or correct a test, or route a fix to SWE.3."}
+- {"blocking": true, "description": "UVF-37d7dbf4c32ee898e9952744 · Mutant < → <= at src/ejad_server.c:497:13 survived UT-COMPLETE-PAYLOAD-SERVICE-ALLOWLIST, UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-FC-WAIT-THEN-CTS-RELEASES-SENDER, UT-INJECTED-SENDER-CS-AS-BUDGET, UT-N-AS-CONFIRMATION-FAILURE-AND-STATE-CLEANUP, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY, UT-PLATFORM-IDS-AND-PADDING, UT-TRANSPORT-TIMEOUT-AND-RECOVERY, UT-TX-ADAPTS-CHANGED-CTS-POLICY, UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS, UT-TX-ALL-VALID-MILLISECOND-STMIN-ENCODINGS, UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK, UT-TX-FLOW-CONTROL-BLOCK-SIZE-AND-RESERVED-STMIN, UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER, UT-TX-WAIT-INVALID-FS-AND-OVERFLOW, UT-UNEXPECTED-SF-IGNORED-DURING-TRANSMIT Next: justify it, add or correct a test, or route a fix to SWE.3."}
+- {"blocking": true, "description": "UVF-0d1eb45ffa9f4d9a1acb5c39 · Mutant 0U → 1U at src/ejad_server.c:525:26 survived UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY Next: justify it, add or correct a test, or route a fix to SWE.3."}
+- {"blocking": true, "description": "UVF-f9774e2dfc4e7d4c7899c91a · Mutant 3U → 4U at src/ejad_server.c:583:33 survived UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-FC-WAIT-THEN-CTS-RELEASES-SENDER, UT-INJECTED-SENDER-CS-AS-BUDGET, UT-TX-ADAPTS-CHANGED-CTS-POLICY, UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS, UT-TX-ALL-VALID-MILLISECOND-STMIN-ENCODINGS, UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK, UT-TX-FLOW-CONTROL-BLOCK-SIZE-AND-RESERVED-STMIN, UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER, UT-TX-WAIT-INVALID-FS-AND-OVERFLOW Next: justify it, add or correct a test, or route a fix to SWE.3."}
+- {"blocking": true, "description": "UVF-3b424d0b841f7dfbcf7a590f · Mutant 0U → 1U at src/ejad_server.c:630:69 survived UT-CF-LAST-PAYLOAD-BYTE, UT-CF-NONZERO-PADDING-BLOCKS-DISPATCH, UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-FC-WAIT-THEN-CTS-RELEASES-SENDER, UT-INJECTED-RECEIVER-BR-AR-BUDGET, UT-INJECTED-SENDER-CS-AS-BUDGET, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY, UT-RX-LATER-BLOCK-RESOURCE-LOSS-SENDS-WAIT, UT-RX-LATER-BLOCK-WAIT-EXHAUSTION-NO-FOURTH, UT-RX-LATER-BLOCK-WAIT-RECOVERY-REQUIRES-CTS-CONFIRMATION, UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY, UT-RX-REASSEMBLY-SEQUENCE-AND-RECOVERY, UT-RX-REPLACE-AND-SHORT-CF, UT-SESSION-EXPIRY-TRANSITION, UT-SESSION-REENTRY-RETAINS-MODEL-CONTEXT, UT-SESSION-START-CONFIRMATION-AND-SUPPRESSION, UT-TRANSPORT-TIMEOUT-AND-RECOVERY, UT-TX-ADAPTS-CHANGED-CTS-POLICY, UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS, UT-TX-ALL-VALID-MILLISECOND-STMIN-ENCODINGS, UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK, UT-TX-FLOW-CONTROL-BLOCK-SIZE-AND-RESERVED-STMIN, UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER, UT-TX-WAIT-INVALID-FS-AND-OVERFLOW, UT-UNEXPECTED-FC-IGNORED-DURING-RECEIVE, UT-UNEXPECTED-SF-IGNORED-DURING-TRANSMIT Next: justify it, add or correct a test, or route a fix to SWE.3."}
