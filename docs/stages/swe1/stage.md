@@ -4,7 +4,7 @@ Document format: `ejad-stage-v1`
 
 ## Review identity
 
-Status: **awaiting_review**
+Status: **approved**
 
 Run: `RUN-43490d88bfb74a179c561da0b5a325f7`
 
@@ -14,7 +14,7 @@ An approval applies to the recorded revision. Working-file edits and Git commits
 
 ## Scope and inputs
 
-Current workflow status: **awaiting_review** · earlier baseline affected: **True**
+Current workflow status: **approved** · earlier baseline affected: **False**
 
 Prerequisite reviews/work: none.
 
