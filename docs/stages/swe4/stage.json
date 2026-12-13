@@ -7,6 +7,15 @@
   "runtime": {
     "author_checks": [],
     "change_summary": "0 engineering records. Exact revision and verification status are shown above.",
+    "eligibility": {
+      "prerequisites": [
+        "swe1",
+        "swe2",
+        "swe3"
+      ],
+      "stale": false,
+      "status": "blocked"
+    },
     "evidence": {
       "semantic_evaluation": {
         "findings": 0,
