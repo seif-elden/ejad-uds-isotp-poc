@@ -4,17 +4,17 @@ Document format: `ejad-stage-v1`
 
 ## Review identity
 
-Status: **awaiting_evaluation**
+Status: **awaiting_review**
 
 Run: `RUN-6d381fd325fc48d1aaa0ce6817150f95`
 
-Exact submitted revision: `bd4425e24bca87a8d07969ca3f180644b0853fc3bfaaab2723850bef8e637043`
+Exact submitted revision: `39f85ea73111db051c27d6fc9bc523f23fe5771ab7b255a4f5d1cefb18bc9430`
 
 An approval applies to the recorded revision. Working-file edits and Git commits do not establish approval.
 
 ## Scope and inputs
 
-Current workflow status: **awaiting_evaluation** · earlier baseline affected: **False**
+Current workflow status: **awaiting_review** · earlier baseline affected: **False**
 
 Prerequisite reviews/work: none.
 
@@ -1207,7 +1207,7 @@ Kind: `unit_test_case` · Owner: `seif`
 | Evidence | Recorded result |
 |---|---|
 | documentation_quality | {"advisories": [], "errors": [], "records": 75, "status": "pass"} |
-| semantic_evaluation | {"findings": 0, "status": "pending"} |
+| semantic_evaluation | {"findings": 0, "status": "completed"} |
 | unit_verification | {"case_results": {"pass": 69}, "details": "factory results RUN-6d381fd325fc48d1aaa0ce6817150f95 unit_verification", "environment": "host", "mutation": {"invalid": 0, "killed": 28, "not-run": 0, "score": 0.933333, "selected": 30, "survived": 2}, "snapshot_id": "cda44250255e60d6a61785f4e544ded92a4d30a689df1d67724fe5ea782e7206", "static_analysis": "pass", "status": "pass"} |
 
 Measured coverage follows its actual source scope. Mapped checks and missing fixtures are not executed passes.

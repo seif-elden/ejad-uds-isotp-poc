@@ -2876,7 +2876,7 @@
     "eligibility": {
       "prerequisites": [],
       "stale": false,
-      "status": "awaiting_evaluation"
+      "status": "awaiting_review"
     },
     "evidence": {
       "documentation_quality": {
@@ -2887,7 +2887,7 @@
       },
       "semantic_evaluation": {
         "findings": 0,
-        "status": "pending"
+        "status": "completed"
       },
       "unit_verification": {
         "case_results": {
@@ -2910,9 +2910,9 @@
     },
     "open_items": [],
     "proposal_digest": "ee7f63b7a0f67ef75b1dcac2a05e9789693989d7507833158d61ada8c512b5df",
-    "revision": "bd4425e24bca87a8d07969ca3f180644b0853fc3bfaaab2723850bef8e637043",
+    "revision": "39f85ea73111db051c27d6fc9bc523f23fe5771ab7b255a4f5d1cefb18bc9430",
     "run": "RUN-6d381fd325fc48d1aaa0ce6817150f95",
-    "status": "awaiting_evaluation",
+    "status": "awaiting_review",
     "upstream_runs": {
       "analyze-safety": "RUN-b44718a7cc364e1e8b2a4e7e82405702",
       "extract-reqs": "RUN-212515d17acd4990a27bf10b67033e81",
