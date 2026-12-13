@@ -5260,54 +5260,27 @@
     "author_checks": [],
     "change_summary": "54 engineering records. Exact revision and verification status are shown above.",
     "eligibility": {
-      "prerequisites": [
-        "swe1"
-      ],
+      "prerequisites": [],
       "stale": true,
-      "status": "blocked"
+      "status": "drafting"
     },
     "evidence": {
       "semantic_evaluation": {
         "findings": 0,
-        "status": "completed"
+        "status": "not-run"
       }
     },
-    "open_items": [
-      {
-        "blocking": false,
-        "description": "Raw-CAN boundary is proposed; vcan provisioning is unauthorized and bench evidence remains pending.",
-        "id": "GAP-22eab8f1d2d6b08d12c4",
-        "target": "IF-CAN-BENCH"
-      },
-      {
-        "blocking": false,
-        "description": "Capture-clock mapping and uncertainty are external evidence inputs; timing/target evidence remains pending.",
-        "id": "GAP-cec908197bb20d94a787",
-        "target": "IF-CAN-TIME-EVIDENCE"
-      },
-      {
-        "blocking": false,
-        "description": "The independent Python acceptance peer is a separate external test tool; execution evidence remains pending.",
-        "id": "GAP-9e29c1104032284d630a",
-        "target": "IF-TEST-PEER"
-      },
-      {
-        "blocking": false,
-        "description": "The complete-payload boundary is captured in product interfaces; interface acceptance evidence remains pending.",
-        "id": "GAP-d2ba385d4d11662c690e",
-        "target": "IF-TRANSPORT-UDS"
-      }
-    ],
+    "open_items": [],
     "proposal_digest": "90c9438a7ae774076fd3cba480fc330674d31d651de538a058276ebe07f99a79",
-    "revision": "42ec3ba5fc483ea18c667fca4bff7b97f7fd0ad201922ea84b292d24bae4fa57",
-    "run": "RUN-bf25d01ba11a4dbe8654ceb3da971a03",
-    "status": "approved",
+    "revision": null,
+    "run": "RUN-b6f175d8f9554541809a7320229e1180",
+    "status": "drafting",
     "upstream_runs": {
       "analyze-safety": "RUN-b44718a7cc364e1e8b2a4e7e82405702",
       "extract-reqs": "RUN-212515d17acd4990a27bf10b67033e81",
       "prepare-safety-concept": "RUN-11703cc3fc6a412296d1d1e51003fdd9",
       "scout-project": "RUN-396598188ad34c37add847f9e9cf7b96",
-      "swe1": "RUN-8ed00bf4e3474b0ab593e86b30bb72e1"
+      "swe1": "RUN-43490d88bfb74a179c561da0b5a325f7"
     },
     "working_files": {}
   },

@@ -4,19 +4,19 @@ Document format: `ejad-stage-v1`
 
 ## Review identity
 
-Status: **approved**
+Status: **drafting**
 
-Run: `RUN-bf25d01ba11a4dbe8654ceb3da971a03`
+Run: `RUN-b6f175d8f9554541809a7320229e1180`
 
-Exact submitted revision: `42ec3ba5fc483ea18c667fca4bff7b97f7fd0ad201922ea84b292d24bae4fa57`
+Exact submitted revision: `None`
 
 An approval applies to the recorded revision. Working-file edits and Git commits do not establish approval.
 
 ## Scope and inputs
 
-Current workflow status: **blocked** · earlier baseline affected: **True**
+Current workflow status: **drafting** · earlier baseline affected: **True**
 
-Prerequisite reviews/work: swe1.
+Prerequisite reviews/work: none.
 
 | Upstream stage | Approved run |
 |---|---|
@@ -24,7 +24,7 @@ Prerequisite reviews/work: swe1.
 | extract-reqs | RUN-212515d17acd4990a27bf10b67033e81 |
 | prepare-safety-concept | RUN-11703cc3fc6a412296d1d1e51003fdd9 |
 | scout-project | RUN-396598188ad34c37add847f9e9cf7b96 |
-| swe1 | RUN-8ed00bf4e3474b0ab593e86b30bb72e1 |
+| swe1 | RUN-43490d88bfb74a179c561da0b5a325f7 |
 
 ## Changes
 
@@ -1216,14 +1216,10 @@ Kind: `interface` · Owner: `seif`
 
 | Evidence | Recorded result |
 |---|---|
-| semantic_evaluation | {"findings": 0, "status": "completed"} |
+| semantic_evaluation | {"findings": 0, "status": "not-run"} |
 
 Measured coverage follows its actual source scope. Mapped checks and missing fixtures are not executed passes.
 
 ## Open items and decisions
 
 - {"description": "Architecture is a proposal for review. vcan0 provisioning, target timing evidence, actual acceptance results and all fixture execution remain pending. Numeric allocations are made only where approved profile bounds exist; other resource bounds remain unallocated pending evidence. Existing context, qualified-role, standards, bench and acceptance holds remain open. Physical protection responsibilities remain external.", "severity": "note"}
-- {"blocking": false, "description": "Raw-CAN boundary is proposed; vcan provisioning is unauthorized and bench evidence remains pending.", "id": "GAP-22eab8f1d2d6b08d12c4", "target": "IF-CAN-BENCH"}
-- {"blocking": false, "description": "Capture-clock mapping and uncertainty are external evidence inputs; timing/target evidence remains pending.", "id": "GAP-cec908197bb20d94a787", "target": "IF-CAN-TIME-EVIDENCE"}
-- {"blocking": false, "description": "The independent Python acceptance peer is a separate external test tool; execution evidence remains pending.", "id": "GAP-9e29c1104032284d630a", "target": "IF-TEST-PEER"}
-- {"blocking": false, "description": "The complete-payload boundary is captured in product interfaces; interface acceptance evidence remains pending.", "id": "GAP-d2ba385d4d11662c690e", "target": "IF-TRANSPORT-UDS"}
