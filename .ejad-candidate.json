@@ -4,7 +4,7 @@
       "candidate_sha256": "ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c",
       "revision": "b8bc349ba68519cc24b5e50646bb380e65932f21baee6d1ccb118dfbe37254bb",
       "run": "RUN-9a46f1af60d6479bb0b33ac6246500ae",
-      "status": "awaiting_review"
+      "status": "approved"
     },
     "swe4": {
       "candidate_sha256": "6911b78600d80fcd9debc0faaf454cc72836f7cdbe760204bb97b1832e55e1a2",
