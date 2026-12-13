@@ -4,17 +4,17 @@ Document format: `ejad-stage-v1`
 
 ## Review identity
 
-Status: **drafting**
+Status: **awaiting_evaluation**
 
 Run: `RUN-b6f175d8f9554541809a7320229e1180`
 
-Exact submitted revision: `None`
+Exact submitted revision: `352f18b2c186c8bb0211562c0e5bf240e5052fa1b196229049ffa6bce6a71bd0`
 
 An approval applies to the recorded revision. Working-file edits and Git commits do not establish approval.
 
 ## Scope and inputs
 
-Current workflow status: **drafting** · earlier baseline affected: **True**
+Current workflow status: **awaiting_evaluation** · earlier baseline affected: **True**
 
 Prerequisite reviews/work: none.
 
@@ -44,13 +44,13 @@ Kind: `behavior` · Owner: `seif`
 
 ### B-CLIENT · Independent Python Acceptance Peer scenario
 
-Main path and separately bound approved check alternatives for this proposed single-threaded half-duplex architecture.
+SWE.4 checks the C build boundary only. SWE.6 retains the ten external Python acceptance cases under SR-CLIENT, pending separate execution and review by seif.
 
 Kind: `behavior` · Owner: `seif`
 
 - **acceptance conditions:** ["ACC-UDS-POSITIVE", "ACC-UDS-NEGATIVE", "ACC-SESSION", "ACC-SECURITY-KEY", "ACC-SECURITY-DELAY", "ACC-ISOTP-MULTIFRAME", "ACC-ISOTP-FC", "ACC-ISOTP-SEQUENCE", "ACC-ISOTP-MALFORMED", "ACC-ISOTP-TIMEOUT"]
-- **failure behavior:** Take the linked approved check outcome; suppress invalid positive response, abort partial transport, clear or retain state only as specified by approved requirements. The selected one-path half-duplex profile has no concurrent transfers. Preserve N_Result priority only for genuinely simultaneous outcomes detected in the same reachable state; no pairwise stimulus is added for mutually exclusive states.
-- **trigger:** A complete validated UDS request, fixture observation, or transport event enters the applicable serialized scenario.
+- **failure behavior:** A linked Python implementation fails the C boundary check. For SWE.6 compare each observation with the reviewed case including expected negative or timeout behavior. Record mismatches and peer errors separately. Missing evidence remains pending.
+- **trigger:** Inspect the frozen C build for SWE.4 or initiate an authorized external Python case for SWE.6.
 
 ### B-CLOCK · Synthetic Observation Source scenario
 
@@ -641,7 +641,7 @@ Kind: `interface` · Owner: `seif`
 | B-BOUNDARY | LABELED_OUTPUT | Active state in Boundary Policy And Synthetic-Only Safeguards scenario | synthetic diagnostic result produced if always marked as synthetic; never an achieved physical state | source/result invalidated or unavailable → UNAVAILABLE if do not retain an apparently current result |
 | B-BOUNDARY | SYNTHETIC_ONLY | Initial state in Boundary Policy And Synthetic-Only Safeguards scenario | Initial entry | synthetic diagnostic result produced → LABELED_OUTPUT if always marked as synthetic; never an achieved physical state |
 | B-BOUNDARY | UNAVAILABLE | Terminal state in Boundary Policy And Synthetic-Only Safeguards scenario | source/result invalidated or unavailable if do not retain an apparently current result | Terminal exit |
-| B-CLIENT | Not stateful | This scenario is request scoped and has no additional persistent lifecycle beyond state explicitly owned by the linked session/security/routine component. | — | — |
+| B-CLIENT | Not stateful | The external peer owns the test session and evidence. C build inspection is static and creates no runtime state. | — | — |
 | B-CLOCK | Not stateful | This scenario is request scoped and has no additional persistent lifecycle beyond state explicitly owned by the linked session/security/routine component. | — | — |
 | B-DID | Not stateful | This scenario is request scoped and has no additional persistent lifecycle beyond state explicitly owned by the linked session/security/routine component. | — | — |
 | B-PLATFORM | Not stateful | This scenario is request scoped and has no additional persistent lifecycle beyond state explicitly owned by the linked session/security/routine component. | — | — |
@@ -779,8 +779,8 @@ Kind: `interface` · Owner: `seif`
 | B-CLIENT | step 1 | C-CLIENT | Initiate approved request and bind it to candidate, executable, configuration, fixture and case identities. | IF-TEST-PEER |
 | B-CLIENT | step 2 | IF-TEST-PEER | Deliver raw request frames to the configured product CAN adapter. | C-PLATFORM |
 | B-CLIENT | step 3 | C-PLATFORM | Capture returned raw frames and observed times; compare response and report uncertainty for engineer review. | C-CLIENT |
-| B-CLIENT | branch 1: Run the approved separate Python peer after review/bench setup against frozen candidate and fixtures. | C-CLIENT | Check SR-CLIENT-CHK-SYS-PROJECT-CLIENT: All ten ACC cases compare exact reviewed raw-byte/state/timing expectations; report candidate/test identities and uncertainty. No result is PASS until actual engineer-supplied evidence is reviewed. | C-CLIENT |
-| B-CLIENT | branch 2: Build/link the frozen C11 candidate and inspect declared source/link inputs plus the C-side external-peer declaration. | C-CLIENT | Check SR-CLIENT-CHK-SYS-PROJECT-C-BOUNDARY: C build contains the C declaration boundary and no Python peer implementation in compile/link inputs; this does not execute or pass any ACC case. | C-CLIENT |
+| B-CLIENT | step 4 | C-CLIENT | For each of ten SWE.6 ACC cases retain raw bytes, state, timing and uncertainty with candidate, configuration, fixture and tool identities. Await separate review by seif. | C-CLIENT |
+| B-CLIENT | branch 1: Build/link the frozen C11 candidate and inspect declared source/link inputs plus the C-side external-peer declaration. | C-PLATFORM | Inspect C candidate inputs and declaration. The peer must be external and no Python peer implementation may be compiled or linked. This gives no ACC result. | C-PLATFORM |
 | B-CLOCK | step 1 | C-UDS-COMMON | Dispatch complete validated request to this requirement service. | C-CLOCK |
 | B-CLOCK | step 2 | C-CLOCK | Return only the approved response/outcome or explicit failure result. | C-UDS-COMMON |
 | B-CLOCK | branch 1: Exercise age=0, 200, 201 ms, negative/future time, missing/invalid/out-of-range observations, and unavailable health. | C-CLOCK | Check SR-CLOCK-CHK-ALLOC-FALSE-COOLING-EVIDENCE: At 0/200 ms only a later approved health contract could set freshness confirmed; with current missing health bit3=0, bit2=0, age=0xFFFF and not-confirmed result. At >200, negative, future, missing | C-CLOCK |
@@ -1216,10 +1216,15 @@ Kind: `interface` · Owner: `seif`
 
 | Evidence | Recorded result |
 |---|---|
-| semantic_evaluation | {"findings": 0, "status": "not-run"} |
+| documentation_quality | {"advisories": [], "errors": [], "records": 54, "status": "pass"} |
+| semantic_evaluation | {"findings": 0, "status": "pending"} |
 
 Measured coverage follows its actual source scope. Mapped checks and missing fixtures are not executed passes.
 
 ## Open items and decisions
 
 - {"description": "Architecture is a proposal for review. vcan0 provisioning, target timing evidence, actual acceptance results and all fixture execution remain pending. Numeric allocations are made only where approved profile bounds exist; other resource bounds remain unallocated pending evidence. Existing context, qualified-role, standards, bench and acceptance holds remain open. Physical protection responsibilities remain external.", "severity": "note"}
+- {"blocking": false, "description": "Raw-CAN boundary is proposed; vcan provisioning is unauthorized and bench evidence remains pending.", "id": "GAP-22eab8f1d2d6b08d12c4", "target": "IF-CAN-BENCH"}
+- {"blocking": false, "description": "Capture-clock mapping and uncertainty are external evidence inputs; timing/target evidence remains pending.", "id": "GAP-cec908197bb20d94a787", "target": "IF-CAN-TIME-EVIDENCE"}
+- {"blocking": false, "description": "The independent Python acceptance peer is a separate external test tool; execution evidence remains pending.", "id": "GAP-9e29c1104032284d630a", "target": "IF-TEST-PEER"}
+- {"blocking": false, "description": "The complete-payload boundary is captured in product interfaces; interface acceptance evidence remains pending.", "id": "GAP-d2ba385d4d11662c690e", "target": "IF-TRANSPORT-UDS"}
