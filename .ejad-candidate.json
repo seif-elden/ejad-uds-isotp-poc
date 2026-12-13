@@ -10,7 +10,7 @@
       "candidate_sha256": "ca5ec28714916b8cf93eba4e1a5d95a8bf139ba9d471be5998efdcb76805550c",
       "revision": "39f85ea73111db051c27d6fc9bc523f23fe5771ab7b255a4f5d1cefb18bc9430",
       "run": "RUN-6d381fd325fc48d1aaa0ce6817150f95",
-      "status": "awaiting_review"
+      "status": "changes_requested"
     }
   },
   "note": "Git checkpoints preserve work. Only the recorded exact engineering review establishes approval."
