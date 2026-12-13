@@ -4,17 +4,17 @@ Document format: `ejad-stage-v1`
 
 ## Review identity
 
-Status: **awaiting_evaluation**
+Status: **awaiting_review**
 
 Run: `RUN-b6f175d8f9554541809a7320229e1180`
 
-Exact submitted revision: `352f18b2c186c8bb0211562c0e5bf240e5052fa1b196229049ffa6bce6a71bd0`
+Exact submitted revision: `d96942d23dd9c7bbde40a507a08d294097c9a234fad614a8ee7511382629f151`
 
 An approval applies to the recorded revision. Working-file edits and Git commits do not establish approval.
 
 ## Scope and inputs
 
-Current workflow status: **awaiting_evaluation** · earlier baseline affected: **True**
+Current workflow status: **awaiting_review** · earlier baseline affected: **True**
 
 Prerequisite reviews/work: none.
 
@@ -1217,7 +1217,7 @@ Kind: `interface` · Owner: `seif`
 | Evidence | Recorded result |
 |---|---|
 | documentation_quality | {"advisories": [], "errors": [], "records": 54, "status": "pass"} |
-| semantic_evaluation | {"findings": 0, "status": "pending"} |
+| semantic_evaluation | {"findings": 0, "status": "completed"} |
 
 Measured coverage follows its actual source scope. Mapped checks and missing fixtures are not executed passes.
 
