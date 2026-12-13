@@ -14,6 +14,10 @@ An approval applies to the recorded revision. Working-file edits and Git commits
 
 ## Scope and inputs
 
+Current workflow status: **blocked** · earlier baseline affected: **True**
+
+Prerequisite reviews/work: swe1.
+
 | Upstream stage | Approved run |
 |---|---|
 | analyze-safety | RUN-b44718a7cc364e1e8b2a4e7e82405702 |
