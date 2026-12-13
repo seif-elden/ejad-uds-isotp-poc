@@ -8,15 +8,15 @@ Status: **drafting**
 
 Run: `RUN-3345052b470b4c61b5e24e7ccf3d55e0`
 
-Exact submitted revision: `514342e2c9371e7ca88d429528b9e2ff02ab15d751d410f554d064ea540f28fc`
+Exact submitted revision: `b8dfc558725fc4980535cefa5f057855163a2ba2882cbc397991bf09d229586e`
 
 An approval applies to the recorded revision. Working-file edits and Git commits do not establish approval.
 
 ## Scope and inputs
 
-Current workflow status: **drafting** · earlier baseline affected: **False**
+Current workflow status: **blocked** · earlier baseline affected: **False**
 
-Prerequisite reviews/work: none.
+Prerequisite reviews/work: swe3.
 
 | Upstream stage | Approved run |
 |---|---|
@@ -31,7 +31,7 @@ Prerequisite reviews/work: none.
 
 ## Changes
 
-60 engineering records. Exact revision and verification status are shown above.
+64 engineering records. Exact revision and verification status are shown above.
 
 ## Engineering records
 
@@ -112,6 +112,18 @@ Kind: `unit_test_case` · Owner: `seif`
 - **inputs:** Inspect all operations and side effects including malformed, error, and demo-unlocked paths. Review normal/error protocol flows after demonstration security succeeds. Review release/evidence ledger with acceptance and safety result statuses. Inspect all proposed records/outputs and their evidence labels. Review exact service/DID/routine/session/security/timer profile against references. Exercise start accepted/pending, result availability, stop and invalidation paths; try to infer safe access. Invoke routine in each protocol/security/error branch and inspect effects.
 - **test function:** test_boundary_is_synthetic_only
 
+### UT-CF-LAST-PAYLOAD-BYTE · Cf last payload byte
+
+Cf last payload byte. Use physical CAN frames and inspect exact PCI, addressing, padding, sequence and errors. No partial dispatch or functional-addressing claim.
+
+Kind: `unit_test_case` · Owner: `seif`
+
+- **covers:** ["SR-ROUTINE-CHK-RC-START-WINDOW", "SR-ROUTINE-CHK-RC-SUM-START-RESPONSE", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-MESSAGE"]
+- **expected:** Start modeled routine after full request reception and by completion of first response indicating started/in-progress; no numeric deadline is claimed. Return exactly four bytes '71 01 02 01'; no routineStatusRecord or other bytes follow. Only complete, error-free payload bytes reach UDS; failed/partial transfers produce the contracted result and no UDS request.
+- **file:** test_ejad_units.c
+- **inputs:** Start RID 0201/0202 and observe request reception completion and first response. Start RID 0201 with operand bytes 00 02 00 03. Exercise valid SF and segmented transfers and inject a mid-transfer failure.
+- **test function:** test_cf_last_payload_byte
+
 ### UT-DID-COUNT-AND-RESPONSE-SIZE-BOUNDARIES · Did count and response size boundaries
 
 Did count and response size boundaries. Inspect the RH-01 hypothetical AB-01 scope, current review ledger and synthetic-only data paths alongside the vectors. No physical effects, real safety classification or acceptance claim. Check original sample identity, byte order and unavailable freshness.
@@ -136,6 +148,18 @@ Kind: `unit_test_case` · Owner: `seif`
 - **inputs:** Send SID 22 with no DID and with an odd DID-byte count. Request supported F190 plus one unsupported DID. Request only DIDs unavailable in the active session. Send valid one-DID and multi-DID ReadDataByIdentifier requests. Request F190 twice in one request. Read each supported DID and inspect raw response. Read F190 in default and extended sessions.
 - **test function:** test_did_grammar_order_and_mixed_support
 
+### UT-F190-EXACT-CAPACITY · F190 exact capacity
+
+F190 exact capacity. Inspect the RH-01 hypothetical AB-01 scope, current review ledger and synthetic-only data paths alongside the vectors. No physical effects, real safety classification or acceptance claim. Check original sample identity, byte order and unavailable freshness.
+
+Kind: `unit_test_case` · Owner: `seif`
+
+- **covers:** ["SR-DID-CHK-RDBI-VALID-REQUEST", "SR-DID-CHK-SYS-RDBI-RESPONSE"]
+- **expected:** Decode one or more big-endian two-byte DIDs after SID 22 in request order; do not interpret a subfunction byte. Response begins 0x62 and repeats DID echo plus exact record bytes/length; no generic length byte is added.
+- **file:** test_ejad_units.c
+- **inputs:** Send valid one-DID and multi-DID ReadDataByIdentifier requests. Read each supported DID and inspect raw response.
+- **test function:** test_f190_exact_capacity
+
 ### UT-F1A0-ABSENT-EXACT-VECTOR · F1a0 absent exact vector
 
 F1a0 absent exact vector. Inspect the RH-01 hypothetical AB-01 scope, current review ledger and synthetic-only data paths alongside the vectors. No physical effects, real safety classification or acceptance claim. Check original sample identity, byte order and unavailable freshness.
@@ -154,10 +178,10 @@ F1a0 clock unavailable age boundaries. Inspect the RH-01 hypothetical AB-01 scop
 
 Kind: `unit_test_case` · Owner: `seif`
 
-- **covers:** ["ALLOC-FALSE-COOLING-EVIDENCE", "SR-BOUNDARY-CHK-ALLOC-FALSE-COOLING-EVIDENCE", "SR-BOUNDARY-CHK-FSR-FALSE-COOLING-EVIDENCE", "SR-CLOCK-CHK-ALLOC-FALSE-COOLING-EVIDENCE", "SR-CLOCK-CHK-FSR-FALSE-COOLING-EVIDENCE", "SR-DID-CHK-ALLOC-FALSE-ACCESS-EVIDENCE", "VO-C-CLOCK"]
-- **expected:** Synthetic values are distinguishable; unavailable/untrusted input cannot yield a confirmed-normal status. No confirmed-normal synthetic status is possible for absent/invalid/out-of-range/future/stale/clock-health-unavailable observations. At 0/200 ms only a later approved health contract could set freshness confirmed; with current missing health bit3=0, bit2=0, age=0xFFFF and not-confirmed result. At >200, negative, future, missing, invalid or out-of-range, not-confirmed. No synthetic observation is declared fresh/confirmed-normal; no same-clock agreement or transport event upgrades its validity. Record never asserts physical stop/access/thermal safety; no retained record survives invalidated context as current evidence.
+- **covers:** ["ALLOC-FALSE-COOLING-EVIDENCE", "SR-BOUNDARY-CHK-ALLOC-FALSE-COOLING-EVIDENCE", "SR-BOUNDARY-CHK-FSR-FALSE-COOLING-EVIDENCE", "SR-CLOCK-CHK-ALLOC-FALSE-COOLING-EVIDENCE", "SR-CLOCK-CHK-FSR-FALSE-COOLING-EVIDENCE", "VO-C-CLOCK"]
+- **expected:** Synthetic values are distinguishable; unavailable/untrusted input cannot yield a confirmed-normal status. No confirmed-normal synthetic status is possible for absent/invalid/out-of-range/future/stale/clock-health-unavailable observations. At 0/200 ms only a later approved health contract could set freshness confirmed; with current missing health bit3=0, bit2=0, age=0xFFFF and not-confirmed result. At >200, negative, future, missing, invalid or out-of-range, not-confirmed. No synthetic observation is declared fresh/confirmed-normal; no same-clock agreement or transport event upgrades its validity.
 - **file:** test_ejad_units.c
-- **inputs:** Inspect valid/missing/stale/source-quality status report and its user-facing labels. Review F1A0 status under invalid/unavailable-clock outcomes. Exercise age=0, 200, 201 ms, negative/future time, missing/invalid/out-of-range observations, and unavailable health. Request synthetic status when sensor fields appear plausible but clock health is absent or untrusted. Read synthetic state around routine acceptance/completion and result invalidation.
+- **inputs:** Inspect valid/missing/stale/source-quality status report and its user-facing labels. Review F1A0 status under invalid/unavailable-clock outcomes. Exercise age=0, 200, 201 ms, negative/future time, missing/invalid/out-of-range observations, and unavailable health. Request synthetic status when sensor fields appear plausible but clock health is absent or untrusted.
 - **test function:** test_f1a0_clock_unavailable_age_boundaries
 
 ### UT-F1A0-PRESENT-INVALID-VECTORS · F1a0 present invalid vectors
@@ -328,6 +352,18 @@ Kind: `unit_test_case` · Owner: `seif`
 - **inputs:** Observe the configured bench link and CAN frame IDs. Exchange a request and response on the configured normal-addressed path. Transfer each supported message across all constituent frames. Exercise FF lengths 8, 4095, 4096, and the 2016 escape form above 4095.
 - **test function:** test_platform_ids_and_padding
 
+### UT-RESERVED-PCI · Reserved pci
+
+Reserved pci. Use physical CAN frames and inspect exact PCI, addressing, padding, sequence and errors. No partial dispatch or functional-addressing claim.
+
+Kind: `unit_test_case` · Owner: `seif`
+
+- **covers:** ["SR-TRANSPORT-MESSAGE-CHK-SYS-TP-PCI"]
+- **expected:** SF/FF/CF/FC are distinguished by PCI type; reserved types are ignored as unknown PDUs; DLC is not treated as UDS length.
+- **file:** test_ejad_units.c
+- **inputs:** Inject all PCI high-nibble values and compare payload length against DLC.
+- **test function:** test_reserved_pci
+
 ### UT-RESTART-DELAY-DIAGNOSTICS · Restart delay diagnostics
 
 Restart delay diagnostics. Compare response bytes and state with the active service, session and permission matrix. Confirm NRC precedence and retained result isolation. Review conditional checks separately where no operating condition or subfunction-only restriction exists.
@@ -358,10 +394,10 @@ Routine 0202 valid feedback and context invalidation. Compare response bytes and
 
 Kind: `unit_test_case` · Owner: `seif`
 
-- **covers:** ["ALLOC-FALSE-ACCESS-EVIDENCE", "SR-BOUNDARY-CHK-ALLOC-FALSE-ACCESS-EVIDENCE", "SR-BOUNDARY-CHK-FSR-FALSE-ACCESS-EVIDENCE", "SR-ROUTINE-CHK-ALLOC-FALSE-ACCESS-EVIDENCE", "SR-ROUTINE-CHK-ALLOC-MODEL-REAL-CONFUSION", "VO-C-ROUTINE-RESULTS"]
-- **expected:** No physical service access or safe-state conclusion is encoded; stale/invalid context cannot leave an apparently current result. Synthetic state is not an access permit or actual thermal/isolation confirmation; old result is invalidated when relevant context changes. Acceptance, modeled action and observed model state remain distinct; no routine result authorizes physical access or confirms isolation/temperature safety. Only approved memory/synthetic-state effects occur; no hardware, actuator, flash or reset side effect, including after demo unlock.
+- **covers:** ["ALLOC-FALSE-ACCESS-EVIDENCE", "SR-BOUNDARY-CHK-ALLOC-FALSE-ACCESS-EVIDENCE", "SR-BOUNDARY-CHK-FSR-FALSE-ACCESS-EVIDENCE", "SR-DID-CHK-ALLOC-FALSE-ACCESS-EVIDENCE", "SR-ROUTINE-CHK-ALLOC-FALSE-ACCESS-EVIDENCE", "SR-ROUTINE-CHK-ALLOC-MODEL-REAL-CONFUSION", "VO-C-ROUTINE-RESULTS"]
+- **expected:** No physical service access or safe-state conclusion is encoded; stale/invalid context cannot leave an apparently current result. Synthetic state is not an access permit or actual thermal/isolation confirmation; old result is invalidated when relevant context changes. Record never asserts physical stop/access/thermal safety; no retained record survives invalidated context as current evidence. Acceptance, modeled action and observed model state remain distinct; no routine result authorizes physical access or confirms isolation/temperature safety. Only approved memory/synthetic-state effects occur; no hardware, actuator, flash or reset side effect, including after demo unlock.
 - **file:** test_ejad_units.c
-- **inputs:** Inspect routine/status wording and retained-result lifecycle. Review status and routine result for external achieved-state meaning. Exercise start accepted/pending, result availability, stop and invalidation paths; try to infer safe access. Invoke routine in each protocol/security/error branch and inspect effects.
+- **inputs:** Inspect routine/status wording and retained-result lifecycle. Review status and routine result for external achieved-state meaning. Read synthetic state around routine acceptance/completion and result invalidation. Exercise start accepted/pending, result availability, stop and invalidation paths; try to infer safe access. Invoke routine in each protocol/security/error branch and inspect effects.
 - **test function:** test_routine_0202_valid_feedback_and_context_invalidation
 
 ### UT-ROUTINE-PERMISSIONS · Routine permissions
@@ -430,10 +466,10 @@ Rx later block resource loss sends wait. Separate received WAIT from receiver WA
 
 Kind: `unit_test_case` · Owner: `seif`
 
-- **covers:** ["SR-TRANSPORT-FLOW-CHK-FC-RECEIVER-CTS", "SR-TRANSPORT-FLOW-CHK-SYS-TP-NWFTMAX"]
-- **expected:** Send CTS after each acceptable FF and at the required nonzero-BS block boundary, using the selected receive BS=8/STmin=5 ms. No more than three WAIT FCs are sent consecutively; N_WFTmax governs transmitted WAIT count.
+- **covers:** ["SR-TRANSPORT-FLOW-CHK-SYS-TP-NWFTMAX"]
+- **expected:** No more than three WAIT FCs are sent consecutively; N_WFTmax governs transmitted WAIT count.
 - **file:** test_ejad_units.c
-- **inputs:** Receive segmented UDS requests requiring initial and nonzero-BS continuation CTS. Cause receiver resource delay during segmented reception.
+- **inputs:** Cause receiver resource delay during segmented reception.
 - **test function:** test_rx_later_block_resource_loss_sends_wait
 
 ### UT-RX-LATER-BLOCK-WAIT-EXHAUSTION-NO-FOURTH · Rx later block wait exhaustion no fourth
@@ -454,10 +490,10 @@ Rx later block wait recovery requires cts confirmation. Separate received WAIT f
 
 Kind: `unit_test_case` · Owner: `seif`
 
-- **covers:** ["SR-TRANSPORT-FLOW-CHK-SYS-TP-NWFTMAX", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-CF"]
-- **expected:** No more than three WAIT FCs are sent consecutively; N_WFTmax governs transmitted WAIT count. First CF uses SN=1; SN increments modulo 16 without reset at FC; final padding is excluded and only declared bytes are delivered.
+- **covers:** ["SR-TRANSPORT-FLOW-CHK-SYS-TP-NWFTMAX"]
+- **expected:** No more than three WAIT FCs are sent consecutively; N_WFTmax governs transmitted WAIT count.
 - **file:** test_ejad_units.c
-- **inputs:** Cause receiver resource delay during segmented reception. Reassemble payload across CF SN 15→0 and a block boundary.
+- **inputs:** Cause receiver resource delay during segmented reception.
 - **test function:** test_rx_later_block_wait_recovery_requires_cts_confirmation
 
 ### UT-RX-MALFORMED-SINGLE-FRAMES-ARE-IGNORED · Rx malformed single frames are ignored
@@ -550,11 +586,23 @@ Session expiry transition. Compare response bytes and state with the active serv
 
 Kind: `unit_test_case` · Owner: `seif`
 
-- **covers:** ["SR-SESSION-CHK-DSC-EXTENDED-EXPIRY", "SR-SESSION-CHK-DSC-SAME-SESSION", "SR-SESSION-CHK-DSC-TRANSITION-REENTER"]
-- **expected:** Return to defaultSession and clear/relock the profile state required on that transition. Follow positive-response and session reinitialization semantics for that session. Apply same-session reinitialization: stop configured events (none selected), relock security and reset dependent state while preserving supported destination functions.
+- **covers:** ["SR-SESSION-CHK-DSC-EXTENDED-EXPIRY"]
+- **expected:** Return to defaultSession and clear/relock the profile state required on that transition.
 - **file:** test_ejad_units.c
-- **inputs:** Enter extended session then allow 5000 ms proposed inactivity interval to expire without requests. Request the already active session. Request extended session while already in extended session.
+- **inputs:** Enter extended session then allow 5000 ms proposed inactivity interval to expire without requests.
 - **test function:** test_session_expiry_transition
+
+### UT-SESSION-REENTRY-RETAINS-MODEL-CONTEXT · Session reentry retains model context
+
+Session reentry retains model context. Compare response bytes and state with the active service, session and permission matrix. Confirm NRC precedence and retained result isolation. Review conditional checks separately where no operating condition or subfunction-only restriction exists.
+
+Kind: `unit_test_case` · Owner: `seif`
+
+- **covers:** ["SR-SESSION-CHK-DSC-SAME-SESSION", "SR-SESSION-CHK-DSC-TRANSITION-REENTER"]
+- **expected:** Follow positive-response and session reinitialization semantics for that session. Apply same-session reinitialization: stop configured events (none selected), relock security and reset dependent state while preserving supported destination functions.
+- **file:** test_ejad_units.c
+- **inputs:** Request the already active session. Request extended session while already in extended session.
+- **test function:** test_session_reentry_retains_model_context
 
 ### UT-SESSION-REJECTED-REQUESTS · Session rejected requests
 
@@ -670,10 +718,10 @@ Tx block size eight finishes short final block. Separate received WAIT from rece
 
 Kind: `unit_test_case` · Owner: `seif`
 
-- **covers:** ["SR-TRANSPORT-FLOW-CHK-FC-SENDER-CTS", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-CF"]
-- **expected:** Obey each received CTS: BS=0 sends all remaining CFs; BS=1–255 waits at the block boundary; final block may be shorter. First CF uses SN=1; SN increments modulo 16 without reset at FC; final padding is excluded and only declared bytes are delivered.
+- **covers:** ["SR-TRANSPORT-FLOW-CHK-FC-SENDER-CTS"]
+- **expected:** Obey each received CTS: BS=0 sends all remaining CFs; BS=1–255 waits at the block boundary; final block may be shorter.
 - **file:** test_ejad_units.c
-- **inputs:** Transmit a segmented UDS response after peer CTS values BS=0, 1, 8 and a short final block. Reassemble payload across CF SN 15→0 and a block boundary.
+- **inputs:** Transmit a segmented UDS response after peer CTS values BS=0, 1, 8 and a short final block.
 - **test function:** test_tx_block_size_eight_finishes_short_final_block
 
 ### UT-TX-FLOW-CONTROL-BLOCK-SIZE-AND-RESERVED-STMIN · Tx flow control block size and reserved stmin
@@ -694,10 +742,10 @@ Tx timer restarts for long valid transfer. Separate received WAIT from receiver 
 
 Kind: `unit_test_case` · Owner: `seif`
 
-- **covers:** ["SR-TRANSPORT-FLOW-CHK-FC-SENDER-CTS", "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-CF", "VO-C-TRANSPORT-TIMERS"]
-- **expected:** Obey each received CTS: BS=0 sends all remaining CFs; BS=1–255 waits at the block boundary; final block may be shorter. First CF uses SN=1; SN increments modulo 16 without reset at FC; final padding is excluded and only declared bytes are delivered.
+- **covers:** ["SR-TRANSPORT-FLOW-CHK-FC-SENDER-CTS", "VO-C-TRANSPORT-TIMERS"]
+- **expected:** Obey each received CTS: BS=0 sends all remaining CFs; BS=1–255 waits at the block boundary; final block may be shorter.
 - **file:** test_ejad_units.c
-- **inputs:** Transmit a segmented UDS response after peer CTS values BS=0, 1, 8 and a short final block. Reassemble payload across CF SN 15→0 and a block boundary.
+- **inputs:** Transmit a segmented UDS response after peer CTS values BS=0, 1, 8 and a short final block.
 - **test function:** test_tx_timer_restarts_for_long_valid_transfer
 
 ### UT-TX-WAIT-INVALID-FS-AND-OVERFLOW · Tx wait invalid fs and overflow
@@ -818,8 +866,9 @@ Kind: `unit_test_case` · Owner: `seif`
 | UT-F1A0-CLOCK-UNAVAILABLE-AGE-BOUNDARIES | derives_from | ALLOC-FALSE-COOLING-EVIDENCE |  |
 | UT-F1A0-CLOCK-UNAVAILABLE-AGE-BOUNDARIES | derives_from | SR-BOUNDARY |  |
 | UT-F1A0-CLOCK-UNAVAILABLE-AGE-BOUNDARIES | derives_from | SR-CLOCK |  |
-| UT-F1A0-CLOCK-UNAVAILABLE-AGE-BOUNDARIES | derives_from | SR-DID |  |
 | UT-F1A0-CLOCK-UNAVAILABLE-AGE-BOUNDARIES | derives_from | VO-C-CLOCK |  |
+| UT-F190-EXACT-CAPACITY | realizes | MEASURE-OBS |  |
+| UT-F190-EXACT-CAPACITY | derives_from | SR-DID |  |
 | MEASURE-SERVICES | verifies | SWU-C-BOUNDARY |  |
 | MEASURE-SERVICES | verifies | SWU-C-CLOCK |  |
 | MEASURE-SERVICES | verifies | SWU-C-DID |  |
@@ -868,6 +917,7 @@ Kind: `unit_test_case` · Owner: `seif`
 | UT-ROUTINE-0202-VALID-FEEDBACK-AND-CONTEXT-INVALIDATION | realizes | MEASURE-SERVICES |  |
 | UT-ROUTINE-0202-VALID-FEEDBACK-AND-CONTEXT-INVALIDATION | derives_from | ALLOC-FALSE-ACCESS-EVIDENCE |  |
 | UT-ROUTINE-0202-VALID-FEEDBACK-AND-CONTEXT-INVALIDATION | derives_from | SR-BOUNDARY |  |
+| UT-ROUTINE-0202-VALID-FEEDBACK-AND-CONTEXT-INVALIDATION | derives_from | SR-DID |  |
 | UT-ROUTINE-0202-VALID-FEEDBACK-AND-CONTEXT-INVALIDATION | derives_from | SR-ROUTINE |  |
 | UT-ROUTINE-0202-VALID-FEEDBACK-AND-CONTEXT-INVALIDATION | derives_from | VO-C-ROUTINE-RESULTS |  |
 | UT-ROUTINE-VALIDATION-AND-ISOLATION | realizes | MEASURE-SERVICES |  |
@@ -893,9 +943,12 @@ Kind: `unit_test_case` · Owner: `seif`
 | UT-ROUTINE-PERMISSIONS | realizes | MEASURE-SERVICES |  |
 | UT-ROUTINE-PERMISSIONS | derives_from | SR-ROUTINE |  |
 | UT-ROUTINE-PERMISSIONS | derives_from | SR-SESSION |  |
+| UT-SESSION-REENTRY-RETAINS-MODEL-CONTEXT | realizes | MEASURE-SERVICES |  |
+| UT-SESSION-REENTRY-RETAINS-MODEL-CONTEXT | derives_from | SR-SESSION |  |
 | MEASURE-CAN | verifies | SWU-C-BOUNDARY |  |
 | MEASURE-CAN | verifies | SWU-C-PLATFORM |  |
 | MEASURE-CAN | verifies | SWU-C-ROUTINE |  |
+| MEASURE-CAN | verifies | SWU-C-ROUTINE-RESULTS |  |
 | MEASURE-CAN | verifies | SWU-C-TRANSPORT-FLOW |  |
 | MEASURE-CAN | verifies | SWU-C-TRANSPORT-MESSAGE |  |
 | MEASURE-CAN | verifies | SWU-C-TRANSPORT-TIMERS |  |
@@ -939,6 +992,11 @@ Kind: `unit_test_case` · Owner: `seif`
 | UT-RX-REPLACE-AND-SHORT-CF | realizes | MEASURE-CAN |  |
 | UT-RX-REPLACE-AND-SHORT-CF | derives_from | SR-TRANSPORT-FLOW |  |
 | UT-RX-REPLACE-AND-SHORT-CF | derives_from | SR-TRANSPORT-MESSAGE |  |
+| UT-RESERVED-PCI | realizes | MEASURE-CAN |  |
+| UT-RESERVED-PCI | derives_from | SR-TRANSPORT-MESSAGE |  |
+| UT-CF-LAST-PAYLOAD-BYTE | realizes | MEASURE-CAN |  |
+| UT-CF-LAST-PAYLOAD-BYTE | derives_from | SR-ROUTINE |  |
+| UT-CF-LAST-PAYLOAD-BYTE | derives_from | SR-TRANSPORT-MESSAGE |  |
 | MEASURE-FLOW | verifies | SWU-C-PLATFORM |  |
 | MEASURE-FLOW | verifies | SWU-C-ROUTINE |  |
 | MEASURE-FLOW | verifies | SWU-C-TRANSPORT-FLOW |  |
@@ -952,7 +1010,6 @@ Kind: `unit_test_case` · Owner: `seif`
 | UT-TX-FLOW-CONTROL-BLOCK-SIZE-AND-RESERVED-STMIN | derives_from | VO-C-TRANSPORT-FLOW |  |
 | UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK | realizes | MEASURE-FLOW |  |
 | UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK | derives_from | SR-TRANSPORT-FLOW |  |
-| UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK | derives_from | SR-TRANSPORT-MESSAGE |  |
 | UT-TX-WAIT-INVALID-FS-AND-OVERFLOW | realizes | MEASURE-FLOW |  |
 | UT-TX-WAIT-INVALID-FS-AND-OVERFLOW | derives_from | SR-TRANSPORT-FLOW |  |
 | UT-N-AS-CONFIRMATION-FAILURE-AND-STATE-CLEANUP | realizes | MEASURE-FLOW |  |
@@ -962,7 +1019,6 @@ Kind: `unit_test_case` · Owner: `seif`
 | UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY | derives_from | SR-TRANSPORT-TIMERS |  |
 | UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER | realizes | MEASURE-FLOW |  |
 | UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER | derives_from | SR-TRANSPORT-FLOW |  |
-| UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER | derives_from | SR-TRANSPORT-MESSAGE |  |
 | UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER | derives_from | VO-C-TRANSPORT-TIMERS |  |
 | UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER | realizes | MEASURE-FLOW |  |
 | UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER | derives_from | SR-PLATFORM |  |
@@ -974,7 +1030,6 @@ Kind: `unit_test_case` · Owner: `seif`
 | UT-RX-LATER-BLOCK-WAIT-EXHAUSTION-NO-FOURTH | derives_from | VO-C-TRANSPORT-FLOW |  |
 | UT-RX-LATER-BLOCK-WAIT-RECOVERY-REQUIRES-CTS-CONFIRMATION | realizes | MEASURE-FLOW |  |
 | UT-RX-LATER-BLOCK-WAIT-RECOVERY-REQUIRES-CTS-CONFIRMATION | derives_from | SR-TRANSPORT-FLOW |  |
-| UT-RX-LATER-BLOCK-WAIT-RECOVERY-REQUIRES-CTS-CONFIRMATION | derives_from | SR-TRANSPORT-MESSAGE |  |
 | UT-TX-ALL-VALID-MILLISECOND-STMIN-ENCODINGS | realizes | MEASURE-FLOW |  |
 | UT-TX-ALL-VALID-MILLISECOND-STMIN-ENCODINGS | derives_from | SR-TRANSPORT-FLOW |  |
 | UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS | realizes | MEASURE-FLOW |  |
@@ -993,25 +1048,15 @@ Kind: `unit_test_case` · Owner: `seif`
 | Evidence | Recorded result |
 |---|---|
 | semantic_evaluation | {"findings": 0, "status": "not-run"} |
-| unit_verification | {"case_results": {"fail": 3, "pass": 52}, "details": "factory results RUN-3345052b470b4c61b5e24e7ccf3d55e0 unit_verification", "environment": "host", "mutation": {"invalid": 0, "killed": 17, "not-run": 0, "score": 0.566667, "selected": 30, "survived": 13}, "snapshot_id": "66860fe65ab6d128bb6204ddc4f5d08ea42376d6173f765c1c66870ce61a6949", "static_analysis": "pass", "status": "fail"} |
+| unit_verification | {"case_results": {"fail": 1, "pass": 58}, "details": "factory results RUN-3345052b470b4c61b5e24e7ccf3d55e0 unit_verification", "environment": "host", "mutation": {"invalid": 0, "killed": 25, "not-run": 0, "score": 0.833333, "selected": 30, "survived": 5}, "snapshot_id": "7a9c8669fd1a483d29dabc55877495c50c57e4d131bf663c6a9d02dfc0da1699", "static_analysis": "pass", "status": "fail"} |
 
 Measured coverage follows its actual source scope. Mapped checks and missing fixtures are not executed passes.
 
 ## Open items and decisions
 
-- {"blocking": true, "description": "UVF-6672e85c7e402cf19e4a2b3e · UT-FC-WAIT-THEN-CTS-RELEASES-SENDER fail: expected false: s.tx_wait_fc Next: add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-2d1fb24268da396721a586d6 · UT-PENDING-SEED-DIFFERENT-SEND-KEY fail: a[2] == 0x24 (actual 18, expected 36) Next: add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-c3a20e1b5cb929aefc17582b · UT-TX-ALL-VALID-MILLISECOND-STMIN-ENCODINGS fail: expected false: has Next: add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-7bc81387178a97b32da8bbbd · Mutant 0 → 1 at src/ejad_server.c:203:38 survived UT-DID-COUNT-AND-RESPONSE-SIZE-BOUNDARIES, UT-DID-GRAMMAR-ORDER-AND-MIXED-SUPPORT Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-5c65a9ca5223fa8744a370d0 · Mutant > → >= at src/ejad_server.c:222:29 survived UT-DID-COUNT-AND-RESPONSE-SIZE-BOUNDARIES, UT-DID-GRAMMAR-ORDER-AND-MIXED-SUPPORT, UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-INJECTED-SENDER-CS-AS-BUDGET, UT-N-AS-CONFIRMATION-FAILURE-AND-STATE-CLEANUP, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY, UT-RESTART-DELAY-DIAGNOSTICS, UT-SESSION-SERVICE-ELIGIBILITY, UT-TRANSPORT-TIMEOUT-AND-RECOVERY, UT-TX-ADAPTS-CHANGED-CTS-POLICY, UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS, UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK, UT-TX-FLOW-CONTROL-BLOCK-SIZE-AND-RESERVED-STMIN, UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER, UT-TX-WAIT-INVALID-FS-AND-OVERFLOW, UT-UNEXPECTED-SF-IGNORED-DURING-TRANSMIT Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-91aeb9854da00ba26e0433c1 · Mutant 0 → 1 at src/ejad_server.c:285:38 survived UT-SECURITY-ERRORS-AND-LOCKOUT-BOUNDARIES Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-e1cedb1f3181b979ff2926b9 · Mutant 0 → 1 at src/ejad_server.c:326:38 survived UT-ROUTINE-VALIDATION-AND-ISOLATION Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-dd36ae3b06d02577c72a6eae · Mutant 0 → 1 at src/ejad_server.c:352:55 survived UT-BOUNDARY-IS-SYNTHETIC-ONLY, UT-ROUTINE-0202-START-STOP-RESULTS, UT-ROUTINE-0202-VALID-FEEDBACK-AND-CONTEXT-INVALIDATION, UT-ROUTINE-VALIDATION-AND-ISOLATION Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-70036160e7173a64779a4b82 · Mutant 0U → 1U at src/ejad_server.c:433:37 survived UT-N-AS-CONFIRMATION-FAILURE-AND-STATE-CLEANUP, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY, UT-RX-FIRST-FRAME-LENGTHS-AND-OVERFLOW, UT-RX-LATER-BLOCK-WAIT-EXHAUSTION-NO-FOURTH, UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY, UT-RX-REASSEMBLY-SEQUENCE-AND-RECOVERY, UT-RX-REPLACE-AND-SHORT-CF, UT-TRANSPORT-TIMEOUT-AND-RECOVERY Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-913687955c0546d4624b94f2 · Mutant <= → < at src/ejad_server.c:477:9 survived UT-INJECTED-SENDER-CS-AS-BUDGET, UT-TX-ADAPTS-CHANGED-CTS-POLICY, UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS, UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK, UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-1d73d0f15403348024e95951 · Mutant 0U → 1U at src/ejad_server.c:498:54 survived UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-INJECTED-SENDER-CS-AS-BUDGET, UT-N-AS-CONFIRMATION-FAILURE-AND-STATE-CLEANUP, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY, UT-PHYSICAL-PADDING, UT-PLATFORM-IDS-AND-PADDING, UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY, UT-RX-REASSEMBLY-SEQUENCE-AND-RECOVERY, UT-RX-REPLACE-AND-SHORT-CF, UT-RX-SINGLE-FRAME-LOWER-AND-UPPER-PAYLOAD-SIZES, UT-TRANSPORT-TIMEOUT-AND-RECOVERY, UT-TX-ADAPTS-CHANGED-CTS-POLICY, UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS, UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK, UT-TX-FLOW-CONTROL-BLOCK-SIZE-AND-RESERVED-STMIN, UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER, UT-TX-WAIT-INVALID-FS-AND-OVERFLOW, UT-UNEXPECTED-SF-IGNORED-DURING-TRANSMIT Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-7508f914d43f12b0e73a41a0 · Mutant 0U → 1U at src/ejad_server.c:554:35 survived UT-INJECTED-RECEIVER-BR-AR-BUDGET, UT-N-AS-CONFIRMATION-FAILURE-AND-STATE-CLEANUP, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY, UT-RX-FIRST-FRAME-LENGTHS-AND-OVERFLOW, UT-RX-LATER-BLOCK-RESOURCE-LOSS-SENDS-WAIT, UT-RX-LATER-BLOCK-WAIT-EXHAUSTION-NO-FOURTH, UT-RX-LATER-BLOCK-WAIT-RECOVERY-REQUIRES-CTS-CONFIRMATION, UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY, UT-RX-REASSEMBLY-SEQUENCE-AND-RECOVERY, UT-RX-REPLACE-AND-SHORT-CF, UT-TRANSPORT-TIMEOUT-AND-RECOVERY, UT-UNEXPECTED-FC-IGNORED-DURING-RECEIVE Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-beefa657b877571466a76dda · Mutant 1 → 2 at src/ejad_server.c:565:56 survived UT-RX-LATER-BLOCK-RESOURCE-LOSS-SENDS-WAIT, UT-RX-LATER-BLOCK-WAIT-EXHAUSTION-NO-FOURTH, UT-RX-LATER-BLOCK-WAIT-RECOVERY-REQUIRES-CTS-CONFIRMATION, UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-6f6672d29edb672814d89a0a · Mutant != → == at src/ejad_server.c:602:14 survived UT-SESSION-EXPIRY-TRANSITION, UT-SESSION-START-CONFIRMATION-AND-SUPPRESSION Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-5e7c1bf0cbf0b9a735f3b775 · Mutant && → \|\| at src/ejad_server.c:628:26 survived UT-INJECTED-RECEIVER-BR-AR-BUDGET, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY, UT-RX-LATER-BLOCK-RESOURCE-LOSS-SENDS-WAIT, UT-RX-LATER-BLOCK-WAIT-EXHAUSTION-NO-FOURTH, UT-RX-LATER-BLOCK-WAIT-RECOVERY-REQUIRES-CTS-CONFIRMATION, UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY, UT-RX-REASSEMBLY-SEQUENCE-AND-RECOVERY, UT-RX-REPLACE-AND-SHORT-CF, UT-TRANSPORT-TIMEOUT-AND-RECOVERY, UT-UNEXPECTED-FC-IGNORED-DURING-RECEIVE Next: justify it, add or correct a test, or route a fix to SWE.3."}
-- {"blocking": true, "description": "UVF-b5dd96c09bf35efc20555c95 · Mutant 1000000000 → 1000000001 at src/ejad_server.c:675:41 survived UT-BOUNDARY-IS-SYNTHETIC-ONLY, UT-DID-COUNT-AND-RESPONSE-SIZE-BOUNDARIES, UT-DID-GRAMMAR-ORDER-AND-MIXED-SUPPORT, UT-F1A0-ABSENT-EXACT-VECTOR, UT-F1A0-CLOCK-UNAVAILABLE-AGE-BOUNDARIES, UT-F1A0-PRESENT-INVALID-VECTORS, UT-F1A0-SESSION-AND-SECURITY-GATES, UT-F1A0-VALID-BOUNDARIES-AND-VECTOR, UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-INJECTED-RECEIVER-BR-AR-BUDGET, UT-INJECTED-SENDER-CS-AS-BUDGET, UT-MALFORMED-PENDING-KEY, UT-N-AS-CONFIRMATION-FAILURE-AND-STATE-CLEANUP, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY, UT-PHYSICAL-PADDING, UT-PLATFORM-IDS-AND-PADDING, UT-RESTART-DELAY-DIAGNOSTICS, UT-ROUTINE-0202-START-STOP-RESULTS, UT-ROUTINE-0202-VALID-FEEDBACK-AND-CONTEXT-INVALIDATION, UT-ROUTINE-PERMISSIONS, UT-ROUTINE-SUM-START-RESULTS-AND-UNAVAILABLE, UT-ROUTINE-SUPPRESSED-POSITIVE-NEGATIVE-RETAINED, UT-ROUTINE-VALIDATION-AND-ISOLATION, UT-RX-FIRST-FRAME-LENGTHS-AND-OVERFLOW, UT-RX-LATER-BLOCK-RESOURCE-LOSS-SENDS-WAIT, UT-RX-LATER-BLOCK-WAIT-EXHAUSTION-NO-FOURTH, UT-RX-LATER-BLOCK-WAIT-RECOVERY-REQUIRES-CTS-CONFIRMATION, UT-RX-MALFORMED-SINGLE-FRAMES-ARE-IGNORED, UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY, UT-RX-REASSEMBLY-SEQUENCE-AND-RECOVERY, UT-RX-REPLACE-AND-SHORT-CF, UT-RX-SINGLE-FRAME-LOWER-AND-UPPER-PAYLOAD-SIZES, UT-SECURITY-ERRORS-AND-LOCKOUT-BOUNDARIES, UT-SECURITY-SEED-AND-KEY, UT-SESSION-EXPIRY-TRANSITION, UT-SESSION-REJECTED-REQUESTS, UT-SESSION-SERVICE-ELIGIBILITY, UT-SESSION-START-CONFIRMATION-AND-SUPPRESSION, UT-TRANSPORT-TIMEOUT-AND-RECOVERY, UT-TX-ADAPTS-CHANGED-CTS-POLICY, UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS, UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK, UT-TX-FLOW-CONTROL-BLOCK-SIZE-AND-RESERVED-STMIN, UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER, UT-TX-WAIT-INVALID-FS-AND-OVERFLOW, UT-UDS-COMMON-NEGATIVE-AND-SUPPRESSION, UT-UNEXPECTED-CF-AND-FC-ARE-IGNORED-WHILE-IDLE, UT-UNEXPECTED-FC-IGNORED-DURING-RECEIVE, UT-UNEXPECTED-SF-IGNORED-DURING-TRANSMIT Next: justify it, add or correct a test, or route a fix to SWE.3."}
+- {"blocking": true, "description": "UVF-2d1fb24268da396721a586d6 awaits a change to SWU-C-SECURITY before unit verification can pass."}
+- {"blocking": true, "description": "UVF-913687955c0546d4624b94f2 · Mutant <= → < at src/ejad_server.c:477:9 survived UT-FC-WAIT-THEN-CTS-RELEASES-SENDER, UT-INJECTED-SENDER-CS-AS-BUDGET, UT-TX-ADAPTS-CHANGED-CTS-POLICY, UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS, UT-TX-ALL-VALID-MILLISECOND-STMIN-ENCODINGS, UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK, UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER Next: justify it, add or correct a test, or route a fix to SWE.3."}
+- {"blocking": true, "description": "UVF-1d73d0f15403348024e95951 · Mutant 0U → 1U at src/ejad_server.c:498:54 survived UT-CF-LAST-PAYLOAD-BYTE, UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-FC-WAIT-THEN-CTS-RELEASES-SENDER, UT-INJECTED-SENDER-CS-AS-BUDGET, UT-N-AS-CONFIRMATION-FAILURE-AND-STATE-CLEANUP, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY, UT-PHYSICAL-PADDING, UT-PLATFORM-IDS-AND-PADDING, UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY, UT-RX-REASSEMBLY-SEQUENCE-AND-RECOVERY, UT-RX-REPLACE-AND-SHORT-CF, UT-RX-SINGLE-FRAME-LOWER-AND-UPPER-PAYLOAD-SIZES, UT-TRANSPORT-TIMEOUT-AND-RECOVERY, UT-TX-ADAPTS-CHANGED-CTS-POLICY, UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS, UT-TX-ALL-VALID-MILLISECOND-STMIN-ENCODINGS, UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK, UT-TX-FLOW-CONTROL-BLOCK-SIZE-AND-RESERVED-STMIN, UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER, UT-TX-WAIT-INVALID-FS-AND-OVERFLOW, UT-UNEXPECTED-SF-IGNORED-DURING-TRANSMIT Next: justify it, add or correct a test, or route a fix to SWE.3."}
+- {"blocking": true, "description": "UVF-7508f914d43f12b0e73a41a0 · Mutant 0U → 1U at src/ejad_server.c:554:35 survived UT-CF-LAST-PAYLOAD-BYTE, UT-INJECTED-RECEIVER-BR-AR-BUDGET, UT-N-AS-CONFIRMATION-FAILURE-AND-STATE-CLEANUP, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY, UT-RX-FIRST-FRAME-LENGTHS-AND-OVERFLOW, UT-RX-LATER-BLOCK-RESOURCE-LOSS-SENDS-WAIT, UT-RX-LATER-BLOCK-WAIT-EXHAUSTION-NO-FOURTH, UT-RX-LATER-BLOCK-WAIT-RECOVERY-REQUIRES-CTS-CONFIRMATION, UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY, UT-RX-REASSEMBLY-SEQUENCE-AND-RECOVERY, UT-RX-REPLACE-AND-SHORT-CF, UT-TRANSPORT-TIMEOUT-AND-RECOVERY, UT-UNEXPECTED-FC-IGNORED-DURING-RECEIVE Next: justify it, add or correct a test, or route a fix to SWE.3."}
+- {"blocking": true, "description": "UVF-beefa657b877571466a76dda · Mutant 1 → 2 at src/ejad_server.c:565:56 survived UT-CF-LAST-PAYLOAD-BYTE, UT-RX-LATER-BLOCK-RESOURCE-LOSS-SENDS-WAIT, UT-RX-LATER-BLOCK-WAIT-EXHAUSTION-NO-FOURTH, UT-RX-LATER-BLOCK-WAIT-RECOVERY-REQUIRES-CTS-CONFIRMATION, UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY Next: justify it, add or correct a test, or route a fix to SWE.3."}
+- {"blocking": true, "description": "UVF-b5dd96c09bf35efc20555c95 · Mutant 1000000000 → 1000000001 at src/ejad_server.c:675:41 survived UT-BOUNDARY-IS-SYNTHETIC-ONLY, UT-CF-LAST-PAYLOAD-BYTE, UT-DID-COUNT-AND-RESPONSE-SIZE-BOUNDARIES, UT-DID-GRAMMAR-ORDER-AND-MIXED-SUPPORT, UT-F190-EXACT-CAPACITY, UT-F1A0-ABSENT-EXACT-VECTOR, UT-F1A0-CLOCK-UNAVAILABLE-AGE-BOUNDARIES, UT-F1A0-PRESENT-INVALID-VECTORS, UT-F1A0-SESSION-AND-SECURITY-GATES, UT-F1A0-VALID-BOUNDARIES-AND-VECTOR, UT-FC-WAIT-RESTARTS-BS-AND-UNRELATED-FRAMES-FILTER, UT-FC-WAIT-THEN-CTS-RELEASES-SENDER, UT-INJECTED-RECEIVER-BR-AR-BUDGET, UT-INJECTED-SENDER-CS-AS-BUDGET, UT-MALFORMED-PENDING-KEY, UT-N-AS-CONFIRMATION-FAILURE-AND-STATE-CLEANUP, UT-N-BS-N-CR-BOUNDARIES-AND-PRIORITY, UT-PHYSICAL-PADDING, UT-PLATFORM-IDS-AND-PADDING, UT-RESERVED-PCI, UT-RESTART-DELAY-DIAGNOSTICS, UT-ROUTINE-0202-START-STOP-RESULTS, UT-ROUTINE-0202-VALID-FEEDBACK-AND-CONTEXT-INVALIDATION, UT-ROUTINE-PERMISSIONS, UT-ROUTINE-SUM-START-RESULTS-AND-UNAVAILABLE, UT-ROUTINE-SUPPRESSED-POSITIVE-NEGATIVE-RETAINED, UT-ROUTINE-VALIDATION-AND-ISOLATION, UT-RX-FIRST-FRAME-LENGTHS-AND-OVERFLOW, UT-RX-LATER-BLOCK-RESOURCE-LOSS-SENDS-WAIT, UT-RX-LATER-BLOCK-WAIT-EXHAUSTION-NO-FOURTH, UT-RX-LATER-BLOCK-WAIT-RECOVERY-REQUIRES-CTS-CONFIRMATION, UT-RX-MALFORMED-SINGLE-FRAMES-ARE-IGNORED, UT-RX-MULTIBLOCK-SEQUENCE-WRAP-AND-REASSEMBLY, UT-RX-REASSEMBLY-SEQUENCE-AND-RECOVERY, UT-RX-REPLACE-AND-SHORT-CF, UT-RX-SINGLE-FRAME-LOWER-AND-UPPER-PAYLOAD-SIZES, UT-SECURITY-ERRORS-AND-LOCKOUT-BOUNDARIES, UT-SECURITY-SEED-AND-KEY, UT-SESSION-EXPIRY-TRANSITION, UT-SESSION-REENTRY-RETAINS-MODEL-CONTEXT, UT-SESSION-REJECTED-REQUESTS, UT-SESSION-SERVICE-ELIGIBILITY, UT-SESSION-START-CONFIRMATION-AND-SUPPRESSION, UT-TRANSPORT-TIMEOUT-AND-RECOVERY, UT-TX-ADAPTS-CHANGED-CTS-POLICY, UT-TX-ALL-VALID-MICROSECOND-STMIN-ENCODINGS, UT-TX-ALL-VALID-MILLISECOND-STMIN-ENCODINGS, UT-TX-BLOCK-SIZE-EIGHT-FINISHES-SHORT-FINAL-BLOCK, UT-TX-FLOW-CONTROL-BLOCK-SIZE-AND-RESERVED-STMIN, UT-TX-TIMER-RESTARTS-FOR-LONG-VALID-TRANSFER, UT-TX-WAIT-INVALID-FS-AND-OVERFLOW, UT-UDS-COMMON-NEGATIVE-AND-SUPPRESSION, UT-UNEXPECTED-CF-AND-FC-ARE-IGNORED-WHILE-IDLE, UT-UNEXPECTED-FC-IGNORED-DURING-RECEIVE, UT-UNEXPECTED-SF-IGNORED-DURING-TRANSMIT Next: justify it, add or correct a test, or route a fix to SWE.3."}
