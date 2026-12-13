@@ -2876,7 +2876,7 @@
     "eligibility": {
       "prerequisites": [],
       "stale": false,
-      "status": "awaiting_review"
+      "status": "changes_requested"
     },
     "evidence": {
       "documentation_quality": {
@@ -2912,7 +2912,7 @@
     "proposal_digest": "ee7f63b7a0f67ef75b1dcac2a05e9789693989d7507833158d61ada8c512b5df",
     "revision": "39f85ea73111db051c27d6fc9bc523f23fe5771ab7b255a4f5d1cefb18bc9430",
     "run": "RUN-6d381fd325fc48d1aaa0ce6817150f95",
-    "status": "awaiting_review",
+    "status": "changes_requested",
     "upstream_runs": {
       "analyze-safety": "RUN-b44718a7cc364e1e8b2a4e7e82405702",
       "extract-reqs": "RUN-212515d17acd4990a27bf10b67033e81",
