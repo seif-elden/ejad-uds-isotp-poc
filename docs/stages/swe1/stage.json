@@ -1,0 +1,3576 @@
+{
+  "format": "ejad-stage-v1",
+  "proposal": {
+    "change_resolutions": [
+      {
+        "change": "CHANGE-dd634170f07644778027c8a82d94f6a1",
+        "decision": "updated",
+        "rationale": "The ten ACC cases remain unchanged in SR-CLIENT acceptance_conditions and the release evidence statement. The C unit allocation retains only the separate candidate build-boundary check; the external Python execution check is removed from unit-level checks so SWE.4 cannot mistake the C boundary marker for peer execution. SWE.6 retains all ten cases as pending until separately run and reviewed."
+      }
+    ],
+    "dispositions": [
+      {
+        "outputs": [],
+        "rationale": "The approved diagnostic product boundary assigns physical cooling, motion prevention, guarding and actual safe-access/thermal protection outside the C11 server. No physical effectiveness is claimed; the linked software requirements prevent synthetic outputs or routines from claiming that protection. External owner evidence remains an open hold.",
+        "scope_basis": "PROJECT-UDS-ISOTP",
+        "status": "external",
+        "target": "ALLOC-COOL-ROAD"
+      },
+      {
+        "outputs": [],
+        "rationale": "The approved diagnostic product boundary assigns physical cooling, motion prevention, guarding and actual safe-access/thermal protection outside the C11 server. No physical effectiveness is claimed; the linked software requirements prevent synthetic outputs or routines from claiming that protection. External owner evidence remains an open hold.",
+        "scope_basis": "PROJECT-UDS-ISOTP",
+        "status": "external",
+        "target": "ALLOC-COOL-THERMAL"
+      },
+      {
+        "outputs": [
+          "SR-BOUNDARY"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "ALLOC-FALSE-ACCESS-EVIDENCE"
+      },
+      {
+        "outputs": [
+          "SR-CLOCK"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "ALLOC-FALSE-COOLING-EVIDENCE"
+      },
+      {
+        "outputs": [
+          "SR-BOUNDARY"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "ALLOC-MODEL-REAL-CONFUSION"
+      },
+      {
+        "outputs": [],
+        "rationale": "The approved diagnostic product boundary assigns physical cooling, motion prevention, guarding and actual safe-access/thermal protection outside the C11 server. No physical effectiveness is claimed; the linked software requirements prevent synthetic outputs or routines from claiming that protection. External owner evidence remains an open hold.",
+        "scope_basis": "PROJECT-UDS-ISOTP",
+        "status": "external",
+        "target": "ALLOC-UNINTENDED-MOTION"
+      },
+      {
+        "outputs": [
+          "SR-BOUNDARY"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "IF-CAN-BENCH"
+      },
+      {
+        "outputs": [
+          "SR-CLOCK"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "IF-CAN-TIME-EVIDENCE"
+      },
+      {
+        "outputs": [
+          "SR-CLIENT"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "IF-TEST-PEER"
+      },
+      {
+        "outputs": [
+          "SR-UDS-COMMON"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "IF-TRANSPORT-UDS"
+      },
+      {
+        "outputs": [
+          "SR-SESSION"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-DSC-NRC"
+      },
+      {
+        "outputs": [
+          "SR-SESSION"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-DSC-REQUEST"
+      },
+      {
+        "outputs": [
+          "SR-SESSION"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-DSC-RESPONSE"
+      },
+      {
+        "outputs": [
+          "SR-SESSION"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-DSC-SERVICE-ELIGIBILITY"
+      },
+      {
+        "outputs": [
+          "SR-SESSION"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-DSC-STATE"
+      },
+      {
+        "outputs": [
+          "SR-SESSION"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-DSC-SWITCH"
+      },
+      {
+        "outputs": [
+          "SR-SESSION"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-DSC-TRANSITIONS"
+      },
+      {
+        "outputs": [
+          "SR-PLATFORM"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-PROJECT-C11"
+      },
+      {
+        "outputs": [
+          "SR-PLATFORM"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-PROJECT-CAN"
+      },
+      {
+        "outputs": [
+          "SR-CLIENT"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-PROJECT-CLIENT"
+      },
+      {
+        "outputs": [
+          "SR-BOUNDARY"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-PROJECT-EVIDENCE"
+      },
+      {
+        "outputs": [
+          "SR-CLOCK"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-PROJECT-EXERCISE-BASIS"
+      },
+      {
+        "outputs": [
+          "SR-BOUNDARY"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-PROJECT-PROFILE-REVIEW"
+      },
+      {
+        "outputs": [
+          "SR-BOUNDARY"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-PROJECT-SERVICES"
+      },
+      {
+        "outputs": [
+          "SR-ROUTINE"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-RC-NRC-ORDER"
+      },
+      {
+        "outputs": [
+          "SR-ROUTINE"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-RC-REQUEST"
+      },
+      {
+        "outputs": [
+          "SR-ROUTINE"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-RC-RESPONSE"
+      },
+      {
+        "outputs": [
+          "SR-ROUTINE"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-RC-SEQUENCE"
+      },
+      {
+        "outputs": [
+          "SR-ROUTINE"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-RC-START-STOP"
+      },
+      {
+        "outputs": [
+          "SR-DID"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-RDBI-NRC"
+      },
+      {
+        "outputs": [
+          "SR-DID"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-RDBI-PARTIAL"
+      },
+      {
+        "outputs": [
+          "SR-DID"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-RDBI-REPEATED"
+      },
+      {
+        "outputs": [
+          "SR-DID"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-RDBI-REQUEST"
+      },
+      {
+        "outputs": [
+          "SR-DID"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-RDBI-RESPONSE"
+      },
+      {
+        "outputs": [
+          "SR-SECURITY"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-SA-COMMUNICATION"
+      },
+      {
+        "outputs": [
+          "SR-SECURITY"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-SA-DELAY-RESET"
+      },
+      {
+        "outputs": [
+          "SR-SECURITY"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-SA-ERROR-PATHS"
+      },
+      {
+        "outputs": [
+          "SR-SECURITY"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-SA-GRAMMAR"
+      },
+      {
+        "outputs": [
+          "SR-SECURITY"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-SA-INVALID-KEY"
+      },
+      {
+        "outputs": [
+          "SR-SECURITY"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-SA-NRC"
+      },
+      {
+        "outputs": [
+          "SR-SECURITY"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-SA-PARAMETERS"
+      },
+      {
+        "outputs": [
+          "SR-SECURITY"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-SA-RESPONSE"
+      },
+      {
+        "outputs": [
+          "SR-SECURITY"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-SA-SEED-STATE"
+      },
+      {
+        "outputs": [
+          "SR-SECURITY"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-SA-UNLOCK"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-MESSAGE"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-CF"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-FLOW"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-FC-CTS"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-FLOW"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-FC-OVERFLOW"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-FLOW"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-FC-PARAMETER-POLICY"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-FLOW"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-FC-WAIT"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-MESSAGE"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-FF-ENCODING"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-MESSAGE"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-FF-ERROR"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-FLOW"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-FS-ERROR"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-MESSAGE"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-MESSAGE"
+      },
+      {
+        "outputs": [
+          "SR-PLATFORM"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-NORMAL-MAPPING"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-FLOW"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-NWFTMAX"
+      },
+      {
+        "outputs": [
+          "SR-PLATFORM"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-PADDING"
+      },
+      {
+        "outputs": [
+          "SR-PLATFORM"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-PATH-IDENTITY"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-MESSAGE"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-PCI"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-TIMERS"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-PERFORMANCE"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-TIMERS"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-RESULT-PRIORITY"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-MESSAGE"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-RXDL"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-MESSAGE"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-SF"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-MESSAGE"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-SF-ERROR"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-MESSAGE"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-SN-ERROR"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-FLOW"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-STMIN"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-FLOW"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-STMIN-RESERVED"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-TIMERS"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-TIMEOUT-ERROR"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-TIMERS"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-TIMER-EVENTS"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-TIMERS"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-TIMER-PATH"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-FLOW"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-UNEXPECTED-IDLE"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-FLOW"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-UNEXPECTED-RX"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-FLOW"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-UNEXPECTED-TX"
+      },
+      {
+        "outputs": [
+          "SR-TRANSPORT-FLOW"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-TP-WAIT-OVERRUN"
+      },
+      {
+        "outputs": [
+          "SR-UDS-COMMON"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-UDS-COMMON-SID"
+      },
+      {
+        "outputs": [
+          "SR-UDS-COMMON"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-UDS-FUNCTIONAL-CONDITIONAL"
+      },
+      {
+        "outputs": [
+          "SR-UDS-COMMON"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-UDS-GENERAL-ORDER"
+      },
+      {
+        "outputs": [
+          "SR-UDS-COMMON"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-UDS-RESPONSE-PENDING"
+      },
+      {
+        "outputs": [
+          "SR-UDS-COMMON"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-UDS-SUBFUNCTION-ORDER"
+      },
+      {
+        "outputs": [
+          "SR-UDS-COMMON"
+        ],
+        "rationale": "Covered by the linked SWE.1 requirement/checks with upstream evidence retained.",
+        "status": "covered",
+        "target": "SYS-UDS-SUPPRESSION"
+      }
+    ],
+    "files": [],
+    "issues": [
+      {
+        "description": "The exact diagnostic profile in SR-PLATFORM, SR-SESSION, SR-SECURITY, SR-DID, SR-ROUTINE, SR-TRANSPORT-FLOW and SR-TRANSPORT-TIMERS is a proposed review baseline derived from approved project choices and supplied normative constraints. Keep the absent ISO 14229-2/-3, physical CAN conformance, vcan setup authorization, actual vehicle context, qualified review, positive physical protection, target timing, and separate acceptance result holds open. Synthetic clock-health remains explicitly unavailable in F1A0 until a separately reviewed supplier/contract is approved.",
+        "severity": "note"
+      }
+    ],
+    "records": [
+      {
+        "data": {
+          "acceptance": "The active safety exercise is hypothetical RH-01 under AB-01 and remains unrated with null severity/exposure/controllability; it is not actual vehicle evidence or certification. Product behavior is C11 diagnostic protocol and synthetic memory/model state only. No accepted/rejected/malformed/timed-out/aborted request or demo unlock may command a physical actuator, alter hardware, flash or reset. No command/acknowledgement/API send return is physical achieved-state evidence. Diagnostic outputs must visibly remain synthetic and must not claim normal cooling, standstill, safe access, isolation or thermal safety when freshness/clock health is unavailable or an action/result is unconfirmed. The external vehicle/reference system retains physical cooling, motion prevention, guarding/access and thermal protection responsibilities. Five deferred gaps and both intake advisories remain open; actual context, qualified roles, missing applicable texts, physical isolation, external evidence and actual acceptance remain held.",
+          "acceptance_conditions": [
+            "ACC-UDS-POSITIVE",
+            "ACC-UDS-NEGATIVE",
+            "ACC-ISOTP-MALFORMED"
+          ],
+          "checks": [
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "RH-01 is identified as hypothetical AB-01; exercise safety chain remains unrated/null/no ASIL-QM; no real evidence, HARA, rating or certification claim is made.",
+              "id": "SR-BOUNDARY-CHK-SYS-PROJECT-EXERCISE-BASIS",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Inspect all proposed records/outputs and their evidence labels."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Acceptance stays pending until engineer supplies candidate-bound evidence; actual context/qualification/source/physical/target holds remain explicit.",
+              "id": "SR-BOUNDARY-CHK-SYS-PROJECT-EVIDENCE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Review release/evidence ledger with acceptance and safety result statuses."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Only this proposal is submitted for human review; no design or implementation begins until approved; historical profile proposals do not override normative behavior.",
+              "id": "SR-BOUNDARY-CHK-SYS-PROJECT-PROFILE-REVIEW",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Review exact service/DID/routine/session/security/timer profile against references."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Only selected services 0x10/27/22/31 are dispatched after complete C11 ISO-TP payload; no extra services are implied.",
+              "id": "SR-BOUNDARY-CHK-SYS-PROJECT-SERVICES",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Exercise configured services and transport entry."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE",
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "No control/flash/reset/hardware effect is reachable; any unverified physical isolation stays external/preflight.",
+              "id": "SR-BOUNDARY-CHK-ALLOC-MODEL-REAL-CONFUSION",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "Inspect all operations and side effects including malformed, error, and demo-unlocked paths."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Synthetic values are distinguishable; unavailable/untrusted input cannot yield a confirmed-normal status.",
+              "id": "SR-BOUNDARY-CHK-ALLOC-FALSE-COOLING-EVIDENCE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Inspect valid/missing/stale/source-quality status report and its user-facing labels."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE",
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "No physical service access or safe-state conclusion is encoded; stale/invalid context cannot leave an apparently current result.",
+              "id": "SR-BOUNDARY-CHK-ALLOC-FALSE-ACCESS-EVIDENCE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Inspect routine/status wording and retained-result lifecycle."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE",
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Exercise data/effects remain modeled and never claim actual actuator control or qualified evidence.",
+              "id": "SR-BOUNDARY-CHK-FSR-MODEL-REAL-CONFUSION",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Review normal/error protocol flows after demonstration security succeeds."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "No confirmed-normal synthetic status is possible for absent/invalid/out-of-range/future/stale/clock-health-unavailable observations.",
+              "id": "SR-BOUNDARY-CHK-FSR-FALSE-COOLING-EVIDENCE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Review F1A0 status under invalid/unavailable-clock outcomes."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE",
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Synthetic state is not an access permit or actual thermal/isolation confirmation; old result is invalidated when relevant context changes.",
+              "id": "SR-BOUNDARY-CHK-FSR-FALSE-ACCESS-EVIDENCE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Review status and routine result for external achieved-state meaning."
+            }
+          ],
+          "feasibility": "feasible within the Linux bench scope; external timing, qualification and acceptance evidence remain pending",
+          "method": "review and focused negative-path side-effect inspection",
+          "operating_impact": "Applies to the initial vcan0 physical diagnostic path. Invalid inputs/frames are rejected or ignored as specified; no incomplete transfer reaches UDS. Synthetic status remains explicitly unavailable for freshness while clock health is unavailable. Physical cooling, motion, guarding and safe-access responses remain external.",
+          "priority": "high"
+        },
+        "evidence": [
+          "EV-09027bf6c9cfc086bc8d353f",
+          "EV-1264b29f92eea0d76bcdd3f0",
+          "EV-1b05fed4737461e0890e5d90",
+          "EV-23c2e671b5a8eab9f84aea1f",
+          "EV-32b1b2ce8e8ad993690b1bc2",
+          "EV-430f8300877a7fb5c4c8435b",
+          "EV-45f29091e2e4e9f9f1f1e395",
+          "EV-699d600e7e9cdad59bdc66c4",
+          "EV-77147c940eab0a47424664f1",
+          "EV-7d5436f444138baf291f82b0",
+          "EV-819137f6c589158fa01b6219",
+          "EV-81d5cc749c3e16f019ca97d7",
+          "EV-882ddc922c3eaff8633cb42b",
+          "EV-957c5b305d33bf83f415f88d",
+          "EV-98508638461f25e00558e237",
+          "EV-9908641f07d9ede786197738",
+          "EV-99e16e83866a4b3e51e50d47",
+          "EV-b4996976d1c839474d610e6a",
+          "EV-b60e9e4448683710586ea2fb",
+          "EV-be9fd400ad9a7dc7526cba9c",
+          "EV-c08dd1224c85a41944afe272",
+          "EV-c4010173881a9331ead73f3d",
+          "EV-c66434da7f1fe27c35202630",
+          "EV-c7ff6c515cf5b09a8ce91104",
+          "EV-cb0c9685d0664b634e926568",
+          "EV-d19e86b5d1ae74d28644a112",
+          "EV-d7c4341accaeaf3835de31a4",
+          "EV-d8343633f2d80a258893388c",
+          "EV-dda99c55d338527a7c326820",
+          "EV-ddd4c257b814421354be4b2d",
+          "EV-defd181681c33693ecf7e74f",
+          "EV-e1e443fcea9b487bc8783761",
+          "EV-e3f391467a0af3b814530d1e",
+          "EV-f2138ba4a56ae058485ad7f2",
+          "EV-f338a3ef6998ce5b85a53f34"
+        ],
+        "id": "SR-BOUNDARY",
+        "kind": "software_requirement",
+        "links": [
+          {
+            "relation": "derives_from",
+            "target": "SYS-PROJECT-EXERCISE-BASIS"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-PROJECT-EVIDENCE"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-PROJECT-PROFILE-REVIEW"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-PROJECT-SERVICES"
+          },
+          {
+            "relation": "derives_from",
+            "target": "ALLOC-MODEL-REAL-CONFUSION"
+          },
+          {
+            "relation": "derives_from",
+            "target": "ALLOC-FALSE-COOLING-EVIDENCE"
+          },
+          {
+            "relation": "derives_from",
+            "target": "ALLOC-FALSE-ACCESS-EVIDENCE"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-CAN-BENCH"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-TEST-PEER"
+          }
+        ],
+        "owner": "seif",
+        "statement": "The active safety exercise is hypothetical RH-01 under AB-01 and remains unrated with null severity/exposure/controllability; it is not actual vehicle evidence or certification. Product behavior is C11 diagnostic protocol and synthetic memory/model state only. No accepted/rejected/malformed/timed-out/aborted request or demo unlock may command a physical actuator, alter hardware, flash or reset. No command/acknowledgement/API send return is physical achieved-state evidence. Diagnostic outputs must visibly remain synthetic and must not claim normal cooling, standstill, safe access, isolation or thermal safety when freshness/clock health is unavailable or an action/result is unconfirmed. The external vehicle/reference system retains physical cooling, motion prevention, guarding/access and thermal protection responsibilities. Five deferred gaps and both intake advisories remain open; actual context, qualified roles, missing applicable texts, physical isolation, external evidence and actual acceptance remain held.",
+        "title": "Physical protection, synthetic evidence, and exercise boundary"
+      },
+      {
+        "data": {
+          "acceptance": "Prepare the separate Python peer using the pinned udsoncan 1.26.1, can-isotp 2.0.7 and python-can 4.6.1 environment with explicit standard_version=2013. Demonstrate API compatibility; package pins/import checks are not transport acceptance. For each external case retain exact server candidate/executable/configuration identities, raw request/response bytes, test/fixture hashes, versions, case/check IDs, observed times and uncertainty. Case IDs are ACC-UDS-POSITIVE, ACC-UDS-NEGATIVE, ACC-SESSION, ACC-SECURITY-KEY, ACC-SECURITY-DELAY, ACC-ISOTP-MULTIFRAME, ACC-ISOTP-FC, ACC-ISOTP-SEQUENCE, ACC-ISOTP-MALFORMED and ACC-ISOTP-TIMEOUT. Results remain pending until seif separately runs/reviews them. vcan0 provisioning is not authorized in this work; no run result is claimed. The separate C-build boundary check establishes only that the peer is external; it cannot satisfy any of the ten ACC acceptance conditions.",
+          "acceptance_conditions": [
+            "ACC-UDS-POSITIVE",
+            "ACC-UDS-NEGATIVE",
+            "ACC-SESSION",
+            "ACC-SECURITY-KEY",
+            "ACC-SECURITY-DELAY",
+            "ACC-ISOTP-MULTIFRAME",
+            "ACC-ISOTP-FC",
+            "ACC-ISOTP-SEQUENCE",
+            "ACC-ISOTP-MALFORMED",
+            "ACC-ISOTP-TIMEOUT"
+          ],
+          "checks": [
+            {
+              "evidence_plan": {
+                "cases": [
+                  "UNIT-C-PEER-BOUNDARY"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "The C build identifies the Python acceptance peer as external and does not compile or link a Python peer implementation. This verifies only the candidate build boundary; it does not run or pass any ACC case.",
+              "id": "SR-CLIENT-CHK-SYS-PROJECT-C-BOUNDARY",
+              "mode": "initial physical Classical CAN bench profile · C11 host candidate boundary verification",
+              "trigger": "Build/link the frozen C candidate and inspect its declared source/link inputs and the C-side client boundary declaration."
+            }
+          ],
+          "feasibility": "feasible within the Linux bench scope; external timing, qualification and acceptance evidence remain pending",
+          "method": "C candidate build-boundary check plus separate independent Python peer and raw-CAN capture/injection for external acceptance.",
+          "operating_impact": "Applies to the initial vcan0 physical diagnostic path. Invalid inputs/frames are rejected or ignored as specified; no incomplete transfer reaches UDS. Synthetic status remains explicitly unavailable for freshness while clock health is unavailable. Physical cooling, motion, guarding and safe-access responses remain external.",
+          "priority": "medium"
+        },
+        "evidence": [
+          "EV-58b38476821cbe9e437a4564",
+          "EV-77147c940eab0a47424664f1",
+          "EV-882ddc922c3eaff8633cb42b",
+          "EV-c66434da7f1fe27c35202630",
+          "EV-cb0c9685d0664b634e926568",
+          "EV-d19e86b5d1ae74d28644a112",
+          "EV-e3f391467a0af3b814530d1e"
+        ],
+        "id": "SR-CLIENT",
+        "kind": "software_requirement",
+        "links": [
+          {
+            "relation": "derives_from",
+            "target": "SYS-PROJECT-CLIENT"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-TEST-PEER"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Prepare the separate Python peer using the pinned udsoncan 1.26.1, can-isotp 2.0.7 and python-can 4.6.1 environment with explicit standard_version=2013. Demonstrate API compatibility; package pins/import checks are not transport acceptance. For each external case retain exact server candidate/executable/configuration identities, raw request/response bytes, test/fixture hashes, versions, case/check IDs, observed times and uncertainty. Case IDs are ACC-UDS-POSITIVE, ACC-UDS-NEGATIVE, ACC-SESSION, ACC-SECURITY-KEY, ACC-SECURITY-DELAY, ACC-ISOTP-MULTIFRAME, ACC-ISOTP-FC, ACC-ISOTP-SEQUENCE, ACC-ISOTP-MALFORMED and ACC-ISOTP-TIMEOUT. Results remain pending until seif separately runs/reviews them. vcan0 provisioning is not authorized in this work; no run result is claimed.",
+        "title": "Separate client and candidate-bound acceptance evidence"
+      },
+      {
+        "data": {
+          "acceptance": "For synthetic RH-01 source records, retain each value, validity flag, acquisition sequence and acquisition timestamp. In the synthetic fixture, acquisition timestamps use CLOCK_MONOTONIC; CAN capture-clock events remain distinct and require mapping/uncertainty evidence before comparison. Proposed synthetic observation ranges are demand 0–100%, rotation 0–5000 rpm and temperature −40.0..150.0 °C; nominal fixture updates every 100 ms. The exercise freshness candidate is age 0..200 ms inclusive and age >200 ms stale only if a later reviewed clock-health contract establishes trustworthy time. The current profile cannot classify fresh or stale: it reports clock-health unavailable and no measured age. No independent synthetic clock-health supplier/contract is present in the approved baseline. Therefore the exact current F1A0 output is clock-health unavailable: bit3=0, freshness-confirmed bit2=0, age=0xFFFF; never infer health from multiple observations sharing one clock or use a send/command as achieved observation. Positive freshness remains unavailable until a separately reviewed clock-health contract supplies source, acquisition event, validity, deadline and fault response. This is a fail-closed status definition, not a new physical protection responsibility.",
+          "acceptance_conditions": [
+            "ACC-UDS-POSITIVE",
+            "ACC-UDS-NEGATIVE"
+          ],
+          "checks": [
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "At 0/200 ms only a later approved health contract could set freshness confirmed; with current missing health bit3=0, bit2=0, age=0xFFFF and not-confirmed result. At >200, negative, future, missing, invalid or out-of-range, not-confirmed.",
+              "id": "SR-CLOCK-CHK-ALLOC-FALSE-COOLING-EVIDENCE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Exercise age=0, 200, 201 ms, negative/future time, missing/invalid/out-of-range observations, and unavailable health."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "No synthetic observation is declared fresh/confirmed-normal; no same-clock agreement or transport event upgrades its validity.",
+              "id": "SR-CLOCK-CHK-FSR-FALSE-COOLING-EVIDENCE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request synthetic status when sensor fields appear plausible but clock health is absent or untrusted."
+            }
+          ],
+          "feasibility": "feasible within the Linux bench scope; external timing, qualification and acceptance evidence remain pending",
+          "interface_inputs": [
+            {
+              "description": "Synthetic RH-01 sample values, validity and acquisition timestamp/sequence used by F1A0; supplier API remains an architecture proposal, not a physical sensor.",
+              "id": "synthetic_observation",
+              "on_unavailable": "If no sample is supplied, encode the no-sample vector. If a sample is present but incomplete, malformed or out of range, discard all its values and encode the present-invalid vector. In all cases clock health remains unavailable: bit3=0, bit2=0, age=0xFFFF.",
+              "validity": "All required sample fields are present, structurally complete and in range: demand 0–100%, rotation 0–5000 rpm, temperature −400..1500 deci°C; acquisition sequence is u16. Timestamp is retained in the synthetic CLOCK_MONOTONIC domain but is not used to assert age/freshness."
+            }
+          ],
+          "method": "equivalence-class/fault-injection and review",
+          "operating_impact": "Applies to the initial vcan0 physical diagnostic path. Invalid inputs/frames are rejected or ignored as specified; no incomplete transfer reaches UDS. Synthetic status remains explicitly unavailable for freshness while clock health is unavailable. Physical cooling, motion, guarding and safe-access responses remain external.",
+          "priority": "high"
+        },
+        "evidence": [
+          "EV-09027bf6c9cfc086bc8d353f",
+          "EV-1264b29f92eea0d76bcdd3f0",
+          "EV-1b05fed4737461e0890e5d90",
+          "EV-23c2e671b5a8eab9f84aea1f",
+          "EV-32b1b2ce8e8ad993690b1bc2",
+          "EV-672a2d11695cdd1b2dbf6d13",
+          "EV-699d600e7e9cdad59bdc66c4",
+          "EV-77147c940eab0a47424664f1",
+          "EV-7d5436f444138baf291f82b0",
+          "EV-81d5cc749c3e16f019ca97d7",
+          "EV-882ddc922c3eaff8633cb42b",
+          "EV-98508638461f25e00558e237",
+          "EV-9908641f07d9ede786197738",
+          "EV-99e16e83866a4b3e51e50d47",
+          "EV-b4996976d1c839474d610e6a",
+          "EV-b60e9e4448683710586ea2fb",
+          "EV-c08dd1224c85a41944afe272",
+          "EV-c4010173881a9331ead73f3d",
+          "EV-c7ff6c515cf5b09a8ce91104",
+          "EV-d7c4341accaeaf3835de31a4",
+          "EV-d8343633f2d80a258893388c",
+          "EV-dda99c55d338527a7c326820",
+          "EV-ddd4c257b814421354be4b2d",
+          "EV-defd181681c33693ecf7e74f",
+          "EV-f338a3ef6998ce5b85a53f34",
+          "EV-f8dec74eea070019e537069b"
+        ],
+        "id": "SR-CLOCK",
+        "kind": "software_requirement",
+        "links": [
+          {
+            "relation": "derives_from",
+            "target": "SYS-PROJECT-EXERCISE-BASIS"
+          },
+          {
+            "relation": "derives_from",
+            "target": "ALLOC-FALSE-COOLING-EVIDENCE"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-CAN-TIME-EVIDENCE"
+          }
+        ],
+        "owner": "seif",
+        "statement": "For synthetic RH-01 source records, retain each value, validity flag, acquisition sequence and acquisition timestamp. In the synthetic fixture, acquisition timestamps use CLOCK_MONOTONIC; CAN capture-clock events remain distinct and require mapping/uncertainty evidence before comparison. Proposed synthetic observation ranges are demand 0–100%, rotation 0–5000 rpm and temperature −40.0..150.0 °C; nominal fixture updates every 100 ms. The exercise freshness candidate is age 0..200 ms inclusive and age >200 ms stale only if a later reviewed clock-health contract establishes trustworthy time. The current profile cannot classify fresh or stale: it reports clock-health unavailable and no measured age. No independent synthetic clock-health supplier/contract is present in the approved baseline. Therefore the exact current F1A0 output is clock-health unavailable: bit3=0, freshness-confirmed bit2=0, age=0xFFFF; never infer health from multiple observations sharing one clock or use a send/command as achieved observation. Positive freshness remains unavailable until a separately reviewed clock-health contract supplies source, acquisition event, validity, deadline and fault response. This is a fail-closed status definition, not a new physical protection responsibility.",
+        "title": "Synthetic observation freshness and unavailable clock-health outcome"
+      },
+      {
+        "data": {
+          "acceptance": "Proposed DID profile: F190 is 17 ASCII bytes `EJADBENCH00000001`, unsecured in sessions 01/03. Requests may contain 1–256 DIDs; count above 256 returns 0x13. F1A0 is an 11-byte synthetic status record, readable only in extended session at demo level 01: byte0 version u8=1; byte1 flags (bit7 synthetic, bit0 sample-present, bit1 source-valid, bit2 freshness-confirmed, bit3 independent-clock-health-available, bits4–6 reserved zero); byte2 requested demand u8 percent; bytes3–4 observed rotation u16 BE rpm; bytes5–6 temperature s16 BE deci°C; bytes7–8 sample sequence u16 BE; bytes9–10 acquisition age u16 ms. No sample: flags=0x80, demand/rpm/temperature/sequence are zero and age=0xFFFF. A present sample is valid only if all required fields are present, structurally complete, and within demand 0–100%, rotation 0–5000 rpm, and temperature −400..1500 deci°C. If any field is absent, malformed, or out of range, reject the whole sample: flags=0x81, clear source-valid, and encode demand/rpm/temperature/sequence as zero and age=0xFFFF; do not preserve partial values. For a valid sample, preserve all typed values and sequence; flags=0x83. No independent clock-health supplier/contract is approved, so bit3 and bit2 are always zero and age is always 0xFFFF in this baseline, even for valid samples. Exact 11-byte record vectors: no sample `01 80 00 00 00 00 00 00 00 FF FF`; valid sample demand=50, rpm=500, temperature=−100 deci°C, sequence=42 `01 83 32 01 F4 FF 9C 00 2A FF FF`; present incomplete record `01 81 00 00 00 00 00 00 00 FF FF`; present out-of-range record `01 81 00 00 00 00 00 00 00 FF FF`. Exact full 14-byte UDS responses are absent `62 F1 A0 01 80 00 00 00 00 00 00 00 FF FF`; valid `62 F1 A0 01 83 32 01 F4 FF 9C 00 2A FF FF`; present-invalid (incomplete or out of range) `62 F1 A0 01 81 00 00 00 00 00 00 00 FF FF`. Never report confirmed fresh/normal or infer health from same-clock agreement. A later reviewed clock-health contract is required before emitting measured age or freshness. RDBI handles requested occurrences in order, skips unsupported DIDs where required, and uses exact profile record lengths.",
+          "acceptance_conditions": [
+            "ACC-UDS-POSITIVE",
+            "ACC-UDS-NEGATIVE",
+            "ACC-SESSION"
+          ],
+          "checks": [
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE",
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 33; do not return F1A0 record bytes.",
+              "id": "SR-DID-CHK-RDBI-LOCKED",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request supported secured F1A0 in extended session while level 01 is locked."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE",
+                  "ACC-ISOTP-MULTIFRAME"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 14 because response length 1 + 216×19 = 4105 exceeds the 4095-byte application message limit; do not send a truncated positive response.",
+              "id": "SR-DID-CHK-RDBI-OVERSIZE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request F190 216 times in one valid request; each encoded record is 2-byte DID plus 17 data bytes."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return F190 in its original position and skip only the unsupported DID when no applicable error prevents reading.",
+              "id": "SR-DID-CHK-RDBI-MIXED-SUPPORTED",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request supported F190 plus one unsupported DID."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 31; do not send a positive response containing no supported record.",
+              "id": "SR-DID-CHK-RDBI-NONE-SUPPORTED",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request only DIDs unavailable in the active session."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Response contains two F190 records in request order; no deduplication.",
+              "id": "SR-DID-CHK-SYS-RDBI-REPEATED",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request F190 twice in one request."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE",
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 13 for either malformed request; require at least one complete two-byte DID after SID and do not interpret a subfunction byte.",
+              "id": "SR-DID-CHK-RDBI-GRAMMAR",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send SID 22 with no DID and with an odd DID-byte count."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Accept count up to 256 subject to complete request; return NRC 13 for count above 256.",
+              "id": "SR-DID-CHK-RDBI-COUNT",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send 256 DIDs then 257 DIDs."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Response begins 0x62 and repeats DID echo plus exact record bytes/length; no generic length byte is added.",
+              "id": "SR-DID-CHK-SYS-RDBI-RESPONSE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Read each supported DID and inspect raw response."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE",
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Record never asserts physical stop/access/thermal safety; no retained record survives invalidated context as current evidence.",
+              "id": "SR-DID-CHK-ALLOC-FALSE-ACCESS-EVIDENCE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Read synthetic state around routine acceptance/completion and result invalidation."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return exactly 14 UDS response bytes `62 F1 A0 01 80 00 00 00 00 00 00 00 FF FF` (11-byte F1A0 record): SID 62, DID F1 A0, version 01, flags 80, zero demand/RPM/temperature/sequence, age FFFF.",
+              "id": "SR-DID-CHK-F1A0-NO-SAMPLE",
+              "mode": "extendedDiagnosticSession 03, demo level 01 unlocked, physical request",
+              "trigger": "Read F1A0 when no sample is supplied."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return exactly 14 UDS response bytes `62 F1 A0 01 83 32 01 F4 FF 9C 00 2A FF FF` (11-byte F1A0 record); bits2–3 remain zero and age FFFF because clock health is unavailable.",
+              "id": "SR-DID-CHK-F1A0-VALID-SAMPLE",
+              "mode": "extendedDiagnosticSession 03, demo level 01 unlocked, physical request",
+              "trigger": "Read F1A0 with complete valid sample demand=50, rpm=500, temperature=−100 deci°C, sequence=42."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Discard the whole present sample and return exactly 14 UDS response bytes `62 F1 A0 01 81 00 00 00 00 00 00 00 FF FF` (11-byte record): sample-present=1, source-valid=0, demand/RPM/temperature/sequence=0, age=FFFF.",
+              "id": "SR-DID-CHK-F1A0-INVALID-INCOMPLETE",
+              "mode": "extendedDiagnosticSession 03, demo level 01 unlocked, physical request",
+              "trigger": "Read F1A0 with a present sample missing any required field or malformed field structure."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Discard the whole present sample and return exactly 14 UDS response bytes `62 F1 A0 01 81 00 00 00 00 00 00 00 FF FF` (11-byte record): sample-present=1, source-valid=0, demand/RPM/temperature/sequence=0, age=FFFF.",
+              "id": "SR-DID-CHK-F1A0-INVALID-RANGE",
+              "mode": "extendedDiagnosticSession 03, demo level 01 unlocked, physical request",
+              "trigger": "Read F1A0 with any present sample value outside demand 0–100%, rpm 0–5000, or temperature −400..1500 deci°C."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Decode one or more big-endian two-byte DIDs after SID 22 in request order; do not interpret a subfunction byte.",
+              "id": "SR-DID-CHK-RDBI-VALID-REQUEST",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send valid one-DID and multi-DID ReadDataByIdentifier requests."
+            }
+          ],
+          "feasibility": "feasible within the Linux bench scope; external timing, qualification and acceptance evidence remain pending",
+          "method": "requirement-based raw-byte and equivalence-class checks",
+          "operating_impact": "Applies to the initial vcan0 physical diagnostic path. Invalid inputs/frames are rejected or ignored as specified; no incomplete transfer reaches UDS. Synthetic status remains explicitly unavailable for freshness while clock health is unavailable. Physical cooling, motion, guarding and safe-access responses remain external.",
+          "priority": "high"
+        },
+        "evidence": [
+          "EV-02db8cb69f9d5df6b1e447b6",
+          "EV-066805addb79da1cf8461de7",
+          "EV-38ea455b764974c2ad7eba60",
+          "EV-77147c940eab0a47424664f1",
+          "EV-882ddc922c3eaff8633cb42b",
+          "EV-971a7a0da9a582d252f1f019",
+          "EV-b09ca7f8d9211a731680d55b",
+          "EV-bfc7373b4cab767b52465f5e",
+          "EV-c66434da7f1fe27c35202630",
+          "EV-cae83ba59028d9854cbdc699",
+          "EV-cb0c9685d0664b634e926568",
+          "EV-d19e86b5d1ae74d28644a112",
+          "EV-d1cb0aa1e0c8c2ead2e97a68",
+          "EV-dda99c55d338527a7c326820",
+          "EV-e3f391467a0af3b814530d1e",
+          "EV-ff989cea87cd5df402e2777a"
+        ],
+        "id": "SR-DID",
+        "kind": "software_requirement",
+        "links": [
+          {
+            "relation": "derives_from",
+            "target": "SYS-RDBI-NRC"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-RDBI-PARTIAL"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-RDBI-REPEATED"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-RDBI-REQUEST"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-RDBI-RESPONSE"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-TEST-PEER"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Proposed DID profile: F190 is 17 ASCII bytes `EJADBENCH00000001`, unsecured in sessions 01/03. Requests may contain 1–256 DIDs; count above 256 returns 0x13. F1A0 is an 11-byte synthetic status record, readable only in extended session at demo level 01: byte0 version u8=1; byte1 flags (bit7 synthetic, bit0 sample-present, bit1 source-valid, bit2 freshness-confirmed, bit3 independent-clock-health-available, bits4–6 reserved zero); byte2 requested demand u8 percent; bytes3–4 observed rotation u16 BE rpm; bytes5–6 temperature s16 BE deci°C; bytes7–8 sample sequence u16 BE; bytes9–10 acquisition age u16 ms. No sample: flags=0x80, demand/rpm/temperature/sequence are zero and age=0xFFFF. A present sample is valid only if all required fields are present, structurally complete, and within demand 0–100%, rotation 0–5000 rpm, and temperature −400..1500 deci°C. If any field is absent, malformed, or out of range, reject the whole sample: flags=0x81, clear source-valid, and encode demand/rpm/temperature/sequence as zero and age=0xFFFF; do not preserve partial values. For a valid sample, preserve all typed values and sequence; flags=0x83. No independent clock-health supplier/contract is approved, so bit3 and bit2 are always zero and age is always 0xFFFF in this baseline, even for valid samples. Exact 11-byte record vectors: no sample `01 80 00 00 00 00 00 00 00 FF FF`; valid sample demand=50, rpm=500, temperature=−100 deci°C, sequence=42 `01 83 32 01 F4 FF 9C 00 2A FF FF`; present incomplete record `01 81 00 00 00 00 00 00 00 FF FF`; present out-of-range record `01 81 00 00 00 00 00 00 00 FF FF`. Exact full 14-byte UDS responses are absent `62 F1 A0 01 80 00 00 00 00 00 00 00 FF FF`; valid `62 F1 A0 01 83 32 01 F4 FF 9C 00 2A FF FF`; present-invalid (incomplete or out of range) `62 F1 A0 01 81 00 00 00 00 00 00 00 FF FF`. Never report confirmed fresh/normal or infer health from same-clock agreement. A later reviewed clock-health contract is required before emitting measured age or freshness. RDBI handles requested occurrences in order, skips unsupported DIDs where required, and uses exact profile record lengths.",
+        "title": "ReadDataByIdentifier profile and response ordering"
+      },
+      {
+        "data": {
+          "acceptance": "Implement the diagnostic server and ISO-TP transport in C11 using /usr/bin/gcc; do not use kernel ISO-TP. The reviewed initial path is Classical CAN, normal addressing, 11-bit physical request ID 0x7E0 and response ID 0x7E8 on vcan0. Use this N_AI consistently for all frames in each message. The proposed bench frame policy is TX_DL=8 with 0x00 padding; receive only configured Classical CAN frames with DLC 8 and require 0x00 in unused padding bytes. Parse PCI length, never DLC, as application length. vcan provisioning and execution remain subject to the recorded authorization/preflight hold.",
+          "acceptance_conditions": [
+            "ACC-UDS-POSITIVE",
+            "ACC-ISOTP-MULTIFRAME",
+            "ACC-ISOTP-MALFORMED"
+          ],
+          "checks": [
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "No source/build path uses kernel ISO-TP; build is C11 and owned by the C implementation.",
+              "id": "SR-PLATFORM-CHK-SYS-PROJECT-C11",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Compile the server/transport as C11 with /usr/bin/gcc and confirm no kernel ISO-TP socket or service performs segmentation/reassembly."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Only the proposed vcan0, Classical CAN 11-bit physical path uses RX 0x7E0 and TX 0x7E8.",
+              "id": "SR-PLATFORM-CHK-SYS-PROJECT-CAN",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Observe the configured bench link and CAN frame IDs."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-MULTIFRAME",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Each PDU maps the configured N_AI to 0x7E0/0x7E8 and begins data with N_PCI; no address prefix is added.",
+              "id": "SR-PLATFORM-CHK-SYS-TP-NORMAL-MAPPING",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Exchange a request and response on the configured normal-addressed path."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-MULTIFRAME",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Every PDU retains the same configured N_AI; no payload, state, or timer is shared with an unconfigured path.",
+              "id": "SR-PLATFORM-CHK-SYS-TP-PATH-IDENTITY",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Transfer each supported message across all constituent frames."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-MULTIFRAME",
+                  "ACC-ISOTP-FC"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Use DLC=8 and 0x00 for every unused TX byte.",
+              "id": "SR-PLATFORM-CHK-PADDING-TX",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Transmit SF, FC and final CF with unused bytes."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Accept only configured DLC=8 frames with 0x00 unused bytes under this proposed profile; reject invalid pad before UDS dispatch.",
+              "id": "SR-PLATFORM-CHK-PADDING-RX",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Receive padded frames with correct DLC/pad and with short DLC or nonzero pad."
+            }
+          ],
+          "feasibility": "feasible within the Linux bench scope; external timing, qualification and acceptance evidence remain pending",
+          "method": "requirement-based and interface capture",
+          "operating_impact": "Applies to the initial vcan0 physical diagnostic path. Invalid inputs/frames are rejected or ignored as specified; no incomplete transfer reaches UDS. Synthetic status remains explicitly unavailable for freshness while clock health is unavailable. Physical cooling, motion, guarding and safe-access responses remain external.",
+          "priority": "high"
+        },
+        "evidence": [
+          "EV-0617efa17e53639d24869a70",
+          "EV-07fbd317f8e67dff7ea81b3f",
+          "EV-221a343e666acad94e9c1a38",
+          "EV-2259470ce74cd6149492ec07",
+          "EV-25f7527b3642730f4b178d4a",
+          "EV-32b1b2ce8e8ad993690b1bc2",
+          "EV-38105aebdcad4762a0e1314f",
+          "EV-3e9758ac9b611a465b6ab812",
+          "EV-4d90a7bdc68c7533e4414ea7",
+          "EV-554b305d31ae3b13b888d2b5",
+          "EV-56a8882fcf988f5ea55ab83d",
+          "EV-57ef4a025ac1feab797360f1",
+          "EV-58248a40903612447d2c8dab",
+          "EV-77147c940eab0a47424664f1",
+          "EV-819137f6c589158fa01b6219",
+          "EV-8dec36c9dceff2e090eb103c",
+          "EV-8e2a7f1656b16d9df7817003",
+          "EV-957c5b305d33bf83f415f88d",
+          "EV-a4edd4020d39374e90b1aa20",
+          "EV-a782acc2f0da374b2b720145",
+          "EV-acf6433eb69ae983a78fa492",
+          "EV-af17ecf0ae522ea901ea6b92",
+          "EV-b2b5f4f59b28916e41400cdc",
+          "EV-b4996976d1c839474d610e6a",
+          "EV-bf45b80996d8ab3dd704f95f",
+          "EV-c08dd1224c85a41944afe272",
+          "EV-c29c17a385c643a920eb6d21",
+          "EV-c72a5e7091a98015182a3f80",
+          "EV-c911a52af7d2afdfca5d6e5a",
+          "EV-e1e443fcea9b487bc8783761",
+          "EV-e2730d7299c44c194c77d07e",
+          "EV-eabea10dcba26382539145c9",
+          "EV-ec6c47fccf86cbc7fbf2ffcc",
+          "EV-f2138ba4a56ae058485ad7f2",
+          "EV-f338a3ef6998ce5b85a53f34"
+        ],
+        "id": "SR-PLATFORM",
+        "kind": "software_requirement",
+        "links": [
+          {
+            "relation": "derives_from",
+            "target": "SYS-PROJECT-C11"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-PROJECT-CAN"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-NORMAL-MAPPING"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-PATH-IDENTITY"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-PADDING"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-CAN-BENCH"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Implement the diagnostic server and ISO-TP transport in C11 using /usr/bin/gcc; do not use kernel ISO-TP. The reviewed initial path is Classical CAN, normal addressing, 11-bit physical request ID 0x7E0 and response ID 0x7E8 on vcan0. Use this N_AI consistently for all frames in each message. The proposed bench frame policy is TX_DL=8 with 0x00 padding; receive only configured Classical CAN frames with DLC 8 and require 0x00 in unused padding bytes. Parse PCI length, never DLC, as application length. vcan provisioning and execution remain subject to the recorded authorization/preflight hold.",
+        "title": "C11 diagnostic server and physical CAN profile"
+      },
+      {
+        "data": {
+          "acceptance": "Proposed routine profile, extended session and demo level 01 only: RID 0x0201 is memory-only sum. startRoutine 0x01 has exactly four option bytes (two u16 BE operands); results 0x03 returns one u32 BE sum; stop 0x02 is unsupported. RID 0x0202 is a synthetic fan exercise with startRoutine 0x01 exactly one demand-percent byte (0–100), stopRoutine 0x02 with no option bytes and results 0x03 with no option bytes. All 0x0202 operations only update/read synthetic model state; no hardware, actuator, reset or flash effect. Its six-byte manufacturer status record is byte0 modeled demand u8 percent; bytes1–2 modeled rpm u16 BE; bytes3–4 modeled temperature s16 BE deci°C; byte5 flags (bit7 synthetic=1, bit0 valid model observation, bits1–6 zero). Start updates only modeled requested demand; stop sets it to zero. Without a valid model observation, rpm and temperature are zero and bit0=0; with a valid observation, preserve its typed values and set bit0=1. The record never claims a physical effect or freshness. Positive responses use SID 71, echoed control-type bits and big-endian RID. RID 0201 start response has no routineStatusRecord (four bytes total); results response carries exactly four-byte u32 sum. RID 0202 start/stop/results responses each include the selected six-byte synthetic status record. Reject unsupported RID/control with specified order and exact lengths/options. No routine execution deadline is selected by the source; external results and physical achieved state are not asserted.",
+          "acceptance_conditions": [
+            "ACC-UDS-POSITIVE",
+            "ACC-UDS-NEGATIVE",
+            "ACC-SESSION"
+          ],
+          "checks": [
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 13 after common checks.",
+              "id": "SR-ROUTINE-CHK-RC-MINIMUM",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send RoutineControl with fewer than SID, control type and two-byte RID."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 31 at the RID/session-support step.",
+              "id": "SR-ROUTINE-CHK-RC-UNSUPPORTED-RID",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send unsupported RID 0xFFFF."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE",
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 33 before control-type validation.",
+              "id": "SR-ROUTINE-CHK-RC-LOCKED",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request a supported secured RID in extended session while level 01 is locked."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 12 after RID security check.",
+              "id": "SR-ROUTINE-CHK-RC-UNSUPPORTED-CONTROL",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request unsupported control type for supported unlocked RID."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 13.",
+              "id": "SR-ROUTINE-CHK-RC-OPTION-LENGTH",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send supported start control with wrong option-record length."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 31 for invalid profile option value.",
+              "id": "SR-ROUTINE-CHK-RC-OPTION-RANGE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send RID 0202 start with demand value 101."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Do not invent an NRC 22 condition; if a condition is later approved, check it after option validation.",
+              "id": "SR-ROUTINE-CHK-RC-CONDITION",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "No operating-condition input is configured for selected routines."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 24 and do not change modeled routine state.",
+              "id": "SR-ROUTINE-CHK-RC-SEQUENCE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Exercise a start/stop/results operation that violates its current routine sequence."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE",
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Decode SID/control/RID order; preserve suppression bit; accept only exact selected per-RID option grammar and reject reserved/unsupported controls.",
+              "id": "SR-ROUTINE-CHK-SYS-RC-REQUEST",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Exercise each supported RID/control with missing, exact, and extra option bytes; include control suppression bit."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Start response is exactly `71 01 02 02 32 00 00 00 00 80`; stop response is exactly `71 02 02 02 00 00 00 00 00 80`; results response is exactly `71 03 02 02 00 00 00 00 00 80`. No physical action is represented.",
+              "id": "SR-ROUTINE-CHK-RC-FAN-RESPONSE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Start 0202 with demand 50 and no valid model observation, then stop and request results."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 24.",
+              "id": "SR-ROUTINE-CHK-RC-STOP-INACTIVE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Stop RID 0202 before it has been started."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 24 and no stale result record.",
+              "id": "SR-ROUTINE-CHK-RC-RESULT-UNAVAILABLE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request results for RID 0201 before any sum has been generated."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 24 under the proposed no-restart-while-active policy.",
+              "id": "SR-ROUTINE-CHK-RC-RESTART-ACTIVE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Start RID 0202 while its model execution is already active."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Start modeled routine after full request reception and by completion of first response indicating started/in-progress; no numeric deadline is claimed.",
+              "id": "SR-ROUTINE-CHK-RC-START-WINDOW",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "Start RID 0201/0202 and observe request reception completion and first response."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Stop modeled routine after full request reception and by completion of first response indicating stopped/in-progress.",
+              "id": "SR-ROUTINE-CHK-RC-STOP-WINDOW",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Stop active RID 0202 and observe request reception completion and first response."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE",
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Acceptance, modeled action and observed model state remain distinct; no routine result authorizes physical access or confirms isolation/temperature safety.",
+              "id": "SR-ROUTINE-CHK-ALLOC-FALSE-ACCESS-EVIDENCE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Exercise start accepted/pending, result availability, stop and invalidation paths; try to infer safe access."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE",
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Only approved memory/synthetic-state effects occur; no hardware, actuator, flash or reset side effect, including after demo unlock.",
+              "id": "SR-ROUTINE-CHK-ALLOC-MODEL-REAL-CONFUSION",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "Invoke routine in each protocol/security/error branch and inspect effects."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return exactly four bytes `71 01 02 01`; no routineStatusRecord or other bytes follow.",
+              "id": "SR-ROUTINE-CHK-RC-SUM-START-RESPONSE",
+              "mode": "extendedDiagnosticSession 03, demo level 01 unlocked, physical request",
+              "trigger": "Start RID 0201 with operand bytes 00 02 00 03."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return exactly eight bytes `71 03 02 01 00 00 00 05`; the final four bytes are the u32 BE sum.",
+              "id": "SR-ROUTINE-CHK-RC-SUM-RESULT-RESPONSE",
+              "mode": "extendedDiagnosticSession 03, demo level 01 unlocked, physical request",
+              "trigger": "After the specified RID 0201 start, request results."
+            }
+          ],
+          "feasibility": "feasible within the Linux bench scope; external timing, qualification and acceptance evidence remain pending",
+          "method": "requirement-based state-transition and side-effect checks",
+          "operating_impact": "Applies to the initial vcan0 physical diagnostic path. Invalid inputs/frames are rejected or ignored as specified; no incomplete transfer reaches UDS. Synthetic status remains explicitly unavailable for freshness while clock health is unavailable. Physical cooling, motion, guarding and safe-access responses remain external.",
+          "priority": "high"
+        },
+        "evidence": [
+          "EV-118517b44cc886ae13feac2f",
+          "EV-11d4d459678caa7cb109995f",
+          "EV-14e6fd943859ca9682ada02d",
+          "EV-2db6d4f79d380b8af098c9c9",
+          "EV-6a9e353158ee0980ced3b67c",
+          "EV-77147c940eab0a47424664f1",
+          "EV-8729d9a8ec47d117961ab641",
+          "EV-882ddc922c3eaff8633cb42b",
+          "EV-8964987d49b60849e65ef4d7",
+          "EV-9955375b9d4dbc1309877cb4",
+          "EV-c41598ced7343b6492c7b7e0",
+          "EV-c66434da7f1fe27c35202630",
+          "EV-ca11cd673d1d8d96c8f8c921",
+          "EV-cb0c9685d0664b634e926568",
+          "EV-d19e86b5d1ae74d28644a112",
+          "EV-d9a959bfa1fbcd4307d6e13b",
+          "EV-dda99c55d338527a7c326820",
+          "EV-e08e516e86c4b90391bf2087",
+          "EV-e3f391467a0af3b814530d1e",
+          "EV-efb6ae904b27fe18c249a761"
+        ],
+        "id": "SR-ROUTINE",
+        "kind": "software_requirement",
+        "links": [
+          {
+            "relation": "derives_from",
+            "target": "SYS-RC-NRC-ORDER"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-RC-REQUEST"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-RC-RESPONSE"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-RC-SEQUENCE"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-RC-START-STOP"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-TEST-PEER"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Proposed routine profile, extended session and demo level 01 only: RID 0x0201 is memory-only sum. startRoutine 0x01 has exactly four option bytes (two u16 BE operands); results 0x03 returns one u32 BE sum; stop 0x02 is unsupported. RID 0x0202 is a synthetic fan exercise with startRoutine 0x01 exactly one demand-percent byte (0–100), stopRoutine 0x02 with no option bytes and results 0x03 with no option bytes. All 0x0202 operations only update/read synthetic model state; no hardware, actuator, reset or flash effect. Its six-byte manufacturer status record is byte0 modeled demand u8 percent; bytes1–2 modeled rpm u16 BE; bytes3–4 modeled temperature s16 BE deci°C; byte5 flags (bit7 synthetic=1, bit0 valid model observation, bits1–6 zero). Start updates only modeled requested demand; stop sets it to zero. Without a valid model observation, rpm and temperature are zero and bit0=0; with a valid observation, preserve its typed values and set bit0=1. The record never claims a physical effect or freshness. Positive responses use SID 71, echoed control-type bits and big-endian RID. RID 0201 start response has no routineStatusRecord (four bytes total); results response carries exactly four-byte u32 sum. RID 0202 start/stop/results responses each include the selected six-byte synthetic status record. Reject unsupported RID/control with specified order and exact lengths/options. No routine execution deadline is selected by the source; external results and physical achieved state are not asserted.",
+        "title": "RoutineControl profile and synthetic-only routine lifecycle"
+      },
+      {
+        "data": {
+          "acceptance": "Proposed demo-only profile: securityAccessType 0x01 requestSeed with exact two-byte request and no securityAccessDataRecord; 0x02 sendKey with exact six-byte request and four-byte key. The fixed four-byte big-endian exercise seed is 01 02 03 04; key is seed XOR A5A5A5A5, giving A4 A7 A6 A1 for this vector. This is deterministic demonstration logic and provides no production security, cryptographic strength or replay resistance. Count wrong keys per level; below threshold 3 return 0x35, at the third failure return 0x36 and begin 10000 ms delay; during delay valid seed requests return 0x37. Use a fresh seed→key sequence per attempt; discard seed after formatted key; already-unlocked requested level returns all-zero seed. Successful key resets counter, clears delay indication and makes only requested level unlocked. Delay state is retained/activated conservatively across restart; if elapsed-time source is unavailable or regresses during lockout, remain locked and return 0x37. Other diagnostics continue during delay. Exact state/response/length/NRC precedence follows supplied Annex I; external acceptance remains pending.",
+          "acceptance_conditions": [
+            "ACC-SECURITY-KEY",
+            "ACC-SECURITY-DELAY",
+            "ACC-SESSION",
+            "ACC-UDS-NEGATIVE"
+          ],
+          "checks": [
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SECURITY-DELAY",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Reject secured service with its applicable security-denied NRC; remain locked.",
+              "id": "SR-SECURITY-CHK-SA-LOCKED-SECURED",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "During active lockout, request F1A0 or a protected routine."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SECURITY-DELAY",
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Other diagnostic communication remains available; security delay does not block unrelated diagnostics.",
+              "id": "SR-SECURITY-CHK-SA-LOCKED-UNSECURED",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "During active lockout, read unsecured F190 and use other permitted diagnostic communication."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SECURITY-DELAY",
+                  "ACC-SECURITY-KEY",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Delay activates at selected threshold; restart with prior failure or indeterminate history conservatively enforces delay; success clears restart-delay indication; no early unlock.",
+              "id": "SR-SECURITY-CHK-SYS-SA-DELAY-RESET",
+              "mode": "initial physical Classical CAN bench profile",
+              "timing": {
+                "end": "first time sendKey may be accepted after delay expires",
+                "limit": 10000,
+                "start": "third failed sendKey response completes",
+                "unit": "ms"
+              },
+              "transition_required": true,
+              "trigger": "Reach failed-key threshold, restart in locked state, then test delay boundary."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE",
+                  "ACC-SECURITY-KEY"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 24 and do not perform key comparison.",
+              "id": "SR-SECURITY-CHK-SA-PENDING-WRONG-TYPE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "With an active pending seed, send a different sendKey type."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE",
+                  "ACC-SECURITY-KEY"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 13; apply only the state action required for this malformed branch.",
+              "id": "SR-SECURITY-CHK-SA-MALFORMED-KEY",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "With matching pending seed, send sendKey with wrong length."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 22. No vehicle condition is configured for this exercise profile.",
+              "id": "SR-SECURITY-CHK-SA-SEED-CONDITION",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request seed when a configured seed precondition is unsatisfied."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SECURITY-DELAY"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 37; remain locked until delay is known to have expired.",
+              "id": "SR-SECURITY-CHK-SA-SEED-DURING-LOCKOUT",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "Request seed while 10000 ms delay remains active."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SECURITY-KEY"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Each attempt returns NRC 35 and consumes its seed; the active-level failure count advances to two and no lockout starts before the third failure.",
+              "id": "SR-SECURITY-CHK-SA-WRONG-KEY-BELOW-THRESHOLD",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request a fresh seed and send a well-formed wrong key for attempts one and two, each in sequence."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SECURITY-DELAY",
+                  "ACC-SECURITY-KEY"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 36, increment that level counter and start the 10000 ms delay.",
+              "id": "SR-SECURITY-CHK-SA-WRONG-KEY-THRESHOLD",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send the third well-formed wrong key in the active level."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SECURITY-KEY"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return exactly 67 01 01 02 03 04.",
+              "id": "SR-SECURITY-CHK-SA-SEED-RESPONSE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request seed for locked level 01."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SECURITY-KEY"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return all-zero four-byte seed.",
+              "id": "SR-SECURITY-CHK-SA-SEED-UNLOCKED",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request seed for already unlocked level 01."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE",
+                  "ACC-SECURITY-KEY"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Reject with NRC 24 and do not unlock.",
+              "id": "SR-SECURITY-CHK-SA-KEY-WITHOUT-SEED",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "Send key without a current matching requestSeed."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SECURITY-KEY"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "For seed `01 02 03 04`, send key `A4 A7 A6 A1`. Return exactly `67 02` (two bytes), unlock only level 01, reset its failed-attempt counter and clear its active seed/delay indication.",
+              "id": "SR-SECURITY-CHK-SA-VALID-KEY",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "Send key A4 A7 A6 A1 for seed 01 02 03 04."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION",
+                  "ACC-SECURITY-KEY"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "No second-level request is accepted; no other-level unlock behavior is claimed.",
+              "id": "SR-SECURITY-CHK-SA-FAILED-OTHER-LEVEL",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "No second security level is configured in this profile."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 13; do not issue or retain a seed.",
+              "id": "SR-SECURITY-CHK-SA-SEED-EXTRA-DATA",
+              "mode": "extendedDiagnosticSession 03, physical request",
+              "trigger": "Send requestSeed type 01 with one or more extra securityAccessDataRecord bytes."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 12; do not compare a key or change unlock/failure state.",
+              "id": "SR-SECURITY-CHK-SA-UNSUPPORTED-TYPE",
+              "mode": "extendedDiagnosticSession 03, physical request",
+              "trigger": "Send a well-formed SecurityAccess request with unsupported securityAccessType."
+            }
+          ],
+          "feasibility": "feasible within the Linux bench scope; external timing, qualification and acceptance evidence remain pending",
+          "method": "requirement-based state/fault injection and raw bytes",
+          "operating_impact": "Applies to the initial vcan0 physical diagnostic path. Invalid inputs/frames are rejected or ignored as specified; no incomplete transfer reaches UDS. Synthetic status remains explicitly unavailable for freshness while clock health is unavailable. Physical cooling, motion, guarding and safe-access responses remain external.",
+          "priority": "high"
+        },
+        "evidence": [
+          "EV-07c63d51a31e7b2d51cd0f75",
+          "EV-1e4d1b24b9a6c50364aca2c9",
+          "EV-238f6af7ed32598e7ba819c2",
+          "EV-383866afaa9ab9ebb28600ec",
+          "EV-4084e13d824ed022a5e6352e",
+          "EV-445b2a68ce088a9fee0eb1ce",
+          "EV-44f891fe60891343bc246fb7",
+          "EV-50858288cf0b3dcc350139b1",
+          "EV-5265b887241823ee339f0a1b",
+          "EV-5856d7715ae3dab0987e799a",
+          "EV-6099bd722456b25c6d7cf0ff",
+          "EV-6270ab7318b03db9d1c5b592",
+          "EV-77147c940eab0a47424664f1",
+          "EV-7b1fd11ea53cf97131660adb",
+          "EV-7c7c2f0b515fef997a5e5203",
+          "EV-882ddc922c3eaff8633cb42b",
+          "EV-9d82b92c642d7bd2298e0cf3",
+          "EV-ac85f297789e519b2031cbf8",
+          "EV-b1a7bcab6450c2fff049cb56",
+          "EV-b93041f0bd919a3c74fb000d",
+          "EV-c0fadb2c60c4637149068058",
+          "EV-c66434da7f1fe27c35202630",
+          "EV-cb0c9685d0664b634e926568",
+          "EV-d19e86b5d1ae74d28644a112",
+          "EV-d5160fc3328b629c566bfae9",
+          "EV-dda99c55d338527a7c326820",
+          "EV-e3f391467a0af3b814530d1e",
+          "EV-e528b152fe669998455be1ac",
+          "EV-fb00b7b8fd2bd09462cf516f",
+          "EV-fd7af36c00395b162994a516"
+        ],
+        "id": "SR-SECURITY",
+        "kind": "software_requirement",
+        "links": [
+          {
+            "relation": "derives_from",
+            "target": "SYS-SA-COMMUNICATION"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-SA-DELAY-RESET"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-SA-ERROR-PATHS"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-SA-GRAMMAR"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-SA-INVALID-KEY"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-SA-NRC"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-SA-PARAMETERS"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-SA-RESPONSE"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-SA-SEED-STATE"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-SA-UNLOCK"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-TEST-PEER"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Proposed demo-only profile: securityAccessType 0x01 requestSeed with exact two-byte request and no securityAccessDataRecord; 0x02 sendKey with exact six-byte request and four-byte key. The fixed four-byte big-endian exercise seed is 01 02 03 04; key is seed XOR A5A5A5A5, giving A4 A7 A6 A1 for this vector. This is deterministic demonstration logic and provides no production security, cryptographic strength or replay resistance. Count wrong keys per level; below threshold 3 return 0x35, at the third failure return 0x36 and begin 10000 ms delay; during delay valid seed requests return 0x37. Use a fresh seed→key sequence per attempt; discard seed after formatted key; already-unlocked requested level returns all-zero seed. Successful key resets counter, clears delay indication and makes only requested level unlocked. Delay state is retained/activated conservatively across restart; if elapsed-time source is unavailable or regresses during lockout, remain locked and return 0x37. Other diagnostics continue during delay. Exact state/response/length/NRC precedence follows supplied Annex I; external acceptance remains pending.",
+        "title": "Demonstration-only SecurityAccess profile and delay behavior"
+      },
+      {
+        "data": {
+          "acceptance": "Proposed exact profile: startup/defaultSession 0x01 and extendedDiagnosticSession 0x03 only; programming session unsupported. 0x10 and unsecured DID F190 are available in both sessions; 0x22 F1A0, 0x27 demo SecurityAccess and both RIDs 0x0201/0x0202 are extended-session only, with both routines requiring demo level 0x01 unlocked. No service requires a physical safety condition. Proposed S3Server timeout is 5000 ms for extended session; absence/expiry returns to default and relocks/reset session-dependent state. TesterPresent (0x3E) is not selected. Proposed S3Server profile is 5000 ms inactivity, restarted on receipt of each complete physically addressed ISO-TP message at 0x7E0; malformed/ignored frames do not restart it. This is a manufacturer profile proposal for review, not a claim about missing ISO 14229-2 semantics. Positive 0x10 response is 0x50 + echoed session + P2/P2*; proposal P2=50 ms encoded 0x0032 and P2*=5000 ms encoded 10 ms units as 0x01F4. Activate new timing only after response transmitted under old timing. Default session has no expiry/TesterPresent requirement. Switching sessions applies source-defined event stop/reinitialization and security relock. Values and profile require project-owner review; absent ISO 14229-2/-3 timing semantics remain a conformance hold.",
+          "acceptance_conditions": [
+            "ACC-SESSION",
+            "ACC-UDS-POSITIVE",
+            "ACC-UDS-NEGATIVE"
+          ],
+          "checks": [
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 12; reserved values have no manufacturer-specific assignment.",
+              "id": "SR-SESSION-CHK-DSC-UNSUPPORTED-SESSION",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request reserved/unsupported session value with correct length."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 13.",
+              "id": "SR-SESSION-CHK-DSC-LENGTH",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send DiagnosticSessionControl with missing or extra request bytes."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 22 and retain the current session. No vehicle interlock condition is configured by this profile.",
+              "id": "SR-SESSION-CHK-DSC-CONDITIONS",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Exercise a session transition only if a reviewed configured transition condition is unsatisfied."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION",
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Decode one session-type byte; bits 6–0 select 01/03 and bit 7 suppression; no data parameters; reserved values have no assigned manufacturer meaning.",
+              "id": "SR-SESSION-CHK-SYS-DSC-REQUEST",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send SID 0x10 with suppression/session bits and extra or missing bytes."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION",
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "For sent positive response emit 0x50, echoed bits 6–0, P2=0x0032 and P2*=0x01F4 in big-endian; fields denote 50 ms and 5000 ms.",
+              "id": "SR-SESSION-CHK-SYS-DSC-RESPONSE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request default and extended session and inspect raw response."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Accept selected session requests in both sessions, subject to exact session type validation.",
+              "id": "SR-SESSION-CHK-PERMISSION-10",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send SID 10 in default and extended sessions."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Read unsecured F190 in both sessions.",
+              "id": "SR-SESSION-CHK-PERMISSION-F190",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Read F190 in default and extended sessions."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Treat F1A0 as unavailable in this session and return NRC 31 because no requested DID is supported in the active session.",
+              "id": "SR-SESSION-CHK-PERMISSION-F1A0-DEFAULT",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request only F1A0 in defaultSession."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 33 and no record bytes.",
+              "id": "SR-SESSION-CHK-PERMISSION-F1A0-LOCKED",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request F1A0 in extended session while level 01 is locked."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION",
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return exactly the 11-byte synthetic status record, with clock-health unavailable fields as specified.",
+              "id": "SR-SESSION-CHK-PERMISSION-F1A0-UNLOCKED",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request F1A0 in extended session after demo level 01 unlock."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION",
+                  "ACC-SECURITY-KEY"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Reject in default session; permit supported 01/02 exchange only in extended session.",
+              "id": "SR-SESSION-CHK-PERMISSION-27",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request SecurityAccess in default and extended sessions."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Exactly one session is active and it is defaultSession 01.",
+              "id": "SR-SESSION-CHK-DSC-STARTUP",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Start the server and observe its active session."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "DefaultSession remains active; it has no S3 expiry or TesterPresent requirement.",
+              "id": "SR-SESSION-CHK-DSC-DEFAULT-IDLE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Leave the server powered in defaultSession without requests."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return to defaultSession and clear/relock the profile state required on that transition.",
+              "id": "SR-SESSION-CHK-DSC-EXTENDED-EXPIRY",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "Enter extended session then allow 5000 ms proposed inactivity interval to expire without requests."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION",
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Transmit the positive response with old protocol timings through completion, then activate new-session timings.",
+              "id": "SR-SESSION-CHK-DSC-SWITCH-SUCCESS",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request transition from default to extended session."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE",
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Transmit applicable negative response and retain the active session.",
+              "id": "SR-SESSION-CHK-DSC-SWITCH-REJECT",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request unsupported/reserved transition."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Follow positive-response and session reinitialization semantics for that session.",
+              "id": "SR-SESSION-CHK-DSC-SAME-SESSION",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request the already active session."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Apply entry reinitialization and destination-session service set; no unsupported service state is enabled.",
+              "id": "SR-SESSION-CHK-DSC-TRANSITION-TO-EXT",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Switch default to extended session."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Apply same-session reinitialization: stop configured events (none selected), relock security and reset dependent state while preserving supported destination functions.",
+              "id": "SR-SESSION-CHK-DSC-TRANSITION-REENTER",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "Request extended session while already in extended session."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Stop configured events (none selected), relock security, clear unsupported session-dependent behavior and reset session state; retain long-term data.",
+              "id": "SR-SESSION-CHK-DSC-TRANSITION-DEFAULT",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "Switch extended session back to default."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "For each selected RID, return NRC 0x31 and do not change routine state; the routine is unavailable outside extendedSession.",
+              "id": "SR-SESSION-CHK-PERMISSION-31-DEFAULT",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request RID 0201 and RID 0202 while in defaultSession 0x01."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "For each selected RID, return NRC 0x33 and do not change routine state; the security gate applies before routine control.",
+              "id": "SR-SESSION-CHK-PERMISSION-31-EXTENDED-LOCKED",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request RID 0201 and RID 0202 while in extendedSession 0x03 with demo level 0x01 locked."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION",
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Permit the selected RID operation subject to its per-RID control, exact option grammar, and current routine sequence; return its specified positive response only when those checks pass.",
+              "id": "SR-SESSION-CHK-PERMISSION-31-EXTENDED-UNLOCKED",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Request RID 0201 and RID 0202 while in extendedSession 0x03 after successful demo level 0x01 unlock."
+            }
+          ],
+          "feasibility": "feasible within the Linux bench scope; external timing, qualification and acceptance evidence remain pending",
+          "method": "state-transition and raw-byte peer acceptance",
+          "operating_impact": "Applies to the initial vcan0 physical diagnostic path. Invalid inputs/frames are rejected or ignored as specified; no incomplete transfer reaches UDS. Synthetic status remains explicitly unavailable for freshness while clock health is unavailable. Physical cooling, motion, guarding and safe-access responses remain external.",
+          "priority": "high"
+        },
+        "evidence": [
+          "EV-01fc2bed33b70b9ed2809136",
+          "EV-1061ba826ff20207fe0c9dbb",
+          "EV-2e3b7c83f83e510235e742ec",
+          "EV-3a2f4769ff40d1f7e179e662",
+          "EV-431a185b8d6ed8ef4866d306",
+          "EV-44f891fe60891343bc246fb7",
+          "EV-51f3a64ae7219f33458f4d92",
+          "EV-5730690ece6ebb6b7cf9f44f",
+          "EV-77147c940eab0a47424664f1",
+          "EV-83541dfb5f297e8bec1563fd",
+          "EV-882ddc922c3eaff8633cb42b",
+          "EV-97ed3d419a367b8c7ccd8e3e",
+          "EV-9fce67dbdf6d194b2c461d35",
+          "EV-b4108000cec8ed7ba00206a2",
+          "EV-c66434da7f1fe27c35202630",
+          "EV-cb0c9685d0664b634e926568",
+          "EV-d19e86b5d1ae74d28644a112",
+          "EV-d6275d337410d4d2e135dc2e",
+          "EV-da4fc655aad5e1965116fb18",
+          "EV-dd6e959a4e6dc0b92cd49679",
+          "EV-dda99c55d338527a7c326820",
+          "EV-e3f391467a0af3b814530d1e"
+        ],
+        "id": "SR-SESSION",
+        "kind": "software_requirement",
+        "links": [
+          {
+            "relation": "derives_from",
+            "target": "SYS-DSC-NRC"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-DSC-REQUEST"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-DSC-RESPONSE"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-DSC-SERVICE-ELIGIBILITY"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-DSC-STATE"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-DSC-SWITCH"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-DSC-TRANSITIONS"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-TEST-PEER"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Proposed exact profile: startup/defaultSession 0x01 and extendedDiagnosticSession 0x03 only; programming session unsupported. 0x10 and unsecured DID F190 are available in both sessions; 0x22 F1A0, 0x27 demo SecurityAccess and both RIDs 0x0201/0x0202 are extended-session only, with both routines requiring demo level 0x01 unlocked. No service requires a physical safety condition. Proposed S3Server timeout is 5000 ms for extended session; absence/expiry returns to default and relocks/reset session-dependent state. TesterPresent (0x3E) is not selected. Proposed S3Server profile is 5000 ms inactivity, restarted on receipt of each complete physically addressed ISO-TP message at 0x7E0; malformed/ignored frames do not restart it. This is a manufacturer profile proposal for review, not a claim about missing ISO 14229-2 semantics. Positive 0x10 response is 0x50 + echoed session + P2/P2*; proposal P2=50 ms encoded 0x0032 and P2*=5000 ms encoded 10 ms units as 0x01F4. Activate new timing only after response transmitted under old timing. Default session has no expiry/TesterPresent requirement. Switching sessions applies source-defined event stop/reinitialization and security relock. Values and profile require project-owner review; absent ISO 14229-2/-3 timing semantics remain a conformance hold.",
+        "title": "Diagnostic session profile, permissions, timers, and transitions"
+      },
+      {
+        "data": {
+          "acceptance": "Proposed server receive-FC profile: BS=8, STmin=5 ms, N_WFTmax=3 transmitted WAIT frames. Adapt to each peer CTS; BS=0 permits all remaining CFs, BS=1–255 bounds the current block. WAIT restarts N_Bs and never permits CF; overflow aborts transmission. Reserved FlowStatus aborts with N_INVALID_FS. A sender receiving reserved STmin substitutes 127 ms for the transfer remainder; valid 0–127 ms and 100–900 µs encodings are decoded exactly. Enforce STmin from prior CF data-link confirmation to next L_Data.request. For this initial one-path profile choose half-duplex. Follow source-defined unexpected-traffic behavior for idle, reception, and transmission. WAIT exhaustion means the receiver has sent three WAITs and cannot issue CTS by its deadline; abort and report N_WFT_OVRN. These are proposed profile values for review, not target timing evidence.",
+          "acceptance_conditions": [
+            "ACC-ISOTP-FC",
+            "ACC-ISOTP-SEQUENCE",
+            "ACC-ISOTP-MALFORMED"
+          ],
+          "checks": [
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-FC"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Obey each received CTS: BS=0 sends all remaining CFs; BS=1–255 waits at the block boundary; final block may be shorter.",
+              "id": "SR-TRANSPORT-FLOW-CHK-FC-SENDER-CTS",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Transmit a segmented UDS response after peer CTS values BS=0, 1, 8 and a short final block."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-FC"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Send CTS after each acceptable FF and at the required nonzero-BS block boundary, using the selected receive BS=8/STmin=5 ms.",
+              "id": "SR-TRANSPORT-FLOW-CHK-FC-RECEIVER-CTS",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Receive segmented UDS requests requiring initial and nonzero-BS continuation CTS."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-FC"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Abort transmission and report N_BUFFER_OVFLW; ignore BS/STmin fields.",
+              "id": "SR-TRANSPORT-FLOW-CHK-FC-SENDER-OVERFLOW",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "Receive peer FC.OVFLW during an active segmented response."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-MALFORMED",
+                  "ACC-ISOTP-MULTIFRAME"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Send FC.OVFLW only as the response to that FF; abort without truncation or UDS dispatch.",
+              "id": "SR-TRANSPORT-FLOW-CHK-FC-RECEIVER-OVERFLOW",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "Receive a valid FF whose declared length exceeds the 4095-byte receive limit."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-FC",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Sender adapts each CTS; server’s own BS/STmin remain the proposed fixed (8, 5 ms) policy across receive FCs.",
+              "id": "SR-TRANSPORT-FLOW-CHK-SYS-TP-FC-PARAMETER-POLICY",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Change peer BS/STmin between CTS frames during one response."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-FC",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Continue waiting, ignore WAIT BS/STmin, restart N_Bs, and send no CF until CTS.",
+              "id": "SR-TRANSPORT-FLOW-CHK-SYS-TP-FC-WAIT",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Inject FC.WAIT with nonzero BS/STmin and then CTS."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-FC",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Abort and report N_INVALID_FS; do not treat as CTS, WAIT, or overflow.",
+              "id": "SR-TRANSPORT-FLOW-CHK-SYS-TP-FS-ERROR",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "Inject reserved FC FlowStatus 3–15 during active transmission."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-FC",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Each next request is no earlier than the decoded gap: 0–127 ms or 100–900 µs.",
+              "id": "SR-TRANSPORT-FLOW-CHK-SYS-TP-STMIN",
+              "mode": "initial physical Classical CAN bench profile",
+              "timing": {
+                "end": "next CF L_Data.request; actual separation must be at least selected STmin",
+                "limit": 5,
+                "start": "completion of the prior CF L_Data.confirm",
+                "unit": "ms"
+              },
+              "trigger": "Measure CF data-link confirmation to next CF data-link request for each valid encoded STmin."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-FC",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Use 127 ms for the rest of the active transfer; do not set zero delay or misclassify as invalid FlowStatus.",
+              "id": "SR-TRANSPORT-FLOW-CHK-SYS-TP-STMIN-RESERVED",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Inject reserved STmin values 0x80–0xF0 and 0xFA–0xFF."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-FC",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "No more than three WAIT FCs are sent consecutively; N_WFTmax governs transmitted WAIT count.",
+              "id": "SR-TRANSPORT-FLOW-CHK-SYS-TP-NWFTMAX",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Cause receiver resource delay during segmented reception."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-FC",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Abort reception with N_WFT_OVRN; do not send a fourth WAIT; peer observes no further FC and times out N_Bs.",
+              "id": "SR-TRANSPORT-FLOW-CHK-SYS-TP-WAIT-OVERRUN",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "After three transmitted WAITs, prevent CTS meeting the performance deadline."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-FC",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Valid same-path SF/physical FF can start reception; unexpected CF/FC/unknown and functional FF are ignored; unrelated identity does not disturb state.",
+              "id": "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-IDLE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Inject valid SF/FF and unexpected CF/FC/unknown PDU while idle on same or unrelated N_AI."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-FC",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Same-path valid SF/physical FF terminates old reception with N_UNEXP_PDU then starts new; unawaited CF/unknown is ignored; half-duplex unexpected FC is ignored.",
+              "id": "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-RX",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "Inject a new SF/FF, awaited/unawaited CF, unknown PDU, or FC during reception."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-FC",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Apply the selected half-duplex rule: ignore incoming SF/FF/CF as specified and route valid FC to the active sender; malformed FC follows its specific error rule.",
+              "id": "SR-TRANSPORT-FLOW-CHK-SYS-TP-UNEXPECTED-TX",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Inject SF/FF/CF/FC during active response transmission."
+            }
+          ],
+          "feasibility": "feasible within the Linux bench scope; external timing, qualification and acceptance evidence remain pending",
+          "method": "requirement-based raw-CAN capture/injection",
+          "operating_impact": "Applies to the initial vcan0 physical diagnostic path. Invalid inputs/frames are rejected or ignored as specified; no incomplete transfer reaches UDS. Synthetic status remains explicitly unavailable for freshness while clock health is unavailable. Physical cooling, motion, guarding and safe-access responses remain external.",
+          "priority": "high"
+        },
+        "evidence": [
+          "EV-071eb7b3bc0a7f44cfae3551",
+          "EV-0833c56e697e71dd3bade3cc",
+          "EV-0f5c1e40ab624938b6e159f6",
+          "EV-11ae23252e5a5bda7782daca",
+          "EV-1d74477d04976c0e19403363",
+          "EV-2221e9023dd8fc07bf6b1ed4",
+          "EV-232689f9639d90a0170b6213",
+          "EV-30bdcb169a5232dd429f1763",
+          "EV-32b1b2ce8e8ad993690b1bc2",
+          "EV-38105aebdcad4762a0e1314f",
+          "EV-3d0a5bf1e04c4d011270a1c0",
+          "EV-4beb8938ec3970199ec32215",
+          "EV-5695279d7a4b20760ebe6947",
+          "EV-672a2d11695cdd1b2dbf6d13",
+          "EV-77147c940eab0a47424664f1",
+          "EV-77b201ec6748b950e6baa768",
+          "EV-8114edc0a78b6e258eb67c08",
+          "EV-819137f6c589158fa01b6219",
+          "EV-84d00595c2c567bded6e7101",
+          "EV-89c4fb2fef3dfa1fab4260ee",
+          "EV-8add6bb975c3e51ac9f51795",
+          "EV-921e142eeb654f0f9c76c922",
+          "EV-957c5b305d33bf83f415f88d",
+          "EV-9d8da3abeb51e2f1b68a274e",
+          "EV-9fbdb21feeb505a113a756b6",
+          "EV-a82287a8c6b3518af127b9f8",
+          "EV-b26a704fa1eb476de70a4820",
+          "EV-c08dd1224c85a41944afe272",
+          "EV-c9229fb8c74fa63b6337db25",
+          "EV-d4468295968b903a95047376",
+          "EV-d90d422116d1e619fd3bd799",
+          "EV-dead88d7c125a2e8637ee28c",
+          "EV-df2a41c9c78806bfba5eca5c",
+          "EV-e1e443fcea9b487bc8783761",
+          "EV-ec13f1239e7e3ecf98b4c042",
+          "EV-ed9b1c962bc51ea261877b99",
+          "EV-edfc43d8288e8e855b0b5d83",
+          "EV-f2138ba4a56ae058485ad7f2",
+          "EV-f41369d1b48ba96e4c7cdf43",
+          "EV-f44faffcd5fd9578ac2ea5d3",
+          "EV-f8dec74eea070019e537069b",
+          "EV-fc0eaf8adc3a900a5d78ce62"
+        ],
+        "id": "SR-TRANSPORT-FLOW",
+        "kind": "software_requirement",
+        "links": [
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-FC-CTS"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-FC-OVERFLOW"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-FC-PARAMETER-POLICY"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-FC-WAIT"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-FS-ERROR"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-STMIN"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-STMIN-RESERVED"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-NWFTMAX"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-WAIT-OVERRUN"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-UNEXPECTED-IDLE"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-UNEXPECTED-RX"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-UNEXPECTED-TX"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-CAN-BENCH"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-TRANSPORT-UDS"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-CAN-TIME-EVIDENCE"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Proposed server receive-FC profile: BS=8, STmin=5 ms, N_WFTmax=3 transmitted WAIT frames. Adapt to each peer CTS; BS=0 permits all remaining CFs, BS=1–255 bounds the current block. WAIT restarts N_Bs and never permits CF; overflow aborts transmission. Reserved FlowStatus aborts with N_INVALID_FS. A sender receiving reserved STmin substitutes 127 ms for the transfer remainder; valid 0–127 ms and 100–900 µs encodings are decoded exactly. Enforce STmin from prior CF data-link confirmation to next L_Data.request. For this initial one-path profile choose half-duplex. Follow source-defined unexpected-traffic behavior for idle, reception, and transmission. WAIT exhaustion means the receiver has sent three WAITs and cannot issue CTS by its deadline; abort and report N_WFT_OVRN. These are proposed profile values for review, not target timing evidence.",
+        "title": "ISO-TP flow control and sender pacing profile"
+      },
+      {
+        "data": {
+          "acceptance": "For the configured Classical CAN normal-addressing path, send payloads of 1–7 bytes as SF with the correct SF_DL; use FF only when a payload does not fit an SF. Receive and parse the 2016 FF grammar including the >4095 escape form before applying the proposed finite 4095-byte application payload limit. Valid over-limit FF receives FC.OVFLW and aborts without unchecked allocation or truncation; invalid FF lengths are ignored without FC. Invalid SF (zero or longer than available bytes) is ignored without upper-layer dispatch. Receive RX_DL from the FF and check subsequent CF lengths, sequence numbers (1, modulo 16), declared remaining length and final padding. Deliver only a complete exact-length payload after all required CFs succeed. The selected padded frame policy uses DLC 8 and 0x00 padding; padding is never application data.",
+          "acceptance_conditions": [
+            "ACC-ISOTP-MULTIFRAME",
+            "ACC-ISOTP-SEQUENCE",
+            "ACC-ISOTP-MALFORMED"
+          ],
+          "checks": [
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-MULTIFRAME",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Only complete, error-free payload bytes reach UDS; failed/partial transfers produce the contracted result and no UDS request.",
+              "id": "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-MESSAGE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Exercise valid SF and segmented transfers and inject a mid-transfer failure."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-MULTIFRAME",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "SF/FF/CF/FC are distinguished by PCI type; reserved types are ignored as unknown PDUs; DLC is not treated as UDS length.",
+              "id": "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-PCI",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Inject all PCI high-nibble values and compare payload length against DLC."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-MULTIFRAME",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Lengths 1–7 use SF with exact SF_DL; length 8 uses FF.",
+              "id": "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SF",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send payload lengths 1, 7, and 8 bytes on Classical CAN."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-MULTIFRAME",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Invalid SF or padding is ignored and never dispatched; valid SF is accepted only under the selected DLC=8/0x00 receive policy.",
+              "id": "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SF-ERROR",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Inject SF_DL=0, SF_DL larger than data, short padded DLC, and bad pad bytes."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-MULTIFRAME",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Lengths 8–4095 use 12-bit FF_DL; >4095 uses zero FF_DL prefix and 32-bit big-endian length, parsed before buffer decision.",
+              "id": "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-FF-ENCODING",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Exercise FF lengths 8, 4095, 4096, and the 2016 escape form above 4095."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Ignore invalid FF without sending FC and without upper-layer delivery.",
+              "id": "SR-TRANSPORT-MESSAGE-CHK-FF-INVALID-LENGTH",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Inject FF with CAN_DL<8, FF_DL below minimum, or invalid escape length <=4095."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-MULTIFRAME",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Send FC.OVFLW, abort without allocating unchecked length, truncating, or dispatching a partial message.",
+              "id": "SR-TRANSPORT-MESSAGE-CHK-FF-OVERSIZE",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "Inject valid FF declaring a message longer than 4095 bytes, including valid escape encoding."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-MULTIFRAME",
+                  "ACC-ISOTP-MALFORMED"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "An 8-byte Classical CAN FF establishes RX_DL=8; non-final CFs obey that length and only permitted final shortening/padding is accepted.",
+              "id": "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-RXDL",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Vary FF CAN_DL and subsequent CF CAN_DL."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-SEQUENCE",
+                  "ACC-ISOTP-MULTIFRAME"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "First CF uses SN=1; SN increments modulo 16 without reset at FC; final padding is excluded and only declared bytes are delivered.",
+              "id": "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-CF",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "Reassemble payload across CF SN 15→0 and a block boundary."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-SEQUENCE",
+                  "ACC-ISOTP-MULTIFRAME"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Abort with N_WRONG_SN, deliver no partial request, and recover for the next valid transfer.",
+              "id": "SR-TRANSPORT-MESSAGE-CHK-SYS-TP-SN-ERROR",
+              "mode": "initial physical Classical CAN bench profile",
+              "transition_required": true,
+              "trigger": "Inject duplicate, skipped, or out-of-order awaited CF, then a fresh valid request."
+            }
+          ],
+          "feasibility": "feasible within the Linux bench scope; external timing, qualification and acceptance evidence remain pending",
+          "method": "requirement-based raw-CAN capture/injection",
+          "operating_impact": "Applies to the initial vcan0 physical diagnostic path. Invalid inputs/frames are rejected or ignored as specified; no incomplete transfer reaches UDS. Synthetic status remains explicitly unavailable for freshness while clock health is unavailable. Physical cooling, motion, guarding and safe-access responses remain external.",
+          "priority": "high"
+        },
+        "evidence": [
+          "EV-00c8282109d7b136a8bbf7b2",
+          "EV-0617efa17e53639d24869a70",
+          "EV-07919189d6e77d6bebbfc56e",
+          "EV-07fbd317f8e67dff7ea81b3f",
+          "EV-0833c56e697e71dd3bade3cc",
+          "EV-0d209f248212de75521d7922",
+          "EV-0f5c1e40ab624938b6e159f6",
+          "EV-13dd6ad7c510b2b5eea5ee8d",
+          "EV-16a04508d727aa5f3a3b4c4f",
+          "EV-2221e9023dd8fc07bf6b1ed4",
+          "EV-232689f9639d90a0170b6213",
+          "EV-32b1b2ce8e8ad993690b1bc2",
+          "EV-3e9758ac9b611a465b6ab812",
+          "EV-4277c0988d7bcc9592ccc043",
+          "EV-62036801d0896a05935b0fbb",
+          "EV-77147c940eab0a47424664f1",
+          "EV-77b201ec6748b950e6baa768",
+          "EV-79bb5816b30e5d3f677c5243",
+          "EV-8114edc0a78b6e258eb67c08",
+          "EV-819137f6c589158fa01b6219",
+          "EV-839aa1b1552d728fe83219f9",
+          "EV-845933ddff7be5edb131d38f",
+          "EV-84d00595c2c567bded6e7101",
+          "EV-8add6bb975c3e51ac9f51795",
+          "EV-8e2a7f1656b16d9df7817003",
+          "EV-921e142eeb654f0f9c76c922",
+          "EV-957c5b305d33bf83f415f88d",
+          "EV-99e26b372f0a2b5a5a0b6caa",
+          "EV-9af92776afdaf5f08499fc58",
+          "EV-a82287a8c6b3518af127b9f8",
+          "EV-ad8d08983e48e63182fd4c6d",
+          "EV-c08dd1224c85a41944afe272",
+          "EV-c911a52af7d2afdfca5d6e5a",
+          "EV-d90d422116d1e619fd3bd799",
+          "EV-dda236a0d0d068ed722eef44",
+          "EV-e1e443fcea9b487bc8783761",
+          "EV-e200a22d7c2279dcd6207364",
+          "EV-eabea10dcba26382539145c9",
+          "EV-eb97fc610c71c0282f3396c4",
+          "EV-ec13f1239e7e3ecf98b4c042",
+          "EV-f2138ba4a56ae058485ad7f2",
+          "EV-f35eaad973a6e2fcb6e356f0",
+          "EV-f83e162b73c91365925a2e37"
+        ],
+        "id": "SR-TRANSPORT-MESSAGE",
+        "kind": "software_requirement",
+        "links": [
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-MESSAGE"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-PCI"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-SF"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-SF-ERROR"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-FF-ENCODING"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-FF-ERROR"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-RXDL"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-CF"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-SN-ERROR"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-CAN-BENCH"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-TRANSPORT-UDS"
+          }
+        ],
+        "owner": "seif",
+        "statement": "For the configured Classical CAN normal-addressing path, send payloads of 1–7 bytes as SF with the correct SF_DL; use FF only when a payload does not fit an SF. Receive and parse the 2016 FF grammar including the >4095 escape form before applying the proposed finite 4095-byte application payload limit. Valid over-limit FF receives FC.OVFLW and aborts without unchecked allocation or truncation; invalid FF lengths are ignored without FC. Invalid SF (zero or longer than available bytes) is ignored without upper-layer dispatch. Receive RX_DL from the FF and check subsequent CF lengths, sequence numbers (1, modulo 16), declared remaining length and final padding. Deliver only a complete exact-length payload after all required CFs succeed. The selected padded frame policy uses DLC 8 and 0x00 padding; padding is never application data.",
+        "title": "ISO-TP payload framing, reassembly, and upper-layer dispatch"
+      },
+      {
+        "data": {
+          "acceptance": "Proposed initial-path N_As, N_Ar, N_Bs and N_Cr timeouts are each 1000 ms; expiry is not before the configured timeout and occurs no later than 150% of it. Preserve source-defined timer start/end events across FC blocks and WAIT restarts: N_As/N_Ar from L_Data.request to L_Data.confirm; N_Bs from FF/last block-CF confirmation or received WAIT to FC indication; N_Cr from FC confirmation or prior CF indication to next CF indication. Configure/verify N_Br+N_Ar <900 ms and N_Cs+N_As <900 ms. Report the first applicable simultaneous result in order N_TIMEOUT_A, N_TIMEOUT_Bs, N_TIMEOUT_Cr, N_WRONG_SN, N_INVALID_FS, N_UNEXP_PDU, N_WFT_OVRN, N_BUFFER_OVFLW, N_ERROR when multiple results are genuinely detected simultaneously; N_OK means success only, and N_ERROR is used only when no more specific result applies. The selected initial profile has one configured path and half-duplex operation, so it has no concurrent transfer contexts. Priority pairs requiring mutually exclusive active protocol states are unreachable and are not injected. Preserve the cited N_Result order conditionally: an architecture review shall identify any same-state timeout/input race actually reachable in the implementation, and only such reachable races receive a priority check. No reachable overlapping pair is inferred here. Clock-domain mapping, event resolution and uncertainty must be captured. Linux timing is host-indicative; no target timing claim is made.",
+          "acceptance_conditions": [
+            "ACC-ISOTP-FC",
+            "ACC-ISOTP-TIMEOUT"
+          ],
+          "checks": [
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-FC",
+                  "ACC-ISOTP-TIMEOUT"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "N_Br + N_Ar < 900 ms for proposed N_Bs_timeout 1000 ms.",
+              "id": "SR-TRANSPORT-TIMERS-CHK-NBR-NAR-PERFORMANCE",
+              "mode": "initial physical Classical CAN bench profile",
+              "timing": {
+                "end": "receiver FC L_Data.confirm; strict inequality required",
+                "limit": 900,
+                "start": "L_Data.indication (FF/CF) requiring receiver processing",
+                "unit": "ms"
+              },
+              "trigger": "Measure receiver N_Br + N_Ar from the applicable data-link events."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-FC",
+                  "ACC-ISOTP-TIMEOUT"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "N_Cs + N_As < 900 ms for proposed N_Cr_timeout 1000 ms.",
+              "id": "SR-TRANSPORT-TIMERS-CHK-NCS-NAS-PERFORMANCE",
+              "mode": "initial physical Classical CAN bench profile",
+              "timing": {
+                "end": "next CF L_Data.confirm; strict inequality required",
+                "limit": 900,
+                "start": "L_Data.confirm (FC) requiring sender processing",
+                "unit": "ms"
+              },
+              "trigger": "Measure sender N_Cs + N_As from the applicable data-link events."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-TIMEOUT",
+                  "ACC-ISOTP-FC"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Abort the applicable transfer and report N_TIMEOUT_A; do not deliver partial application data. The proposed timeout is 1000 ms and expiry is no later than 1500 ms from the stated start.",
+              "id": "SR-TRANSPORT-TIMERS-CHK-N-AS",
+              "mode": "initial physical Classical CAN bench profile",
+              "timing": {
+                "end": "matching L_Data.confirm for that transmitted N_PDU or abort result N_TIMEOUT_A; expiry shall not precede 1000 ms.",
+                "limit": 1500,
+                "start": "Sender L_Data.request",
+                "unit": "ms"
+              },
+              "transition_required": true,
+              "trigger": "Withhold matching L_Data.confirm for that transmitted N_PDU after Sender L_Data.request until the N-AS timer expires."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-TIMEOUT",
+                  "ACC-ISOTP-FC"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Abort the applicable transfer and report N_TIMEOUT_A; do not deliver partial application data. The proposed timeout is 1000 ms and expiry is no later than 1500 ms from the stated start.",
+              "id": "SR-TRANSPORT-TIMERS-CHK-N-AR",
+              "mode": "initial physical Classical CAN bench profile",
+              "timing": {
+                "end": "matching L_Data.confirm for the receiver-generated N_PDU or abort result N_TIMEOUT_A; expiry shall not precede 1000 ms.",
+                "limit": 1500,
+                "start": "Receiver L_Data.request",
+                "unit": "ms"
+              },
+              "transition_required": true,
+              "trigger": "Withhold matching L_Data.confirm for the receiver-generated N_PDU after Receiver L_Data.request until the N-AR timer expires."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-TIMEOUT",
+                  "ACC-ISOTP-FC"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Abort the applicable transfer and report N_TIMEOUT_Bs; do not deliver partial application data. The proposed timeout is 1000 ms and expiry is no later than 1500 ms from the stated start.",
+              "id": "SR-TRANSPORT-TIMERS-CHK-N-BS",
+              "mode": "initial physical Classical CAN bench profile",
+              "timing": {
+                "end": "required FC L_Data.indication or abort result N_TIMEOUT_Bs; expiry shall not precede 1000 ms.",
+                "limit": 1500,
+                "start": "FF/last block-CF L_Data.confirm or received WAIT",
+                "unit": "ms"
+              },
+              "transition_required": true,
+              "trigger": "Withhold required FC L_Data.indication after FF/last block-CF L_Data.confirm or received WAIT until the N-BS timer expires."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-TIMEOUT",
+                  "ACC-ISOTP-FC"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Abort the applicable transfer and report N_TIMEOUT_Cr; do not deliver partial application data. The proposed timeout is 1000 ms and expiry is no later than 1500 ms from the stated start.",
+              "id": "SR-TRANSPORT-TIMERS-CHK-N-CR",
+              "mode": "initial physical Classical CAN bench profile",
+              "timing": {
+                "end": "next required CF L_Data.indication or abort result N_TIMEOUT_Cr; expiry shall not precede 1000 ms.",
+                "limit": 1500,
+                "start": "FC L_Data.confirm or preceding CF L_Data.indication",
+                "unit": "ms"
+              },
+              "transition_required": true,
+              "trigger": "Withhold next required CF L_Data.indication after FC L_Data.confirm or preceding CF L_Data.indication until the N-CR timer expires."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-ISOTP-TIMEOUT"
+                ],
+                "gate": "release",
+                "method": "review"
+              },
+              "expected": "Preserve the source N_Result order when multiple errors are genuinely detected simultaneously. Document which timeout/input races are reachable in the selected state model; do not inject pairwise faults requiring mutually exclusive states or concurrent transfers. If no such pair is reachable, no pairwise priority test is specified.",
+              "id": "SR-TRANSPORT-TIMERS-CHK-RESULT-PRIORITY-REACHABILITY",
+              "mode": "selected single-path half-duplex initial profile",
+              "trigger": "Review the architecture state model and event scheduling for concurrent N_Result candidates within one active transfer."
+            }
+          ],
+          "feasibility": "feasible within the Linux bench scope; external timing, qualification and acceptance evidence remain pending",
+          "method": "focused timestamped raw-CAN campaign",
+          "operating_impact": "Applies to the initial vcan0 physical diagnostic path. Invalid inputs/frames are rejected or ignored as specified; no incomplete transfer reaches UDS. Synthetic status remains explicitly unavailable for freshness while clock health is unavailable. Physical cooling, motion, guarding and safe-access responses remain external.",
+          "priority": "high"
+        },
+        "evidence": [
+          "EV-0f5c1e40ab624938b6e159f6",
+          "EV-11ae23252e5a5bda7782daca",
+          "EV-1d74477d04976c0e19403363",
+          "EV-2221e9023dd8fc07bf6b1ed4",
+          "EV-29aeff75a5b3cc0f0e6cfd59",
+          "EV-30bdcb169a5232dd429f1763",
+          "EV-32b1b2ce8e8ad993690b1bc2",
+          "EV-3d0a5bf1e04c4d011270a1c0",
+          "EV-4beb8938ec3970199ec32215",
+          "EV-672a2d11695cdd1b2dbf6d13",
+          "EV-77147c940eab0a47424664f1",
+          "EV-77b201ec6748b950e6baa768",
+          "EV-84d00595c2c567bded6e7101",
+          "EV-8add6bb975c3e51ac9f51795",
+          "EV-8ce2840d7f397a56d86e18e0",
+          "EV-921e142eeb654f0f9c76c922",
+          "EV-9fbdb21feeb505a113a756b6",
+          "EV-a82287a8c6b3518af127b9f8",
+          "EV-b5ba3c016901c6f0215127d8",
+          "EV-df2a41c9c78806bfba5eca5c",
+          "EV-ec13f1239e7e3ecf98b4c042",
+          "EV-ed9b1c962bc51ea261877b99",
+          "EV-f8dec74eea070019e537069b"
+        ],
+        "id": "SR-TRANSPORT-TIMERS",
+        "kind": "software_requirement",
+        "links": [
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-PERFORMANCE"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-RESULT-PRIORITY"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-TIMEOUT-ERROR"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-TIMER-EVENTS"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-TP-TIMER-PATH"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-CAN-TIME-EVIDENCE"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-TRANSPORT-UDS"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Proposed initial-path N_As, N_Ar, N_Bs and N_Cr timeouts are each 1000 ms; expiry is not before the configured timeout and occurs no later than 150% of it. Preserve source-defined timer start/end events across FC blocks and WAIT restarts: N_As/N_Ar from L_Data.request to L_Data.confirm; N_Bs from FF/last block-CF confirmation or received WAIT to FC indication; N_Cr from FC confirmation or prior CF indication to next CF indication. Configure/verify N_Br+N_Ar <900 ms and N_Cs+N_As <900 ms. Report the first applicable simultaneous result in order N_TIMEOUT_A, N_TIMEOUT_Bs, N_TIMEOUT_Cr, N_WRONG_SN, N_INVALID_FS, N_UNEXP_PDU, N_WFT_OVRN, N_BUFFER_OVFLW, N_ERROR when multiple results are genuinely detected simultaneously; N_OK means success only, and N_ERROR is used only when no more specific result applies. The selected initial profile has one configured path and half-duplex operation, so it has no concurrent transfer contexts. Priority pairs requiring mutually exclusive active protocol states are unreachable and are not injected. Preserve the cited N_Result order conditionally: an architecture review shall identify any same-state timeout/input race actually reachable in the implementation, and only such reachable races receive a priority check. No reachable overlapping pair is inferred here. Clock-domain mapping, event resolution and uncertainty must be captured. Linux timing is host-indicative; no target timing claim is made.",
+        "title": "ISO-TP timer events, expiry, performance, and result precedence"
+      },
+      {
+        "data": {
+          "acceptance": "Decode only complete ISO-TP application messages. UDS requests use the first byte as SID; positive response SIDs are 0x50, 0x67, 0x62 and 0x71 for services 0x10/0x27/0x22/0x31. Negative response is exactly 0x7F, original SID, applicable NRC. Apply common unsupported-SID then active-session support validation in source order, then each service’s specified validation order. Handle bit-7 positive suppression only for subfunction services; send applicable negative responses and honor mandatory final response after NRC 0x78. The initial profile uses physical addressing only, so functional-address suppressions remain conditional and no functional ID is configured. NRC 0x78 is used only for valid work that is incomplete while no further request can be received, then followed by final response. Do not claim missing ISO 14229-2 timing semantics.",
+          "acceptance_conditions": [
+            "ACC-UDS-POSITIVE",
+            "ACC-UDS-NEGATIVE"
+          ],
+          "checks": [
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Use response SIDs 50, 67, 62 and 71 for 10, 27, 22 and 31 respectively.",
+              "id": "SR-UDS-COMMON-CHK-UDS-POSITIVE-SID",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send one supported positive request for each selected service."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Encode exactly 7F, original request SID, applicable NRC.",
+              "id": "SR-UDS-COMMON-CHK-UDS-NEGATIVE-SID",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send a request that must be rejected for each selected service."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return negative response 7F, original SID, NRC 11.",
+              "id": "SR-UDS-COMMON-CHK-UDS-UNKNOWN-SID",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send an unsupported SID in a complete physical request."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return 7F, original SID, NRC 7F after the applicable common checks.",
+              "id": "SR-UDS-COMMON-CHK-UDS-SID-SESSION",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send a known service that is unavailable in the active session."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 13 before support/session checks.",
+              "id": "SR-UDS-COMMON-CHK-UDS-SUB-LENGTH",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send a selected subfunction service with fewer than SID plus subfunction bytes."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 12 after common checks and before active-session eligibility.",
+              "id": "SR-UDS-COMMON-CHK-UDS-SUB-UNSUPPORTED",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send a well-formed unsupported subfunction."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-SESSION",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Return NRC 7E after support check.",
+              "id": "SR-UDS-COMMON-CHK-UDS-SUB-SESSION",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send a supported subfunction unavailable in the active session."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Transmit the positive response.",
+              "id": "SR-UDS-COMMON-CHK-UDS-POSITIVE-SENT",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send an otherwise-successful physical subfunction request with suppression bit 0."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Do not transmit the positive response.",
+              "id": "SR-UDS-COMMON-CHK-UDS-POSITIVE-SUPPRESSED",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send an otherwise-successful physical subfunction request with suppression bit 1."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "Transmit the applicable negative response; suppression affects only a positive response.",
+              "id": "SR-UDS-COMMON-CHK-UDS-NEGATIVE-NOT-SUPPRESSED",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Send a malformed or unsupported subfunction request with suppression bit 1."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE",
+                  "ACC-UDS-NEGATIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "No functional-address response behavior or functional ID is claimed; if later enabled, specified negative suppression exceptions are exercised.",
+              "id": "SR-UDS-COMMON-CHK-SYS-UDS-FUNCTIONAL-CONDITIONAL",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Confirm only physical 0x7E0 path is configured."
+            },
+            {
+              "evidence_plan": {
+                "cases": [
+                  "ACC-UDS-POSITIVE"
+                ],
+                "gate": "release",
+                "method": "focused"
+              },
+              "expected": "The current profile completes these operations synchronously and emits no 0x78; if an asynchronous action is later selected, its 0x78/final-response path requires a reviewed change and separate check.",
+              "id": "SR-UDS-COMMON-CHK-UDS-PENDING-CURRENT-PROFILE",
+              "mode": "initial physical Classical CAN bench profile",
+              "trigger": "Exercise each currently selected synchronous service/routine operation."
+            }
+          ],
+          "feasibility": "feasible within the Linux bench scope; external timing, qualification and acceptance evidence remain pending",
+          "method": "requirement-based raw byte peer acceptance",
+          "operating_impact": "Applies to the initial vcan0 physical diagnostic path. Invalid inputs/frames are rejected or ignored as specified; no incomplete transfer reaches UDS. Synthetic status remains explicitly unavailable for freshness while clock health is unavailable. Physical cooling, motion, guarding and safe-access responses remain external.",
+          "priority": "high"
+        },
+        "evidence": [
+          "EV-07c63d51a31e7b2d51cd0f75",
+          "EV-0f5c1e40ab624938b6e159f6",
+          "EV-1061ba826ff20207fe0c9dbb",
+          "EV-1392d775bf7ec415b561b508",
+          "EV-2221e9023dd8fc07bf6b1ed4",
+          "EV-2ca595ac8af6eaf406657c5f",
+          "EV-38d73aa73ee243a300f1628f",
+          "EV-4084e13d824ed022a5e6352e",
+          "EV-77147c940eab0a47424664f1",
+          "EV-77b201ec6748b950e6baa768",
+          "EV-8204da53a15d1ff78d5b2d7c",
+          "EV-84d00595c2c567bded6e7101",
+          "EV-8add6bb975c3e51ac9f51795",
+          "EV-921e142eeb654f0f9c76c922",
+          "EV-a82287a8c6b3518af127b9f8",
+          "EV-aaca930a4f6777bfed1a54ba",
+          "EV-bcef7ca0b96e8d0ba7dbf833",
+          "EV-bf87bc8ea81b69ebb5d65a7d",
+          "EV-cae83ba59028d9854cbdc699",
+          "EV-d47eb899e611a14ae01bb81f",
+          "EV-d6275d337410d4d2e135dc2e",
+          "EV-dda99c55d338527a7c326820",
+          "EV-ec13f1239e7e3ecf98b4c042",
+          "EV-eef43b40ed89dd8fa735e3e4",
+          "EV-efb6ae904b27fe18c249a761",
+          "EV-f25f67cc6bff44186a9511c9",
+          "EV-f2c94f07fa3c7183e8af3a96",
+          "EV-f9fbf328612f688699332d5b",
+          "EV-ff989cea87cd5df402e2777a"
+        ],
+        "id": "SR-UDS-COMMON",
+        "kind": "software_requirement",
+        "links": [
+          {
+            "relation": "derives_from",
+            "target": "SYS-UDS-COMMON-SID"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-UDS-GENERAL-ORDER"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-UDS-SUBFUNCTION-ORDER"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-UDS-SUPPRESSION"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-UDS-FUNCTIONAL-CONDITIONAL"
+          },
+          {
+            "relation": "derives_from",
+            "target": "SYS-UDS-RESPONSE-PENDING"
+          },
+          {
+            "relation": "constrained_by",
+            "target": "IF-TRANSPORT-UDS"
+          }
+        ],
+        "owner": "seif",
+        "statement": "Decode only complete ISO-TP application messages. UDS requests use the first byte as SID; positive response SIDs are 0x50, 0x67, 0x62 and 0x71 for services 0x10/0x27/0x22/0x31. Negative response is exactly 0x7F, original SID, applicable NRC. Apply common unsupported-SID then active-session support validation in source order, then each service’s specified validation order. Handle bit-7 positive suppression only for subfunction services; send applicable negative responses and honor mandatory final response after NRC 0x78. The initial profile uses physical addressing only, so functional-address suppressions remain conditional and no functional ID is configured. NRC 0x78 is used only for valid work that is incomplete while no further request can be received, then followed by final response. Do not claim missing ISO 14229-2 timing semantics.",
+        "title": "UDS common service validation and response rules"
+      }
+    ]
+  },
+  "runtime": {
+    "author_checks": [],
+    "change_summary": "12 engineering records. Exact revision and verification status are shown above.",
+    "evidence": {
+      "semantic_evaluation": {
+        "findings": 0,
+        "status": "completed"
+      }
+    },
+    "open_items": [],
+    "proposal_digest": "5f563ac8c94bd0e42b8468973002f7b91a0e3add3efba6aec68d466b1e20685c",
+    "revision": "95cc0c8ffc80a767c5898b7d67c3e641e0b50687eb216c99b19b29e069442ca8",
+    "run": "RUN-43490d88bfb74a179c561da0b5a325f7",
+    "status": "awaiting_review",
+    "upstream_runs": {
+      "analyze-safety": "RUN-b44718a7cc364e1e8b2a4e7e82405702",
+      "extract-reqs": "RUN-212515d17acd4990a27bf10b67033e81",
+      "prepare-safety-concept": "RUN-11703cc3fc6a412296d1d1e51003fdd9",
+      "scout-project": "RUN-396598188ad34c37add847f9e9cf7b96"
+    },
+    "working_files": {}
+  },
+  "stage": "swe1"
+}
