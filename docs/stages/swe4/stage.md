@@ -6,7 +6,7 @@ Document format: `ejad-stage-v1`
 
 Status: **drafting**
 
-Run: `RUN-6688f98aa3dd446291544ab8c8788600`
+Run: `RUN-3345052b470b4c61b5e24e7ccf3d55e0`
 
 Exact submitted revision: `None`
 
@@ -14,19 +14,20 @@ An approval applies to the recorded revision. Working-file edits and Git commits
 
 ## Scope and inputs
 
-Current workflow status: **blocked** · earlier baseline affected: **False**
+Current workflow status: **drafting** · earlier baseline affected: **False**
 
-Prerequisite reviews/work: swe1, swe2, swe3.
+Prerequisite reviews/work: none.
 
 | Upstream stage | Approved run |
 |---|---|
 | analyze-safety | RUN-b44718a7cc364e1e8b2a4e7e82405702 |
 | extract-reqs | RUN-212515d17acd4990a27bf10b67033e81 |
+| plan-implementation | RUN-7fe4e30be913426089c79ca3aa693758 |
 | prepare-safety-concept | RUN-11703cc3fc6a412296d1d1e51003fdd9 |
 | scout-project | RUN-396598188ad34c37add847f9e9cf7b96 |
-| swe1 | RUN-8ed00bf4e3474b0ab593e86b30bb72e1 |
-| swe2 | RUN-bf25d01ba11a4dbe8654ceb3da971a03 |
-| swe3 | RUN-4c11c3cc948146a5bcd02d00e4de6ec4 |
+| swe1 | RUN-43490d88bfb74a179c561da0b5a325f7 |
+| swe2 | RUN-b6f175d8f9554541809a7320229e1180 |
+| swe3 | RUN-e21bf306d2ad42968c699c914de66bb6 |
 
 ## Changes
 
