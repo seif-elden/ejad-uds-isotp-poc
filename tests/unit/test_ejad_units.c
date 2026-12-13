@@ -248,6 +248,7 @@ EJAD_TEST(test_security_seed_and_key)
     prepare_unlocked(&s); s.unlocked=false;
     call_uds(&s,(const uint8_t[]){0x27,1},2U,NOW,out,&n,&suppressed);
     EJAD_EXPECT_EQ_UINT(n,6U); EJAD_EXPECT_EQ_MEM(out,seed_rsp,sizeof(seed_rsp));
+    (void)memset(out,0xAA,sizeof out); /* A previous 67 must not mask a missing SID write. */
     call_uds(&s,(const uint8_t[]){0x27,2,0xA4,0xA7,0xA6,0xA1},6U,NOW,out,&n,&suppressed);
     EJAD_EXPECT_EQ_UINT(n,2U); EJAD_EXPECT_EQ_UINT(out[0],0x67U); EJAD_EXPECT_EQ_UINT(out[1],2U);
     EJAD_EXPECT_TRUE(s.unlocked); EJAD_EXPECT_EQ_UINT(s.failed_keys,0U);
@@ -595,6 +596,7 @@ EJAD_TEST(test_n_bs_n_cr_boundaries_and_priority)
     in=frame(0x7E0U,(const uint8_t[]){0x33,0,0,0,0,0,0,0});
     (void)ejad_server_receive(&s,&in,NOW+UINT64_C(1000000001),&out,&has);
     EJAD_EXPECT_FALSE(s.tx_active); EJAD_EXPECT_EQ_UINT(s.last_transport_result,EJAD_N_TIMEOUT_BS);
+    EJAD_EXPECT_EQ_UINT(s.tx_cs_deadline_ns,0U); EJAD_EXPECT_EQ_UINT(s.tx_bs_deadline_ns,0U);
     prepare_server(&s); in=frame(0x7E0U,(const uint8_t[]){0x10,8,0x31,1,2,1,0,2});
     (void)ejad_server_receive(&s,&in,NOW,&out,&has); ejad_server_tx_submitted(&s,NOW); ejad_server_tx_confirm(&s,NOW+1U);
     EJAD_EXPECT_FALSE(s.tx_active); EJAD_EXPECT_TRUE(s.rx_active);
@@ -634,6 +636,7 @@ EJAD_TEST(test_fc_wait_restarts_bs_and_unrelated_frames_filter)
     EJAD_EXPECT_EQ_UINT(s.last_transport_result,EJAD_N_OK);
     (void)ejad_server_poll(&s,NOW+UINT64_C(1900000000),&out,&has);
     EJAD_EXPECT_FALSE(s.tx_active); EJAD_EXPECT_EQ_UINT(s.last_transport_result,EJAD_N_TIMEOUT_BS);
+    EJAD_EXPECT_EQ_UINT(s.tx_cs_deadline_ns,0U); EJAD_EXPECT_EQ_UINT(s.tx_bs_deadline_ns,0U);
 }
 
 
@@ -856,6 +859,7 @@ EJAD_TEST(test_injected_receiver_br_ar_budget)
     confirmed=requested+UINT64_C(100000000); ejad_server_tx_confirm(&s,confirmed);
     EJAD_EXPECT_TRUE(requested-started+confirmed-requested<UINT64_C(900000000));
     EJAD_EXPECT_TRUE(s.rx_active); EJAD_EXPECT_FALSE(s.rx_fc_confirmation_pending);
+    EJAD_EXPECT_FALSE(s.tx_confirmation_pending); EJAD_EXPECT_EQ_UINT(s.tx_confirmation_deadline_ns,0U);
 }
 
 EJAD_TEST(test_injected_sender_cs_as_budget)
@@ -1168,4 +1172,45 @@ EJAD_TEST(test_review_ledger_snapshot)
     EJAD_EXPECT_TRUE(strstr(gaps,"OPEN-CONTEXT")!=NULL);
     EJAD_EXPECT_TRUE(strstr(gaps,"OPEN-QUALIFICATION")!=NULL);
     EJAD_EXPECT_TRUE(strstr(gaps,"OPEN-REFERENCES")!=NULL);
+}
+
+EJAD_TEST(test_exact_session_capacity)
+{
+    EjadServer s; size_t n; uint8_t a[6]; bool suppressed;
+    const uint8_t req[]={0x10,3}, expected[]={0x50,3,0,0x32,1,0xF4};
+    prepare_server(&s);
+    EJAD_EXPECT_FALSE(ejad_handle_uds(&s,req,2,NOW,a,5,&n,&suppressed));
+    EJAD_EXPECT_FALSE(s.session_transition_pending);
+    EJAD_EXPECT_TRUE(ejad_handle_uds(&s,req,2,NOW,a,6,&n,&suppressed));
+    EJAD_EXPECT_EQ_UINT(n,6); EJAD_EXPECT_EQ_MEM(a,expected,6);
+}
+
+EJAD_TEST(test_fc_padding_rejected)
+{
+    EjadServer s; EjadCanFrame in,out; bool has=false; size_t i;
+    for(i=3;i<8;i++){
+        prepare_server(&s);
+        in=frame(0x7E0,(uint8_t[]){3,0x22,0xF1,0x90,0,0,0,0});
+        (void)ejad_server_receive(&s,&in,NOW,&out,&has);
+        ejad_server_tx_submitted(&s,NOW); ejad_server_tx_confirm(&s,NOW+1);
+        in=frame(0x7E0,(uint8_t[]){0x30,0,0,0,0,0,0,0});
+        in.data[i]=1;
+        (void)ejad_server_receive(&s,&in,NOW+2,&out,&has);
+        EJAD_EXPECT_FALSE(has); EJAD_EXPECT_FALSE(s.tx_active);
+    }
+}
+
+EJAD_TEST(test_reserved_flow_status)
+{
+    EjadServer s; EjadCanFrame in,out; bool has=false; uint8_t fs;
+    for(fs=3;fs<=15;fs++){
+        prepare_server(&s);
+        in=frame(0x7E0,(uint8_t[]){3,0x22,0xF1,0x90,0,0,0,0});
+        (void)ejad_server_receive(&s,&in,NOW,&out,&has);
+        ejad_server_tx_submitted(&s,NOW); ejad_server_tx_confirm(&s,NOW+1);
+        in=frame(0x7E0,(uint8_t[]){(uint8_t)(0x30|fs),0,0,0,0,0,0,0});
+        (void)ejad_server_receive(&s,&in,NOW+2,&out,&has);
+        EJAD_EXPECT_FALSE(has); EJAD_EXPECT_FALSE(s.tx_active);
+        EJAD_EXPECT_EQ_UINT(s.last_transport_result,EJAD_N_INVALID_FS);
+    }
 }
